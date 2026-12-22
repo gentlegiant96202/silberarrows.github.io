@@ -14,9 +14,7 @@ import {
   sendOpenAILead,
 } from "@/lib/openai-capi";
 import { uploadClickConversion } from "@/lib/google-ads-capi";
-
-const WEBHOOK_URL =
-  "https://bothook.io/v1/public/triggers/webhooks/c59aa2c4-f68c-414a-88fe-d601d92b01c3";
+import { enrollLeadInNurture } from "@/lib/nurture";
 
 /** Trim + cap a free-text attribution value; returns null when empty. */
 function cleanAttr(value: unknown, max = 256): string | null {
@@ -74,15 +72,18 @@ export async function POST(request: NextRequest) {
       landing_url: cleanAttr(eventSourceUrl, 2048),
     };
 
-    const promises: Promise<void>[] = [
-      fetch(WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone: fullPhone }),
-      }).then((webhookResponse) => {
-        if (!webhookResponse.ok) {
-          console.error("Webhook failed:", webhookResponse.status);
-        }
+    const promises: Promise<unknown>[] = [
+      // Replaces Bothook: sends Step 1 immediately via DoubleTick Public API
+      // and queues delayed follow-up steps with Dubai quiet-hours scheduling.
+      enrollLeadInNurture({
+        name,
+        fullPhone,
+        eventId: cleanAttr(eventId, 128),
+        source: cleanAttr(source),
+        landingUrl: cleanAttr(eventSourceUrl, 2048),
+        offerName: cleanAttr(offerName, 256),
+      }).catch((err) => {
+        console.error("[nurture] enroll error:", err);
       }),
     ];
 
