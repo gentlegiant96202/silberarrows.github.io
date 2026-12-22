@@ -40,6 +40,20 @@ export function isPaidGoogleVisit(sp: URLSearchParams): boolean {
   return sp.get("utm_source") === "google" && sp.get("utm_medium") === "cpc";
 }
 
+/**
+ * Detects any attributed / tagged visit (Google Ads, Meta Ads, ChatGPT Organic
+ * `?utm_source=chatgpt.com`, ChatGPT Ads `oppref`/`obref`/`/chatgpt`, or any
+ * explicit UTM campaign link). Always starts a fresh session log even if the
+ * visitor already had an older `_sa_visit` cookie.
+ */
+export function isAttributedVisit(sp: URLSearchParams, pathname: string): boolean {
+  if (isPaidGoogleVisit(sp)) return true;
+  if (sp.get("fbclid") || sp.get("oppref") || sp.get("obref")) return true;
+  if (sp.get("utm_source")) return true;
+  if (pathname === "/chatgpt" || pathname.startsWith("/chatgpt/")) return true;
+  return false;
+}
+
 export function isBotUserAgent(ua: string | null): boolean {
   if (!ua) return true; // no UA at all is never a real browser
   return BOT_UA.test(ua);

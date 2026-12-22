@@ -82,6 +82,9 @@ export async function getAdVisits(days: number): Promise<AdVisitsResult> {
   const { data, error } = await supabase
     .from("ad_visits")
     .select("*")
+    .or(
+      "gclid.not.is.null,gbraid.not.is.null,wbraid.not.is.null,and(utm_source.eq.google,utm_medium.eq.cpc)"
+    )
     .gte("created_at", since)
     .order("created_at", { ascending: false })
     .limit(ROW_LIMIT);

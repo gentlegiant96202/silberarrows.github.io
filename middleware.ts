@@ -3,7 +3,8 @@ import {
   AD_VISIT_COOKIE,
   AD_VISIT_COOKIE_MAX_AGE,
   buildAdVisitRow,
-  isPaidGoogleVisit,
+  isAttributedVisit,
+  isBotUserAgent,
   postAdVisitRow,
 } from "@/lib/adVisitLog";
 
@@ -59,16 +60,15 @@ async function adsGate(req: NextRequest): Promise<NextResponse> {
   return NextResponse.redirect(loginUrl);
 }
 
-/* ── paid-click visit log ───────────────────────────────────────────── */
+/* ── sitewide landing session log ──────────────────────────────────── */
 
-function logPaidVisit(req: NextRequest, event: NextFetchEvent): NextResponse {
+function logSiteVisit(req: NextRequest, event: NextFetchEvent): NextResponse {
   const res = NextResponse.next();
 
   if (req.method !== "GET") return res;
-  if (!isPaidGoogleVisit(req.nextUrl.searchParams)) return res;
 
-  // Skip React Server Component fetches and link prefetches — only the real
-  // document request counts as a visit.
+  // Skip React Server Component fetches and link prefetches — only real
+  // document navigations count as a landing visit.
   if (
     req.headers.get("rsc") ||
     req.headers.get("next-router-prefetch") ||
@@ -76,6 +76,17 @@ function logPaidVisit(req: NextRequest, event: NextFetchEvent): NextResponse {
     req.headers.get("sec-purpose")?.includes("prefetch")
   ) {
     return res;
+  }
+
+  const attributed = isAttributedVisit(req.nextUrl.searchParams, req.nextUrl.pathname);
+
+  if (!attributed) {
+    // For untagged organic/direct traffic:
+    //  1) Skip known crawlers/bots so we don't bloat ad_visits with scrapers.
+    //  2) Only create a new row when starting a fresh session (no _sa_visit cookie);
+    //     subsequent pageviews inside the 12h session are tracked via AdVisitTracker.
+    if (isBotUserAgent(req.headers.get("user-agent"))) return res;
+    if (req.cookies.get(AD_VISIT_COOKIE)?.value) return res;
   }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -104,7 +115,7 @@ export async function middleware(req: NextRequest, event: NextFetchEvent) {
   if (pathname === "/ads" || pathname.startsWith("/ads/")) {
     return adsGate(req);
   }
-  return logPaidVisit(req, event);
+  return logSiteVisit(req, event);
 }
 
 export const config = {
