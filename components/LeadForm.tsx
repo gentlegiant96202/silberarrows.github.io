@@ -145,7 +145,7 @@ export function LeadForm({
 
   function handlePhoneChange(raw: string) {
     const digits = raw.replace(/\D/g, "");
-    if (/^\s*(\+|00)/.test(raw)) {
+    if (/^\s*(\+|00)/.test(raw) || digits.length >= 11) {
       const resolved = resolvePhone(digits, country);
       if (resolved) {
         setCountry(resolved.country);
@@ -306,7 +306,7 @@ export function LeadForm({
             name="tel"
             type="tel"
             inputMode="tel"
-            autoComplete="tel-national"
+            autoComplete="tel"
             enterKeyHint="send"
             value={phone}
             onChange={(e) => handlePhoneChange(e.target.value)}
