@@ -14,6 +14,7 @@ export interface NurtureStepRow {
   step_order: number;
   name: string;
   enabled: boolean;
+  mandatory: boolean;
   delay_minutes: number;
   respect_quiet_hours: boolean;
   window_start_hour: number;
@@ -393,7 +394,8 @@ export async function processDueNurtureRuns(limit = 25): Promise<{
 }
 
 /**
- * Stops all remaining pending nurture runs when a customer replies on WhatsApp.
+ * Stops remaining non-mandatory pending nurture runs when a customer replies on WhatsApp.
+ * Mandatory steps (e.g. +5 min Location & Facility Guide PDF) still send as scheduled.
  */
 export async function markPhoneReplied(phoneDigits: string): Promise<number> {
   const digits = phoneDigits.replace(/\D/g, "");
@@ -402,15 +404,27 @@ export async function markPhoneReplied(phoneDigits: string): Promise<number> {
   const supabase = getSupabaseAdmin();
   if (!supabase) return 0;
 
-  const { data, error } = await supabase
+  const { data: mandatorySteps } = await supabase
+    .from("nurture_steps")
+    .select("id")
+    .eq("mandatory", true);
+
+  const mandatoryIds = (mandatorySteps || []).map((s: { id: string }) => s.id);
+
+  let query = supabase
     .from("nurture_runs")
     .update({
       status: "replied",
       replied_at: new Date().toISOString(),
     })
     .eq("lead_phone_digits", digits)
-    .eq("status", "pending")
-    .select("id");
+    .eq("status", "pending");
+
+  if (mandatoryIds.length > 0) {
+    query = query.not("step_id", "in", `(${mandatoryIds.join(",")})`);
+  }
+
+  const { data, error } = await query.select("id");
 
   if (error) {
     console.error("[nurture] markPhoneReplied error:", error.message);

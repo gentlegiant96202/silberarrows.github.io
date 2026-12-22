@@ -114,9 +114,9 @@ export function computeScheduledFor(opts: {
   }
 
   const startH = opts.windowStartHour ?? 8;
-  const startM = opts.windowStartMinute ?? 30;
-  const endH = opts.windowEndHour ?? 20;
-  const endM = opts.windowEndMinute ?? 30;
+  const startM = opts.windowStartMinute ?? 0;
+  const endH = opts.windowEndHour ?? 18;
+  const endM = opts.windowEndMinute ?? 0;
 
   const startTotalMin = startH * 60 + startM;
   const endTotalMin = endH * 60 + endM;
@@ -173,9 +173,14 @@ export async function sendDoubleTickTemplate(opts: {
     opts.headerMediaUrl &&
     (headerType === "VIDEO" || headerType === "IMAGE" || headerType === "DOCUMENT")
   ) {
+    const filename =
+      headerType === "DOCUMENT"
+        ? opts.headerMediaUrl.split("/").pop()?.split("?")[0] || "SilberArrows-Guide.pdf"
+        : undefined;
     templateData.header = {
       type: headerType,
       mediaUrl: opts.headerMediaUrl,
+      ...(filename ? { filename } : {}),
     };
   }
 
