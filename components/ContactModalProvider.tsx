@@ -9,13 +9,26 @@ import {
   useState,
 } from "react";
 import { usePathname } from "next/navigation";
-import { ContactModal, type ContactLocale } from "@/components/ContactModal";
+import {
+  ContactModal,
+  type ContactGateIntent,
+  type ContactLocale,
+} from "@/components/ContactModal";
 import type { LeadContext } from "@/lib/analytics";
 import { trackOfferSelect } from "@/lib/analytics";
 import { getOfferByPath, offerLeadContext } from "@/lib/offers";
 
+const UNLOCK_STORAGE_KEY = "_sa_contact_unlocked";
+
+export type OpenContactGateOptions = {
+  intent?: ContactGateIntent;
+  whatsappHref?: string | null;
+  context?: LeadContext | null;
+};
+
 type Ctx = {
   open: boolean;
+  unlocked: boolean;
   /** Offer / campaign context attached to the current modal session, if any. */
   context: LeadContext | null;
   /**
@@ -23,6 +36,12 @@ type Ctx = {
    * event argument is ignored. On an offer page the offer is still attached.
    */
   openModal: () => void;
+  /**
+   * Open the gated Call / WhatsApp modal with explicit intent (and optional
+   * pre-filled WhatsApp URL). After submitting Name & WhatsApp once in this
+   * session, subsequent opens reveal the direct Call & WhatsApp buttons right away.
+   */
+  openContactGate: (opts?: OpenContactGateOptions) => void;
   /**
    * Open the form with an offer context. The context is sent with the lead
    * (Supabase `offer` / `intent`, Meta `content_ids`, CRM webhook) and drives
@@ -47,23 +66,56 @@ export function ContactModalProvider({
 }) {
   const [open, setOpen] = useState(false);
   const [context, setContext] = useState<LeadContext | null>(null);
+  const [intent, setIntent] = useState<ContactGateIntent>("quote");
+  const [whatsappHrefOverride, setWhatsappHrefOverride] = useState<string | null>(
+    null
+  );
+  const [unlocked, setUnlocked] = useState(false);
   const pathname = usePathname();
 
+  // Restore unlocked state for the current browsing session so visitors who
+  // already submitted their Name & WhatsApp aren't gated a second time.
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(UNLOCK_STORAGE_KEY) === "1") {
+        setUnlocked(true);
+      }
+    } catch {
+      /* ignore private-mode storage errors */
+    }
+  }, []);
+
   // The provider lives in the root layout, so it derives the locale from the
-  // route: everything under /ar gets the Arabic (RTL) form and thank-you page.
+  // route: everything under /ar gets the Arabic (RTL) form.
   const locale: ContactLocale =
     pathname === "/ar" || pathname?.startsWith("/ar/") ? "ar" : "en";
 
-  // Offer pages are form-only: header / footer "Contact Us" still attach the
-  // offer to the lead, and the modal drops its Call / WhatsApp pair.
   const pageOffer = useMemo(() => getOfferByPath(pathname), [pathname]);
 
+  const openContactGate = useCallback(
+    (opts?: OpenContactGateOptions) => {
+      const nextIntent = opts?.intent ?? "quote";
+      setIntent(nextIntent);
+      setWhatsappHrefOverride(opts?.whatsappHref ?? null);
+      if (opts?.context !== undefined) {
+        setContext(opts.context);
+      } else {
+        setContext(
+          pageOffer ? offerLeadContext(pageOffer, `site-${nextIntent}`) : null
+        );
+      }
+      setOpen(true);
+    },
+    [pageOffer]
+  );
+
   const openModal = useCallback(() => {
-    setContext(pageOffer ? offerLeadContext(pageOffer, "site-contact") : null);
-    setOpen(true);
-  }, [pageOffer]);
+    openContactGate({ intent: "quote" });
+  }, [openContactGate]);
 
   const openModalWith = useCallback((next: LeadContext) => {
+    setIntent("quote");
+    setWhatsappHrefOverride(null);
     setContext(next);
     setOpen(true);
     trackOfferSelect(next, "modal");
@@ -72,11 +124,22 @@ export function ContactModalProvider({
   const closeModal = useCallback(() => {
     setOpen(false);
     setContext(null);
+    setWhatsappHrefOverride(null);
   }, []);
 
-  // Navigating away always resets any offer context.
+  const handleUnlock = useCallback(() => {
+    setUnlocked(true);
+    try {
+      window.sessionStorage.setItem(UNLOCK_STORAGE_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  // Navigating away resets any per-page offer context / override.
   useEffect(() => {
     setContext(null);
+    setWhatsappHrefOverride(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -88,8 +151,16 @@ export function ContactModalProvider({
   }, [open]);
 
   const value = useMemo(
-    () => ({ open, context, openModal, openModalWith, closeModal }),
-    [open, context, openModal, openModalWith, closeModal]
+    () => ({
+      open,
+      unlocked,
+      context,
+      openModal,
+      openContactGate,
+      openModalWith,
+      closeModal,
+    }),
+    [open, unlocked, context, openModal, openContactGate, openModalWith, closeModal]
   );
 
   return (
@@ -100,7 +171,10 @@ export function ContactModalProvider({
         onClose={closeModal}
         locale={locale}
         context={context}
-        showDirect={!pageOffer}
+        intent={intent}
+        whatsappHrefOverride={whatsappHrefOverride}
+        unlocked={unlocked}
+        onUnlock={handleUnlock}
       />
     </ContactModalContext.Provider>
   );

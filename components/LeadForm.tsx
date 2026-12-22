@@ -11,7 +11,9 @@ import { modalAr } from "@/lib/content-ar";
 import { DEFAULT_COUNTRY } from "@/lib/countries";
 import { CountrySelect } from "@/components/CountrySelect";
 import type { LeadContext } from "@/lib/analytics";
-import { getOpenAIAttribution } from "@/lib/openai-pixel";
+import { fireGoogleAdsConversionWhenReady, GADS_LABELS } from "@/lib/gtag";
+import "@/lib/meta-pixel";
+import { getOpenAIAttribution, trackOpenAILead } from "@/lib/openai-pixel";
 import { cn } from "@/lib/utils";
 
 export type LeadFormLocale = "en" | "ar";
@@ -89,15 +91,25 @@ function resolvePhone(
 export function LeadForm({
   locale = "en",
   context = null,
+  intent,
   idPrefix = "lead",
   submitLabel,
+  onSuccess,
   className,
 }: {
   locale?: LeadFormLocale;
   context?: LeadContext | null;
+  /** Which CTA triggered the form (e.g. "whatsapp", "phone", "quote"). */
+  intent?: string;
   /** Unique per rendered form so labels and ids don't collide. */
   idPrefix?: string;
   submitLabel?: string;
+  /**
+   * When supplied (e.g. in ContactModal), fires the deduplicated client-side
+   * lead conversions in place and invokes this callback instead of navigating
+   * away to /thank-you/service — enabling instant in-modal Call/WhatsApp unlock.
+   */
+  onSuccess?: (result: { eventId: string }) => void;
   className?: string;
 }) {
   const t = STRINGS[locale];
@@ -208,12 +220,36 @@ export function LeadForm({
             offerName: context.offerName,
             ...(context.intent && { intent: context.intent }),
           }),
+          ...(!context && intent && { intent }),
           eventSourceUrl,
         }),
       });
 
       if (!response.ok) {
         throw new Error("Failed to submit");
+      }
+
+      if (onSuccess) {
+        // Fire the exact same deduplicated client-side conversions that
+        // /thank-you/service fires, once per submission, then unlock in place.
+        fireGoogleAdsConversionWhenReady(GADS_LABELS.lead, {
+          transaction_id: eventId,
+        });
+        if (typeof window !== "undefined" && typeof window.fbq === "function") {
+          const customData = context
+            ? {
+                content_ids: [context.offer],
+                content_category: "offer",
+                offer: context.offer,
+              }
+            : {};
+          window.fbq("track", "Lead", customData, { eventID: eventId });
+        }
+        trackOpenAILead(eventId);
+        window.dispatchEvent(new CustomEvent("sa:lead-submitted"));
+        setSubmitting(false);
+        onSuccess({ eventId });
+        return;
       }
 
       const params = new URLSearchParams({ eid: eventId });

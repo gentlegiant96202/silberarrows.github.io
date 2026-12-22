@@ -6,7 +6,6 @@ import { MapPin, MessageCircle, Phone, Clock, Navigation } from "lucide-react";
 import { site } from "@/lib/site";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { useContactModal } from "@/components/ContactModalProvider";
-import { ContactLink } from "@/components/ContactLink";
 import { cn } from "@/lib/utils";
 
 export function Contact({
@@ -15,11 +14,11 @@ export function Contact({
   className,
 }: {
   showHeader?: boolean;
-  /** Phone link + "Call or WhatsApp" wording. Off on form-only offer pages. */
+  /** Phone CTA + "Call or WhatsApp" wording. Off on form-only offer pages. */
   showDirectContact?: boolean;
   className?: string;
 }) {
-  const { openModal } = useContactModal();
+  const { openModal, openContactGate } = useContactModal();
   const [mapOpen, setMapOpen] = useState(false);
   const CardHeading = showHeader ? "h3" : "h2";
   return (
@@ -65,20 +64,25 @@ export function Contact({
 
             <div className="mt-7 grid gap-3">
               <button
-                onClick={openModal}
+                type="button"
+                onClick={() =>
+                  showDirectContact
+                    ? openContactGate({ intent: "whatsapp" })
+                    : openModal()
+                }
                 className="btn-silver flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold uppercase tracking-[0.16em]"
               >
                 <MessageCircle size={16} />{" "}
                 {showDirectContact ? "Call or WhatsApp Us" : "Send an Enquiry"}
               </button>
               {showDirectContact && (
-                <ContactLink
-                  kind="phone"
-                  href={site.phoneTel}
+                <button
+                  type="button"
+                  onClick={() => openContactGate({ intent: "phone" })}
                   className="btn-ghost flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold uppercase tracking-[0.16em]"
                 >
                   <Phone size={14} /> {site.phone}
-                </ContactLink>
+                </button>
               )}
             </div>
 

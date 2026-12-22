@@ -12,7 +12,6 @@ import {
 import { MetaPixelContactEvent } from "@/components/MetaPixelContactEvent";
 import { GoogleAdsLeadConversion } from "@/components/GoogleAdsLeadConversion";
 import { OpenAILeadConversion } from "@/components/OpenAILeadConversion";
-import { ContactLink } from "@/components/ContactLink";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -89,8 +88,9 @@ export function ThankYouContent({
               <span className="inline-flex h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
               {t.response}
             </p>
-            <ContactLink
-              kind="whatsapp"
+            {/* Plain links here so visitors who already converted via the form
+                don't trigger a duplicate Primary conversion in Google Ads / Meta. */}
+            <a
               href={t.whatsappHref ?? site.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
@@ -98,18 +98,17 @@ export function ThankYouContent({
             >
               <MessageCircle size={20} strokeWidth={1.75} className="shrink-0" aria-hidden />
               {t.whatsappCta}
-            </ContactLink>
+            </a>
             <p className="mt-2.5 text-center text-xs text-[color:var(--color-silver-500)]">
               {t.whatsappHint}
             </p>
-            <ContactLink
-              kind="phone"
+            <a
               href={site.phoneTel}
               className="btn-outline-cream mt-4 inline-flex h-12 w-full items-center justify-center gap-2.5 px-6 text-base"
             >
               <Phone size={18} strokeWidth={1.75} className="btn-icon shrink-0" aria-hidden />
               {t.call} <span dir="ltr">{site.phone}</span>
-            </ContactLink>
+            </a>
           </div>
 
 

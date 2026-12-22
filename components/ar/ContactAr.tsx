@@ -7,10 +7,9 @@ import { contactAr, siteAr } from "@/lib/content-ar";
 import { site } from "@/lib/site";
 import { SectionHeaderAr } from "@/components/ar/SectionHeaderAr";
 import { useContactModal } from "@/components/ContactModalProvider";
-import { ContactLink } from "@/components/ContactLink";
 
 export function ContactAr() {
-  const { openModal } = useContactModal();
+  const { openContactGate } = useContactModal();
   const [mapOpen, setMapOpen] = useState(false);
   return (
     <section className="relative border-t border-white/[0.06] py-20 md:py-28">
@@ -41,18 +40,19 @@ export function ContactAr() {
 
             <div className="mt-7 grid gap-3">
               <button
-                onClick={openModal}
+                type="button"
+                onClick={() => openContactGate({ intent: "whatsapp" })}
                 className="btn-silver flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold"
               >
                 <MessageCircle size={16} /> {contactAr.callOrWhatsapp}
               </button>
-              <ContactLink
-                kind="phone"
-                href={siteAr.phoneTel}
+              <button
+                type="button"
+                onClick={() => openContactGate({ intent: "phone" })}
                 className="btn-ghost flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold"
               >
                 <Phone size={14} /> <span dir="ltr">{siteAr.phone}</span>
-              </ContactLink>
+              </button>
             </div>
 
             <div className="mt-8 divide-y divide-white/[0.06] border-t border-white/[0.06] text-sm text-[color:var(--color-silver-400)]">
