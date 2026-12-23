@@ -14,6 +14,8 @@ export function PlanCrossLink({
   body,
   href,
   cta,
+  footer,
+  tone = "dark",
   className,
 }: {
   eyebrow: string;
@@ -21,31 +23,64 @@ export function PlanCrossLink({
   body: string;
   href: string;
   cta: string;
+  footer?: React.ReactNode;
+  tone?: "dark" | "light";
   className?: string;
 }) {
+  const light = tone === "light";
+
   return (
     <section
-      className={cn("relative border-t border-white/[0.06] py-16 md:py-20", className)}
+      className={cn(
+        "relative py-16 md:py-20",
+        light ? "band-light" : "border-t border-white/[0.06]",
+        className
+      )}
       aria-label={cta}
     >
       <div className="container-page">
         <Link
           href={href}
-          className="group reveal grid gap-6 border-y border-white/10 py-8 transition-colors duration-300 hover:bg-white/[0.02] md:grid-cols-[1fr_auto] md:items-center md:gap-10 md:py-10"
+          className={cn(
+            "group reveal grid gap-6 py-8 transition-colors duration-300 md:grid-cols-[1fr_auto] md:items-center md:gap-10 md:py-10",
+            light
+              ? "border-y border-black/10 hover:bg-black/[0.02]"
+              : "border-y border-white/10 hover:bg-white/[0.02]"
+          )}
         >
           <div className="min-w-0">
-            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.32em] text-silver-shine">
+            <p
+              className={cn(
+                "text-[0.6875rem] font-semibold uppercase tracking-[0.32em]",
+                light ? "text-[#52525b]" : "text-silver-shine"
+              )}
+            >
               {eyebrow}
             </p>
-            <h2 className="text-display mt-4 text-3xl font-normal leading-[1.08] text-cream md:text-4xl">
+            <h2
+              className={cn(
+                "text-display mt-4 text-3xl font-normal leading-[1.08] md:text-4xl",
+                light ? "text-[#111113]" : "text-cream"
+              )}
+            >
               <BrandText text={title} />
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[color:var(--color-silver-400)] md:text-[0.9375rem]">
+            <p
+              className={cn(
+                "mt-3 max-w-2xl text-sm leading-relaxed md:text-[0.9375rem]",
+                light ? "text-[#4a4a52]" : "text-[color:var(--color-silver-400)]"
+              )}
+            >
               {preserveBrandWrap(body)}
             </p>
           </div>
 
-          <span className="btn-outline-cream inline-flex h-14 w-full items-center justify-center gap-2.5 px-9 text-base sm:w-auto">
+          <span
+            className={cn(
+              light ? "btn-outline-dark" : "btn-outline-cream",
+              "inline-flex h-14 w-full items-center justify-center gap-2.5 px-9 text-base sm:w-auto"
+            )}
+          >
             {cta}
             <ArrowUpRight
               size={22}
@@ -55,6 +90,7 @@ export function PlanCrossLink({
             />
           </span>
         </Link>
+        {footer ? <div className="mt-8">{footer}</div> : null}
       </div>
     </section>
   );

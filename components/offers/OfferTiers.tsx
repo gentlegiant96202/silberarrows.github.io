@@ -35,6 +35,7 @@ export function OfferTiers({
   footnote,
   pricingHref,
   context,
+  tone = "dark",
   className,
 }: {
   id: string;
@@ -49,19 +50,24 @@ export function OfferTiers({
   pricingHref: string;
   /** Base offer context; each tier appends its own `intent`. */
   context: LeadContext;
+  tone?: "dark" | "light";
   className?: string;
 }) {
+  const light = tone === "light";
+
   return (
     <section
       id={id}
       className={cn(
-        "relative scroll-mt-24 border-t border-white/[0.06] py-20 md:scroll-mt-28 md:py-28",
+        "relative scroll-mt-24 py-20 md:scroll-mt-28 md:py-28",
+        light ? "band-light" : "border-t border-white/[0.06]",
         className
       )}
     >
       <div className="container-page">
         <div className="reveal">
           <SectionHeader
+            tone={tone}
             variant="split"
             eyebrow={eyebrow}
             title={title}
@@ -73,6 +79,7 @@ export function OfferTiers({
           {tiers.map((tier) => (
             <TierCard
               key={tier.name}
+              tone={tone}
               className="reveal"
               tierName={tier.name}
               description={tier.description}
@@ -85,6 +92,7 @@ export function OfferTiers({
               ctaMessage=""
               footer={
                 <OfferTierFooter
+                  tone={tone}
                   context={{ ...context, intent: tier.intent }}
                   tierName={tier.name}
                   selectionLabel={`${tier.name} ${title}`}
@@ -96,7 +104,12 @@ export function OfferTiers({
           ))}
         </div>
 
-        <p className="mt-6 text-xs uppercase tracking-[0.16em] text-[color:var(--color-silver-500)]">
+        <p
+          className={cn(
+            "mt-6 text-xs uppercase tracking-[0.16em]",
+            light ? "text-[#71717a]" : "text-[color:var(--color-silver-500)]"
+          )}
+        >
           {footnote}
         </p>
       </div>

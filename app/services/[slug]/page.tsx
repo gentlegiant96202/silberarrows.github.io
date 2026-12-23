@@ -161,37 +161,37 @@ export default async function ServiceDetailPage({
         ]}
       />
 
-      <section className="pb-16 md:pb-24">
+      <section className="band-light py-16 md:py-24">
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_360px]">
           <div>
-            <div className="rounded-2xl glass-card ring-silver p-7 md:p-10">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-silver-400)]">
+            <div className="surface-light rounded-2xl p-7 md:p-10">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#52525b]">
                 Overview
               </p>
-              <h2 className="text-display text-title mt-3 font-normal text-cream">
+              <h2 className="text-display text-title mt-3 font-normal !text-[#111113]">
                 {service.shortTitle} for Mercedes-Benz
               </h2>
-              <p className="mt-4 text-[color:var(--color-silver-400)] leading-relaxed">
+              <p className="mt-4 leading-relaxed text-[#4a4a52]">
                 {service.overview}
               </p>
               {service.reading?.length ? (
-                <ul className="mt-6 space-y-3 text-sm leading-relaxed text-[color:var(--color-silver-300)]">
+                <ul className="mt-6 space-y-3 text-sm leading-relaxed text-[#3f3f46]">
                   {service.reading.map((item) => (
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="text-white underline underline-offset-4 hover:text-[color:var(--color-platinum)]"
+                        className="font-semibold text-[#111113] underline underline-offset-4 hover:text-[#3f3f46]"
                       >
                         {item.label}
                       </Link>
-                      <span className="text-[color:var(--color-silver-400)]">{`. ${item.note}`}</span>
+                      <span className="text-[#52525b]">{`. ${item.note}`}</span>
                     </li>
                   ))}
                 </ul>
               ) : null}
 
-              <div className="mt-6 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-white/15">
+              <div className="mt-6 flex items-center gap-3 rounded-xl border border-black/[0.08] bg-[#f6f6f4] p-3">
+                <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-black/15">
                   <Image
                     src={reviewer.image}
                     alt={reviewer.name}
@@ -202,16 +202,16 @@ export default async function ServiceDetailPage({
                   />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-silver-500)]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#71717a]">
                     Reviewed by
                   </p>
-                  <p className="text-sm font-normal text-white truncate">
+                  <p className="truncate text-sm font-semibold text-[#111113]">
                     {reviewer.name}
-                    <span className="ml-1.5 text-[color:var(--color-silver-400)] font-normal">
+                    <span className="ml-1.5 font-normal text-[#52525b]">
                       &middot; {reviewer.role}
                     </span>
                   </p>
-                  <p className="text-[10px] text-[color:var(--color-silver-500)]">
+                  <p className="text-[10px] text-[#71717a]">
                     {reviewer.cert}
                   </p>
                 </div>
@@ -219,17 +219,17 @@ export default async function ServiceDetailPage({
 
               {service.comparison ? (
                 <div className="mt-10">
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-silver-400)]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#52525b]">
                     Service Comparison
                   </p>
-                  <div className="mt-4 overflow-hidden rounded-xl border border-white/10">
+                  <div className="mt-4 overflow-hidden rounded-xl border border-black/10">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="bg-white/[0.04] text-[color:var(--color-silver-300)]">
+                        <tr className="bg-[#111113] text-white/90">
                           {service.comparison.headers.map((h, i) => (
                             <th
                               key={i}
-                              className="px-4 py-3 text-left font-semibold uppercase tracking-[0.16em] text-xs"
+                              className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.16em]"
                             >
                               {h}
                             </th>
@@ -240,15 +240,15 @@ export default async function ServiceDetailPage({
                         {service.comparison.rows.map((r, i) => (
                           <tr
                             key={i}
-                            className="border-t border-white/5 hover:bg-white/[0.03]"
+                            className="border-t border-black/[0.07] hover:bg-black/[0.02]"
                           >
-                            <td className="px-4 py-3 text-white/90">
+                            <td className="px-4 py-3 font-medium text-[#111113]">
                               {r.label}
                             </td>
                             {r.values.map((v, j) => (
                               <td
                                 key={j}
-                                className="px-4 py-3 text-center text-[color:var(--color-silver-300)]"
+                                className="px-4 py-3 text-center text-[#3f3f46]"
                               >
                                 {v}
                               </td>
@@ -261,16 +261,16 @@ export default async function ServiceDetailPage({
                 </div>
               ) : (
                 <div className="mt-10">
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-silver-400)]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#52525b]">
                     {service.bullets.heading}
                   </p>
                   <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                     {service.bullets.items.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-white/90"
+                        className="flex items-start gap-3 rounded-xl border border-black/[0.08] bg-[#f6f6f4] p-4 text-sm text-[#18181b]"
                       >
-                        <span className="silver-tick mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full">
+                        <span className="tick-dark mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full">
                           <Check size={12} strokeWidth={2.5} />
                         </span>
                         {item}
@@ -281,19 +281,19 @@ export default async function ServiceDetailPage({
               )}
 
               <div className="mt-10">
-                <p className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-silver-400)]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#52525b]">
                   Our Process
                 </p>
                 <ol className="mt-4 grid gap-3">
                   {service.process.map((step, i) => (
                     <li
                       key={i}
-                      className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.02] p-4"
+                      className="flex items-center gap-4 rounded-xl border border-black/[0.08] bg-[#f6f6f4] p-4"
                     >
-                      <span className="chrome-badge inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs">
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111113] text-xs font-semibold text-white">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <p className="text-sm leading-relaxed text-[color:var(--color-silver-200)]">
+                      <p className="text-sm leading-relaxed text-[#27272a]">
                         {step}
                       </p>
                     </li>
@@ -304,24 +304,24 @@ export default async function ServiceDetailPage({
           </div>
 
           <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-2xl glass-card ring-silver p-7">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-silver-400)]">
+            <div className="surface-light rounded-2xl p-7">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#52525b]">
                 Ready to Book?
               </p>
-              <h3 className="mt-3 text-2xl font-semibold text-white">
+              <h3 className="mt-3 text-2xl font-semibold text-[#111113]">
                 Speak with a Mercedes-Benz specialist today.
               </h3>
-              <p className="mt-3 text-sm text-[color:var(--color-silver-400)]">
+              <p className="mt-3 text-sm text-[#4a4a52]">
                 12-month warranty on parts and labour. Free collection and
                 delivery across Dubai.
               </p>
               <div className="mt-5">
-                <CTAButton label="Get a Free Quote" />
+                <CTAButton label="Get a Free Quote" variant="obsidian" />
               </div>
             </div>
 
-            <div className="rounded-2xl glass-card ring-silver p-7">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-silver-400)]">
+            <div className="surface-light rounded-2xl p-7">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#52525b]">
                 Other Services
               </p>
               <ul className="mt-4 space-y-1.5">
@@ -329,12 +329,12 @@ export default async function ServiceDetailPage({
                   <li key={o.slug}>
                     <Link
                       href={`/services/${o.slug}`}
-                      className="group flex items-center justify-between rounded-lg px-3 py-2.5 text-sm text-[color:var(--color-silver-300)] hover:bg-white/[0.05] hover:text-white transition"
+                      className="group flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-[#3f3f46] transition hover:bg-black/[0.05] hover:text-[#111113]"
                     >
                       <span>{o.shortTitle}</span>
                       <ArrowRight
                         size={14}
-                        className="opacity-0 -translate-x-1 transition group-hover:opacity-100 group-hover:translate-x-0"
+                        className="-translate-x-1 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100"
                       />
                     </Link>
                   </li>
@@ -346,7 +346,7 @@ export default async function ServiceDetailPage({
       </section>
 
       {service.faqs?.length ? (
-        <section className="pb-16 md:pb-24" aria-labelledby={`${service.slug}-faqs`}>
+        <section className="section-band py-16 md:py-24" aria-labelledby={`${service.slug}-faqs`}>
           <div className="container-page">
             <div className="mx-auto max-w-3xl">
               <p className="text-[11px] uppercase tracking-[0.28em] text-[color:var(--color-silver-400)]">

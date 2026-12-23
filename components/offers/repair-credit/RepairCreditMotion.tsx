@@ -53,7 +53,8 @@ const CARD_MS = 1500;
 
 type Track = { el: Element | null; keyframes: Keyframe[]; options: KeyframeAnimationOptions };
 
-export function RepairCreditMotion() {
+export function RepairCreditMotion({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  const light = tone === "light";
   const root = useRef<HTMLDivElement>(null);
   const cardTilt = useRef<HTMLDivElement>(null);
   const cardSway = useRef<HTMLDivElement>(null);
@@ -289,13 +290,25 @@ export function RepairCreditMotion() {
     >
       {/* ── Gift card ─────────────────────────────────────────────────── */}
       <div>
-        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.28em] text-silver-shine">
+        <p
+          className={`text-[0.6875rem] font-semibold uppercase tracking-[0.28em] ${
+            light ? "text-[#52525b]" : "text-silver-shine"
+          }`}
+        >
           Repair credit
         </p>
-        <h3 className="text-display mt-3 font-display text-3xl text-white md:text-4xl">
+        <h3
+          className={`text-display mt-3 font-display text-3xl md:text-4xl ${
+            light ? "!text-[#111113]" : "text-white"
+          }`}
+        >
           AED 500, on a gift card.
         </h3>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-[color:var(--color-silver-400)] md:text-base">
+        <p
+          className={`mt-3 max-w-md text-sm leading-relaxed md:text-base ${
+            light ? "text-[#4a4a52]" : "text-[color:var(--color-silver-400)]"
+          }`}
+        >
           Issued in your name with your minor or major service, and spent as
           credit toward any repair.
         </p>
@@ -309,7 +322,9 @@ export function RepairCreditMotion() {
           <div
             ref={cardShadow}
             aria-hidden
-            className="pointer-events-none absolute inset-x-[10%] bottom-0 h-10 rounded-[50%] bg-black/70 blur-2xl"
+            className={`pointer-events-none absolute inset-x-[10%] bottom-0 h-10 rounded-[50%] blur-2xl ${
+              light ? "bg-black/30" : "bg-black/70"
+            }`}
           />
           <div
             ref={cardTilt}
@@ -359,13 +374,25 @@ export function RepairCreditMotion() {
 
       {/* ── Maintenance booklet ───────────────────────────────────────── */}
       <div>
-        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.28em] text-silver-shine">
+        <p
+          className={`text-[0.6875rem] font-semibold uppercase tracking-[0.28em] ${
+            light ? "text-[#52525b]" : "text-silver-shine"
+          }`}
+        >
           Service record
         </p>
-        <h3 className="text-display mt-3 font-display text-3xl text-white md:text-4xl">
+        <h3
+          className={`text-display mt-3 font-display text-3xl md:text-4xl ${
+            light ? "!text-[#111113]" : "text-white"
+          }`}
+        >
           Every service documented.
         </h3>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-[color:var(--color-silver-400)] md:text-base">
+        <p
+          className={`mt-3 max-w-md text-sm leading-relaxed md:text-base ${
+            light ? "text-[#4a4a52]" : "text-[color:var(--color-silver-400)]"
+          }`}
+        >
           Stamped into your maintenance booklet. A service record from us
           retains your vehicle&apos;s value.
         </p>
@@ -478,7 +505,11 @@ export function RepairCreditMotion() {
             </div>
           </div>
         </div>
-        <p className="mt-4 text-center text-[0.625rem] uppercase tracking-[0.22em] text-cream/40">
+        <p
+          className={`mt-4 text-center text-[0.625rem] uppercase tracking-[0.22em] ${
+            light ? "text-[#71717a]" : "text-cream/40"
+          }`}
+        >
           Tap the booklet to stamp it again
         </p>
       </div>

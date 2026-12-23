@@ -174,25 +174,25 @@ export default function ServicesPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
       />
 
-      <section className="pb-16 md:pb-24" aria-labelledby="repair-areas">
+      <section className="band-light py-16 md:py-24" aria-labelledby="repair-areas">
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.32em] text-silver-shine">
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.32em] text-[#52525b]">
               What We Repair
             </p>
             <h2
               id="repair-areas"
-              className="text-display text-title mt-5 font-normal text-cream"
+              className="text-display text-title mt-5 font-normal text-[#111113]"
             >
               {preserveBrandWrap("Mercedes-Benz repairs, diagnosed properly")}
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-[color:var(--color-silver-300)]">
+            <p className="mt-5 text-base leading-relaxed text-[#4a4a52]">
               {preserveBrandWrap(
                 `From a warning light to a full engine rebuild, our Al Quoz workshop repairs Mercedes-Benz cars and nothing else. That focus means our technicians see the same faults again and again across every model, and fix them right the first time. Rated ${site.reviews.rating} from ${site.reviews.count} Google reviews.`
               )}
             </p>
             <div className="mt-7">
-              <CTAButton label="Get a Free Quote" />
+              <CTAButton label="Get a Free Quote" variant="obsidian" />
             </div>
           </div>
 
@@ -201,12 +201,12 @@ export default function ServicesPage() {
               <li key={area.href}>
                 <Link
                   href={area.href}
-                  className="group block h-full rounded-2xl glass-card ring-silver p-6 transition hover:bg-white/[0.04]"
+                  className="group surface-light block h-full rounded-2xl p-6 transition hover:-translate-y-0.5"
                 >
-                  <h3 className="text-base font-semibold text-white">
+                  <h3 className="text-base font-semibold text-[#111113]">
                     {preserveBrandWrap(area.name)}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--color-silver-400)]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#52525b]">
                     {area.detail}
                   </p>
                 </Link>
@@ -244,31 +244,31 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section-band py-20 md:py-28" aria-labelledby="why-independent">
+      <section className="band-light py-20 md:py-28" aria-labelledby="why-independent">
         <div className="container-page grid gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="rounded-2xl glass-card ring-silver p-7 md:p-10">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-silver-400)]">
+          <div className="surface-light rounded-2xl p-7 md:p-10">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#52525b]">
               Why SilberArrows
             </p>
             <h2
               id="why-independent"
-              className="text-display text-title mt-3 font-normal text-cream"
+              className="text-display text-title mt-3 font-normal text-[#111113]"
             >
               {preserveBrandWrap("An independent Mercedes-Benz repair centre")}
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[color:var(--color-silver-400)]">
+            <p className="mt-4 text-sm leading-relaxed text-[#4a4a52]">
               {preserveBrandWrap(
                 "Dealer-level diagnostics and genuine parts, with a published labour rate and a more personal service. See our "
               )}
-              <Link href="/service-pricing" className="text-white underline underline-offset-4 hover:text-[color:var(--color-platinum)]">
+              <Link href="/service-pricing" className="font-medium text-[#111113] underline underline-offset-4 hover:text-[#3f3f46]">
                 Mercedes-Benz service pricing
               </Link>
               .
             </p>
             <ul className="mt-6 grid gap-3">
               {reasons.map((r) => (
-                <li key={r} className="flex items-start gap-3 text-sm text-white/90">
-                  <span className="silver-tick mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full">
+                <li key={r} className="flex items-start gap-3 text-sm text-[#18181b]">
+                  <span className="tick-dark mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full">
                     <Check size={12} strokeWidth={2.5} />
                   </span>
                   {preserveBrandWrap(r)}
@@ -277,14 +277,14 @@ export default function ServicesPage() {
             </ul>
           </div>
 
-          <div className="rounded-2xl glass-card ring-silver p-7 md:p-10">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-silver-400)]">
+          <div className="surface-light rounded-2xl p-7 md:p-10">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#52525b]">
               Models We Repair
             </p>
-            <h2 className="text-display text-title mt-3 font-normal text-cream">
+            <h2 className="text-display text-title mt-3 font-normal text-[#111113]">
               {preserveBrandWrap("Every Mercedes-Benz, from A-Class to SLR")}
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[color:var(--color-silver-400)]">
+            <p className="mt-4 text-sm leading-relaxed text-[#4a4a52]">
               {preserveBrandWrap(
                 "Current, older and classic Mercedes-Benz passenger cars, including AMG and Mercedes-EQ."
               )}
@@ -293,7 +293,7 @@ export default function ServicesPage() {
               {modelGroups.map((m) => (
                 <li
                   key={m}
-                  className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-[color:var(--color-silver-200)]"
+                  className="rounded-lg border border-black/10 bg-[#f6f6f4] px-3 py-2 text-sm text-[#27272a]"
                 >
                   {preserveBrandWrap(m)}
                 </li>
@@ -303,32 +303,32 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <Services />
+      <Services tone="dark" />
 
-      <section className="section-band py-20 md:py-28" aria-labelledby="repair-faqs">
+      <section className="band-light py-20 md:py-28" aria-labelledby="repair-faqs">
         <div className="container-page">
           <div className="mx-auto max-w-3xl">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[color:var(--color-silver-400)]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#52525b]">
               Frequently Asked Questions
             </p>
             <h2
               id="repair-faqs"
-              className="text-display text-title mt-3 font-normal text-cream"
+              className="text-display text-title mt-3 font-normal text-[#111113]"
             >
               {preserveBrandWrap("Mercedes-Benz Repair Dubai FAQs")}
             </h2>
-            <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
+            <div className="mt-8 divide-y divide-black/10 border-y border-black/10">
               {repairFaqs.map((faq) => (
                 <details key={faq.question} className="group py-5">
                   <summary className="flex cursor-pointer list-none items-start justify-between gap-5 text-left marker:hidden [&::-webkit-details-marker]:hidden">
-                    <span className="text-base font-normal leading-snug text-white md:text-lg">
+                    <span className="text-base font-medium leading-snug text-[#111113] md:text-lg">
                       {faq.question}
                     </span>
-                    <span className="silver-tick mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition duration-300 group-open:rotate-45">
+                    <span className="tick-dark mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition duration-300 group-open:rotate-45">
                       <Plus size={14} strokeWidth={2.5} />
                     </span>
                   </summary>
-                  <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[color:var(--color-silver-300)] md:text-[0.9375rem]">
+                  <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#4a4a52] md:text-[0.9375rem]">
                     {faq.answer}
                   </p>
                 </details>
@@ -338,7 +338,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <Contact />
+      <Contact tone="dark" />
     </>
   );
 }

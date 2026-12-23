@@ -118,13 +118,13 @@ export default async function BlogCategoryPagedPage({
         ]}
       />
 
-      <section className="pb-16 md:pb-24">
+      <section className="band-light py-14 md:py-20">
         <div className="container-page">
-          <CategoryPills categories={categories} activeSlug={slug} />
+          <CategoryPills categories={categories} activeSlug={slug} tone="light" />
 
           <div className="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((p) => (
-              <PostCard key={p.id} post={p} />
+              <PostCard key={p.id} post={p} tone="light" />
             ))}
           </div>
 
@@ -132,6 +132,7 @@ export default async function BlogCategoryPagedPage({
             page={page}
             totalPages={pagination.totalPages}
             basePath={`/blog/category/${slug}`}
+            tone="light"
           />
         </div>
       </section>

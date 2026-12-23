@@ -32,20 +32,21 @@ export function RepairCreditOffer({ offer }: { offer: Offer }) {
         ]}
       />
 
-      <section className="relative border-b border-white/[0.06] py-14 md:py-20">
+      <section className="band-light relative py-14 md:py-20">
         <div className="container-page">
-          <RepairCreditMotion />
+          <RepairCreditMotion tone="light" />
         </div>
       </section>
 
       <OfferLeadSection
+        tone="dark"
         title="Book your service"
         intro="Leave your name and WhatsApp number. We'll book your minor or major service and apply your AED 500 repair credit."
         highlights={offer.highlights}
         submitLabel="Book My Service"
       />
 
-      <RepairCreditStory offer={offer} />
+      <RepairCreditStory offer={offer} tone="light" />
 
       <OfferMobileBar label="Book a Service" />
     </>

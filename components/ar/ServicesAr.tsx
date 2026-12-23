@@ -1,18 +1,27 @@
 import Image from "next/image";
 import { servicesAr } from "@/lib/content-ar";
 import { SectionHeaderAr } from "@/components/ar/SectionHeaderAr";
+import { cn } from "@/lib/utils";
 
 /**
  * Arabic services grid. Cards are intentionally not links: the English
  * service pages would break the Arabic experience, and a paid landing page
  * should keep the visitor moving toward the contact CTA.
  */
-export function ServicesAr() {
+export function ServicesAr({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  const light = tone === "light";
+
   return (
-    <section className="relative border-t border-white/[0.06] py-20 md:py-28">
+    <section
+      className={cn(
+        "relative py-20 md:py-28",
+        light ? "band-light" : "border-t border-white/[0.06]"
+      )}
+    >
       <div className="container-page">
         <div className="reveal">
           <SectionHeaderAr
+            tone={tone}
             eyebrow={servicesAr.eyebrow}
             title={servicesAr.title}
             intro={servicesAr.intro}
@@ -24,7 +33,10 @@ export function ServicesAr() {
           {servicesAr.items.map((service) => (
             <div
               key={service.title}
-              className="surface group relative block overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1"
+              className={cn(
+                "group relative block overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1",
+                light ? "shadow-[0_12px_28px_rgba(0,0,0,0.12)]" : "surface"
+              )}
             >
               <div className="relative aspect-[4/5] w-full md:aspect-[5/4] lg:aspect-[4/5]">
                 <Image

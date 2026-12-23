@@ -1,8 +1,17 @@
 import { ArrowUpLeft, Quote, Star } from "lucide-react";
 import { reviews } from "@/lib/reviews";
 import { relativeWhenAr, reviewsAr, siteAr } from "@/lib/content-ar";
+import { cn } from "@/lib/utils";
 
-function Stars({ rating, size = 13 }: { rating: number; size?: number }) {
+function Stars({
+  rating,
+  size = 13,
+  light = false,
+}: {
+  rating: number;
+  size?: number;
+  light?: boolean;
+}) {
   return (
     <span className="flex items-center gap-0.5" aria-label={`${rating} من 5`}>
       {[...Array(5)].map((_, i) => (
@@ -11,8 +20,10 @@ function Stars({ rating, size = 13 }: { rating: number; size?: number }) {
           size={size}
           className={
             i < rating
-              ? "fill-[color:var(--color-platinum)] text-[color:var(--color-platinum)]"
-              : "fill-white/10 text-white/10"
+              ? "fill-[#D99B26] text-[#D99B26]"
+              : light
+                ? "fill-black/10 text-black/10"
+                : "fill-white/10 text-white/10"
           }
         />
       ))}
@@ -25,11 +36,16 @@ function Stars({ rating, size = 13 }: { rating: number; size?: number }) {
  * original English (isolated LTR) rather than translated — a translated review
  * is no longer the customer's words. The framing, rating and dates are Arabic.
  */
-export function ReviewsAr() {
+export function ReviewsAr({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  const light = tone === "light";
+
   return (
     <section
       id="reviews"
-      className="relative scroll-mt-28 border-t border-white/[0.06] py-20 md:py-28"
+      className={cn(
+        "relative scroll-mt-28 py-20 md:py-28",
+        light ? "band-light" : "border-t border-white/[0.06]"
+      )}
       aria-labelledby="reviews-title"
     >
       <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-10">
@@ -37,31 +53,59 @@ export function ReviewsAr() {
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
             <div className="flex items-center gap-3">
-              <p className="text-[12px] font-semibold text-silver-shine">
+              <p
+                className={cn(
+                  "text-[12px] font-semibold",
+                  light ? "text-[#52525b]" : "text-silver-shine"
+                )}
+              >
                 {reviewsAr.eyebrow}
               </p>
             </div>
             <h2
               id="reviews-title"
-              className="text-display text-title mt-5 font-normal text-cream"
+              className={cn(
+                "text-display text-title mt-5 font-normal",
+                light ? "!text-[#111113]" : "text-cream"
+              )}
             >
               {reviewsAr.title}
             </h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-[color:var(--color-silver-300)] md:text-lg">
+            <p
+              className={cn(
+                "mt-5 max-w-md text-base leading-relaxed md:text-lg",
+                light ? "text-[#4a4a52]" : "text-[color:var(--color-silver-300)]"
+              )}
+            >
               {reviewsAr.intro}
             </p>
 
             {/* Aggregate rating — oversized numeral */}
-            <div className="mt-8 flex items-end gap-5 border-t border-white/10 pt-6">
+            <div
+              className={cn(
+                "mt-8 flex items-end gap-5 border-t pt-6",
+                light ? "border-black/10" : "border-white/10"
+              )}
+            >
               <span
                 dir="ltr"
-                className="text-[4.5rem] font-semibold leading-[0.85] text-silver-shine sm:text-[5.5rem]"
+                className={cn(
+                  "text-[4.5rem] font-semibold leading-[0.85] sm:text-[5.5rem]",
+                  light ? "text-[#111113]" : "text-silver-shine"
+                )}
               >
                 {siteAr.reviews.rating}
               </span>
               <span className="flex flex-col gap-1.5 pb-1.5">
-                <Stars rating={5} size={16} />
-                <span className="text-xs text-[color:var(--color-silver-400)]">
+                <Stars rating={5} size={16} light={light} />
+                <span
+                  className={cn(
+                    "text-xs",
+                    light
+                      ? "text-[#52525b]"
+                      : "text-[color:var(--color-silver-400)]"
+                  )}
+                >
                   {siteAr.reviews.count} {reviewsAr.countLabel}
                 </span>
               </span>
@@ -71,7 +115,10 @@ export function ReviewsAr() {
               href={siteAr.reviews.url}
               target="_blank"
               rel="noreferrer"
-              className="btn-ghost mt-7 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold"
+              className={cn(
+                light ? "btn-outline-dark" : "btn-ghost",
+                "mt-7 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold"
+              )}
             >
               {reviewsAr.readAll}
               <ArrowUpLeft size={14} />
@@ -84,31 +131,64 @@ export function ReviewsAr() {
           {reviews.map((r, i) => (
             <figure
               key={i}
-              className="reveal surface relative mb-4 break-inside-avoid overflow-hidden rounded-2xl p-6 md:p-7"
+              className={cn(
+                "reveal relative mb-4 break-inside-avoid overflow-hidden rounded-2xl p-6 md:p-7",
+                light ? "surface-light" : "surface"
+              )}
             >
               <Quote
                 aria-hidden
                 size={56}
                 strokeWidth={1}
-                className="pointer-events-none absolute -start-2 -top-2 text-white/[0.06]"
+                className={cn(
+                  "pointer-events-none absolute -start-2 -top-2",
+                  light ? "text-black/[0.05]" : "text-white/[0.06]"
+                )}
               />
-              <Stars rating={r.rating} />
+              <Stars rating={r.rating} light={light} />
               <blockquote
                 lang="en"
                 dir="ltr"
-                className="mt-4 text-start text-[15px] leading-relaxed text-[color:var(--color-silver-200)]"
+                className={cn(
+                  "mt-4 text-start text-[15px] leading-relaxed",
+                  light
+                    ? "text-[#27272a]"
+                    : "text-[color:var(--color-silver-200)]"
+                )}
               >
                 “{r.text}”
               </blockquote>
-              <figcaption className="mt-6 flex items-center gap-3 border-t border-white/[0.06] pt-4">
-                <span className="chrome-badge inline-flex h-9 w-9 items-center justify-center rounded-full text-xs">
+              <figcaption
+                className={cn(
+                  "mt-6 flex items-center gap-3 border-t pt-4",
+                  light ? "border-black/[0.08]" : "border-white/[0.06]"
+                )}
+              >
+                <span
+                  className={cn(
+                    "inline-flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold",
+                    light ? "bg-[#111113] text-white" : "chrome-badge"
+                  )}
+                >
                   {r.name.charAt(0)}
                 </span>
                 <span className="flex flex-col leading-tight">
-                  <span className="text-sm font-semibold text-white">
+                  <span
+                    className={cn(
+                      "text-sm font-semibold",
+                      light ? "text-[#111113]" : "text-white"
+                    )}
+                  >
                     <bdi>{r.name}</bdi>
                   </span>
-                  <span className="text-[11px] text-[color:var(--color-silver-500)]">
+                  <span
+                    className={cn(
+                      "text-[11px]",
+                      light
+                        ? "text-[#71717a]"
+                        : "text-[color:var(--color-silver-500)]"
+                    )}
+                  >
                     {reviewsAr.googleReview} · {relativeWhenAr(r.daysAgo)}
                   </span>
                 </span>

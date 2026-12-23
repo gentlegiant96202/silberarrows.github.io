@@ -34,7 +34,14 @@ function buildMessage(
   );
 }
 
-export function ServiceCareCalculator({ className }: { className?: string }) {
+export function ServiceCareCalculator({
+  tone = "dark",
+  className,
+}: {
+  tone?: "dark" | "light";
+  className?: string;
+}) {
+  const light = tone === "light";
   const models = useMemo(() => getServiceCareModels(), []);
   const [model, setModel] = useState("");
   const [variant, setVariant] = useState("");
@@ -90,7 +97,8 @@ export function ServiceCareCalculator({ className }: { className?: string }) {
       id="servicecare"
       className={cn(
         // scroll-mt clears the sticky header when deep-linked from offer pages
-        "relative scroll-mt-24 border-t border-white/[0.06] py-20 md:scroll-mt-28 md:py-28",
+        "relative scroll-mt-24 py-16 md:scroll-mt-28 md:py-24",
+        light ? "band-light" : "border-t border-white/[0.06]",
         className
       )}
     >
@@ -98,7 +106,7 @@ export function ServiceCareCalculator({ className }: { className?: string }) {
         {/* No in-section header: this sits directly under the page hero, which
             already carries the title and intro. */}
         <QuotePanel
-          className="mt-10 md:mt-12"
+          tone={tone}
           title={<>Build your quote &mdash; interactive</>}
           status={
             selectedSummary
@@ -111,7 +119,14 @@ export function ServiceCareCalculator({ className }: { className?: string }) {
           onReset={reset}
           note={
             model && variant && hasYears && !year ? (
-              <p className="mt-4 text-sm text-[color:var(--color-silver-300)]">
+              <p
+                className={cn(
+                  "mt-4 text-sm",
+                  light
+                    ? "text-[#4a4a52]"
+                    : "text-[color:var(--color-silver-300)]"
+                )}
+              >
                 Select your model year to view pricing.
               </p>
             ) : null
@@ -124,6 +139,7 @@ export function ServiceCareCalculator({ className }: { className?: string }) {
             )}
           >
             <Select
+              tone={tone}
               step={1}
               label="Start here: Choose your model"
               value={model}
@@ -132,6 +148,7 @@ export function ServiceCareCalculator({ className }: { className?: string }) {
               placeholder="Select model"
             />
             <Select
+              tone={tone}
               step={2}
               label="Variant"
               value={variant}
@@ -142,6 +159,7 @@ export function ServiceCareCalculator({ className }: { className?: string }) {
             />
             {hasYears && (
               <Select
+                tone={tone}
                 step={3}
                 label="Year"
                 value={year}
@@ -156,6 +174,7 @@ export function ServiceCareCalculator({ className }: { className?: string }) {
 
         <div className="mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
           <TierCard
+            tone={tone}
             tierName="Standard"
             headingLevel="h2"
             coverageLabel={SERVICECARE_TERMS.standard.label}
@@ -180,6 +199,7 @@ export function ServiceCareCalculator({ className }: { className?: string }) {
             }
           />
           <TierCard
+            tone={tone}
             tierName="Premium"
             headingLevel="h2"
             featured

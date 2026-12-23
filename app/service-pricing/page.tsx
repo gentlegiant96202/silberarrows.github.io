@@ -41,45 +41,47 @@ export default function ServicePricingPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Service Pricing" }]}
       />
 
-      <section className="pb-16 md:pb-24">
+      <section className="band-light py-16 md:py-24">
         <div className="container-page">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[color:var(--color-silver-400)]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#52525b]">
               Book Your Service
             </p>
-            <h2 className="text-display text-title mt-3 font-normal text-cream">
+            <h2 className="text-display text-title mt-3 font-normal !text-[#111113]">
               Transparent, all-inclusive pricing
             </h2>
-            <p className="mt-4 text-base text-[color:var(--color-silver-400)]">
+            <p className="mt-4 text-base text-[#4a4a52]">
               Our service pricing is packaged to include parts and labour.
             </p>
           </div>
 
-          <PricingTable className="mt-12" rows={pricing.rows} striped />
+          <PricingTable className="mt-12" rows={pricing.rows} striped tone="light" />
 
           <div className="mt-10">
-            <h3 className="text-xs uppercase tracking-[0.22em] text-[color:var(--color-silver-300)]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#3f3f46]">
               Mercedes EQ
             </h3>
-            <PricingTable className="mt-4" rows={pricing.eq} />
+            <PricingTable className="mt-4" rows={pricing.eq} tone="light" />
           </div>
 
-          <ul className="mt-10 space-y-2 text-xs text-[color:var(--color-silver-500)]">
+          <ul className="mt-10 space-y-2 text-xs text-[#52525b]">
             {pricing.notes.map((n, i) => (
               <li key={i} className="flex gap-2">
-                <span className="text-[color:var(--color-silver-700)]">
-                  &middot;
-                </span>
+                <span className="text-[#a1a1aa]">&middot;</span>
                 <span>{n}</span>
               </li>
             ))}
           </ul>
+        </div>
+      </section>
 
-          <div className="mt-14 rounded-2xl glass-card ring-silver p-8 md:p-10 text-center">
-            <h3 className="text-2xl md:text-3xl font-semibold text-silver-shine">
+      <section className="section-band py-16 md:py-24">
+        <div className="container-page">
+          <div className="rounded-2xl glass-card ring-silver p-8 text-center md:p-12">
+            <h3 className="text-display text-2xl font-normal text-cream md:text-4xl">
               Ready to Book?
             </h3>
-            <p className="mt-3 text-sm text-[color:var(--color-silver-400)] max-w-xl mx-auto">
+            <p className="mx-auto mt-3 max-w-xl text-sm text-[color:var(--color-silver-300)] md:text-base">
               Speak directly with a service advisor for an exact quote tailored
               to your model.
             </p>

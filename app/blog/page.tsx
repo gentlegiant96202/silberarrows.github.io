@@ -88,17 +88,17 @@ export default async function BlogIndexPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Blog" }]}
       />
 
-      <section className="pb-16 md:pb-24">
+      <section className="band-light py-14 md:py-20">
         <div className="container-page">
-          <CategoryPills categories={categories} />
+          <CategoryPills categories={categories} tone="light" />
 
           {posts.length === 0 ? (
-            <EmptyState />
+            <EmptyState tone="light" />
           ) : (
             <>
               {featured ? (
                 <div className="mt-10">
-                  <FeaturePostCard post={featured} />
+                  <FeaturePostCard post={featured} tone="light" />
                 </div>
               ) : null}
 
@@ -110,7 +110,7 @@ export default async function BlogIndexPage() {
                   }
                 >
                   {gridPosts.map((p) => (
-                    <PostCard key={p.id} post={p} />
+                    <PostCard key={p.id} post={p} tone="light" />
                   ))}
                 </div>
               ) : null}
@@ -119,6 +119,7 @@ export default async function BlogIndexPage() {
                 page={1}
                 totalPages={pagination.totalPages}
                 basePath="/blog"
+                tone="light"
               />
             </>
           )}

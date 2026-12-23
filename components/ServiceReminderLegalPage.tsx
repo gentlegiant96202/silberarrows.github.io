@@ -24,9 +24,11 @@ export function ServiceReminderLegalPage({
     <>
       <BreadcrumbSchema items={breadcrumbItems} />
       <PageHero title={title} intro={intro} crumbs={crumbs} />
-      <section className="pb-16 md:pb-24">
+      <section className="band-light py-16 md:py-24">
         <div className="container-page">
-          <article className="prose-blog mx-auto max-w-3xl">{children}</article>
+          <article className="prose-blog-light mx-auto max-w-3xl">
+            {children}
+          </article>
         </div>
       </section>
     </>

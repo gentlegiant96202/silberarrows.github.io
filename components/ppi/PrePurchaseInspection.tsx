@@ -30,13 +30,23 @@ const EYEBROW =
   "text-[0.6875rem] font-semibold uppercase tracking-[0.32em] text-silver-shine";
 const BODY =
   "text-base leading-relaxed text-[color:var(--color-silver-300)] md:text-[1.0625rem]";
+const BODY_LIGHT =
+  "text-base leading-relaxed text-[#4a4a52] md:text-[1.0625rem]";
 const LINK =
   "text-white underline underline-offset-4 transition hover:text-[color:var(--color-platinum)]";
+const LINK_LIGHT =
+  "font-medium text-[#111113] underline underline-offset-4 transition hover:text-[#3f3f46]";
 
 const tierTone = {
   immediate: "bg-red-400 shadow-[0_0_14px_rgba(248,113,113,0.7)]",
   upcoming: "bg-amber-300 shadow-[0_0_14px_rgba(252,211,77,0.6)]",
   monitor: "silver-dot",
+} as const;
+
+const tierToneLight = {
+  immediate: "bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.45)]",
+  upcoming: "bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.45)]",
+  monitor: "bg-[#111113]",
 } as const;
 
 function Price({
@@ -60,11 +70,24 @@ function Price({
   );
 }
 
-function RelatedReading({ href, label }: { href: string; label: string }) {
+function RelatedReading({
+  href,
+  label,
+  light = false,
+}: {
+  href: string;
+  label: string;
+  light?: boolean;
+}) {
   return (
-    <p className="mt-6 text-sm text-[color:var(--color-silver-400)]">
+    <p
+      className={cn(
+        "mt-6 text-sm",
+        light ? "text-[#52525b]" : "text-[color:var(--color-silver-400)]"
+      )}
+    >
       Related reading:{" "}
-      <Link href={href} className={LINK}>
+      <Link href={href} className={light ? LINK_LIGHT : LINK}>
         {label}
       </Link>
     </p>
@@ -176,23 +199,23 @@ export function PrePurchaseInspection({
         </div>
       </section>
 
-      {/* ── Why it matters ─────────────────────────────────────────────── */}
-      <section className="section-band border-t-0 py-20 md:py-28" aria-labelledby="ppi-why">
+      {/* ── Why it matters (LIGHT) ────────────────────────────────────── */}
+      <section className="band-light py-20 md:py-28" aria-labelledby="ppi-why">
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="reveal lg:col-span-5">
             <div className="lg:sticky lg:top-32">
-              <h2 id="ppi-why" className="text-display text-title font-normal text-cream">
+              <h2 id="ppi-why" className="text-display text-title font-normal !text-[#111113]">
                 <BrandText text={ppiWhy.title} />
               </h2>
             </div>
           </div>
-          <div className="reveal space-y-6 lg:col-span-7 lg:border-l lg:border-white/10 lg:pl-10">
+          <div className="reveal space-y-6 lg:col-span-7 lg:border-l lg:border-black/15 lg:pl-10">
             {ppiWhy.paragraphs.map((p, i) => (
               <p
                 key={p}
                 className={cn(
-                  BODY,
-                  i === 0 && "text-lg text-cream/90 md:text-xl md:leading-relaxed"
+                  BODY_LIGHT,
+                  i === 0 && "text-lg font-medium text-[#111113] md:text-xl md:leading-relaxed"
                 )}
               >
                 {preserveBrandWrap(p)}
@@ -318,25 +341,25 @@ export function PrePurchaseInspection({
         </div>
       </section>
 
-      {/* ── When problems are found ────────────────────────────────────── */}
-      <section className="section-band py-20 md:py-28" aria-labelledby="ppi-findings">
+      {/* ── When problems are found (LIGHT) ───────────────────────────── */}
+      <section className="band-light py-20 md:py-28" aria-labelledby="ppi-findings">
         <div className="container-page">
           <div className="reveal mx-auto max-w-3xl text-center">
-            <h2 id="ppi-findings" className="text-display text-title font-normal text-cream">
+            <h2 id="ppi-findings" className="text-display text-title font-normal !text-[#111113]">
               <BrandText text={ppiFindings.title} />
             </h2>
-            <p className={cn(BODY, "mt-5")}>{preserveBrandWrap(ppiFindings.intro)}</p>
+            <p className={cn(BODY_LIGHT, "mt-5")}>{preserveBrandWrap(ppiFindings.intro)}</p>
           </div>
 
           <ul className="reveal mt-12 grid gap-4 md:grid-cols-3">
             {ppiFindings.tiers.map((tier) => (
-              <li key={tier.label} className="surface rounded-2xl p-6 md:p-7">
+              <li key={tier.label} className="surface-light rounded-2xl p-6 md:p-7">
                 <span
                   aria-hidden
-                  className={cn("block h-2.5 w-2.5 rounded-full", tierTone[tier.tone])}
+                  className={cn("block h-2.5 w-2.5 rounded-full", tierToneLight[tier.tone])}
                 />
-                <p className="mt-5 text-lg text-white">{tier.label}:</p>
-                <p className="mt-2 text-sm leading-relaxed text-[color:var(--color-silver-300)]">
+                <p className="mt-5 text-lg font-semibold text-[#111113]">{tier.label}:</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#4a4a52]">
                   {preserveBrandWrap(tier.text)}
                 </p>
               </li>
@@ -346,13 +369,13 @@ export function PrePurchaseInspection({
           <div className="reveal mt-14 grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
             <div className="space-y-5 lg:col-span-6">
               {ppiFindings.paragraphs.map((p) => (
-                <p key={p} className={BODY}>
+                <p key={p} className={BODY_LIGHT}>
                   {preserveBrandWrap(p)}
                 </p>
               ))}
             </div>
             <div className="lg:col-span-6">
-              <div className="rounded-2xl bg-[#0a0a0a] p-4 sm:p-6">
+              <div className="rounded-2xl bg-[#0a0a0a] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.16)] sm:p-6">
                 <div className="relative aspect-[1245/743]">
                   <Image
                     src="/assets/images/ppi/report-and-credit-v2.webp"
@@ -456,21 +479,21 @@ export function PrePurchaseInspection({
         </div>
       </section>
 
-      {/* ── GCC and imported vehicles ──────────────────────────────────── */}
-      <section className="section-band py-20 md:py-28" aria-labelledby="ppi-imports">
+      {/* ── GCC and imported vehicles (LIGHT) ─────────────────────────── */}
+      <section className="band-light py-20 md:py-28" aria-labelledby="ppi-imports">
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="reveal lg:col-span-5">
-            <h2 id="ppi-imports" className="text-display text-title font-normal text-cream">
+            <h2 id="ppi-imports" className="text-display text-title font-normal !text-[#111113]">
               <BrandText text={ppiImports.title} />
             </h2>
           </div>
-          <div className="reveal space-y-5 lg:col-span-7 lg:border-l lg:border-white/10 lg:pl-10">
+          <div className="reveal space-y-5 lg:col-span-7 lg:border-l lg:border-black/15 lg:pl-10">
             {ppiImports.paragraphs.map((p) => (
-              <p key={p} className={BODY}>
+              <p key={p} className={BODY_LIGHT}>
                 {preserveBrandWrap(p)}
               </p>
             ))}
-            <RelatedReading {...ppiImports.reading} />
+            <RelatedReading {...ppiImports.reading} light />
           </div>
         </div>
       </section>
@@ -511,16 +534,16 @@ export function PrePurchaseInspection({
         </div>
       </section>
 
-      {/* ── Price and repair credit ────────────────────────────────────── */}
-      <section className="section-band py-20 md:py-28" aria-labelledby="ppi-price">
+      {/* ── Price and repair credit (LIGHT) ───────────────────────────── */}
+      <section className="band-light py-20 md:py-28" aria-labelledby="ppi-price">
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
           <div className="reveal min-w-0 lg:col-span-6">
-            <h2 id="ppi-price" className="text-display text-title font-normal text-cream">
+            <h2 id="ppi-price" className="text-display text-title font-normal !text-[#111113]">
               <BrandText text={ppiPricing.title} />
             </h2>
             <div className="mt-6 space-y-4">
               {ppiPricing.paragraphs.map((p) => (
-                <p key={p} className={BODY}>
+                <p key={p} className={BODY_LIGHT}>
                   {preserveBrandWrap(p)}
                 </p>
               ))}
@@ -528,7 +551,7 @@ export function PrePurchaseInspection({
           </div>
 
           <div className="reveal min-w-0 lg:col-span-6">
-            <div className="ring-chrome relative overflow-hidden rounded-2xl bg-[#0a0a0a] p-6 sm:p-7 md:p-10">
+            <div className="ring-chrome relative overflow-hidden rounded-2xl bg-[#0a0a0a] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.2)] sm:p-7 md:p-10">
               <div
                 aria-hidden
                 className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full opacity-50"
@@ -617,9 +640,9 @@ export function PrePurchaseInspection({
         </div>
       </section>
 
-      <Reviews />
+      <Reviews tone="light" />
 
-      {/* ── FAQs ───────────────────────────────────────────────────────── */}
+      {/* ── FAQs (DARK) ────────────────────────────────────────────────── */}
       <section className="section-band py-20 md:py-28" aria-labelledby="ppi-faqs">
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
@@ -654,43 +677,45 @@ export function PrePurchaseInspection({
         </div>
       </section>
 
-      {/* ── Closing CTA ────────────────────────────────────────────────── */}
+      {/* ── Closing CTA (LIGHT frame around dark showcase banner) ─────── */}
       <section
-        className="section-band relative isolate overflow-clip py-24 md:py-32"
+        className="band-light py-16 md:py-24"
         aria-labelledby="ppi-book"
       >
-        <div className="absolute inset-0 -z-10">
-          <Image
-            src="/assets/images/ppi/studio-wide.webp"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-[50%_60%] opacity-30"
-          />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,5,5,0.55)_0%,rgba(5,5,5,0.95)_75%)]" />
-        </div>
         <div className="container-page">
-          <div className="reveal mx-auto flex max-w-3xl flex-col items-center text-center">
-            <h2 id="ppi-book" className="text-display text-title font-normal text-cream">
-              <BrandText text={ppiClosing.title} />
-            </h2>
-            <p className={cn(BODY, "mt-5")}>{preserveBrandWrap(ppiClosing.text)}</p>
-            <div className="mt-8 grid w-full gap-5 border-y border-white/10 py-5 text-left sm:grid-cols-2 sm:gap-8">
-              <Price label={ppiClosing.price.label} value={ppiClosing.price.value} />
-              <Price
-                label={ppiClosing.credit.label}
-                value={ppiClosing.credit.value}
-                className="sm:border-l sm:border-white/10 sm:pl-8"
+          <div className="relative isolate overflow-hidden rounded-3xl bg-[#050505] px-6 py-16 shadow-[0_28px_70px_rgba(0,0,0,0.22)] ring-1 ring-black/15 sm:px-10 md:py-24">
+            <div className="absolute inset-0 -z-10">
+              <Image
+                src="/assets/images/ppi/studio-wide.webp"
+                alt=""
+                fill
+                sizes="100vw"
+                className="object-cover object-[50%_60%] opacity-35"
               />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,5,5,0.5)_0%,rgba(5,5,5,0.92)_75%)]" />
             </div>
-            <div className="flex justify-center">
-              <HeroActions label={cta} />
+            <div className="reveal mx-auto flex max-w-3xl flex-col items-center text-center">
+              <h2 id="ppi-book" className="text-display text-title font-normal !text-cream">
+                <BrandText text={ppiClosing.title} />
+              </h2>
+              <p className={cn(BODY, "mt-5")}>{preserveBrandWrap(ppiClosing.text)}</p>
+              <div className="mt-8 grid w-full gap-5 border-y border-white/10 py-5 text-left sm:grid-cols-2 sm:gap-8">
+                <Price label={ppiClosing.price.label} value={ppiClosing.price.value} />
+                <Price
+                  label={ppiClosing.credit.label}
+                  value={ppiClosing.credit.value}
+                  className="sm:border-l sm:border-white/10 sm:pl-8"
+                />
+              </div>
+              <div className="flex justify-center">
+                <HeroActions label={cta} />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <Contact />
+      <Contact tone="dark" />
     </>
   );
 }

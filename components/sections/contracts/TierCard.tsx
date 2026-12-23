@@ -11,7 +11,13 @@ function isIncluded(value: string): boolean {
   return value !== "dash";
 }
 
-function FeatureRow({ feature }: { feature: TierFeature }) {
+function FeatureRow({
+  feature,
+  light,
+}: {
+  feature: TierFeature;
+  light: boolean;
+}) {
   const included = isIncluded(feature.value);
 
   let rightText: string | null = null;
@@ -25,8 +31,12 @@ function FeatureRow({ feature }: { feature: TierFeature }) {
       className={cn(
         "flex items-start justify-between gap-4 py-3 text-sm",
         included
-          ? "text-white"
-          : "text-[color:var(--color-silver-600)] line-through"
+          ? light
+            ? "text-[#111113]"
+            : "text-white"
+          : light
+            ? "text-[#a1a1aa] line-through"
+            : "text-[color:var(--color-silver-600)] line-through"
       )}
     >
       <span className="flex min-w-0 items-start gap-3">
@@ -34,8 +44,12 @@ function FeatureRow({ feature }: { feature: TierFeature }) {
           className={cn(
             "mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px]",
             included
-              ? "silver-tick"
-              : "border border-white/10 bg-transparent text-[color:var(--color-silver-700)]"
+              ? light
+                ? "tick-dark"
+                : "silver-tick"
+              : light
+                ? "border border-black/15 bg-transparent text-[#a1a1aa]"
+                : "border border-white/10 bg-transparent text-[color:var(--color-silver-700)]"
           )}
         >
           {included ? <Check size={11} strokeWidth={2.5} /> : "\u2013"}
@@ -43,7 +57,12 @@ function FeatureRow({ feature }: { feature: TierFeature }) {
         <span className="leading-snug">{feature.name}</span>
       </span>
       {rightText && (
-        <span className="max-w-[50%] shrink-0 text-right text-xs uppercase leading-snug tracking-[0.12em] text-[color:var(--color-silver-400)]">
+        <span
+          className={cn(
+            "max-w-[50%] shrink-0 text-right text-xs uppercase leading-snug tracking-[0.12em]",
+            light ? "text-[#52525b]" : "text-[color:var(--color-silver-400)]"
+          )}
+        >
           {rightText}
         </span>
       )}
@@ -65,6 +84,7 @@ export function TierCard({
   hint,
   topLabel,
   footer,
+  tone = "dark",
   className,
   headingLevel = "h3",
 }: {
@@ -93,11 +113,13 @@ export function TierCard({
    * through the offer-aware contact modal.
    */
   footer?: React.ReactNode;
+  tone?: "dark" | "light";
   className?: string;
   /** Use "h2" when the card sits directly under the page H1 with no section heading. */
   headingLevel?: "h2" | "h3";
 }) {
   const TierHeading = headingLevel;
+  const light = tone === "light";
   const available = price !== null && price !== 0;
   const resolvedTopLabel =
     topLabel ??
@@ -111,14 +133,16 @@ export function TierCard({
   return (
     <div
       className={cn(
-        "surface group relative overflow-hidden rounded-3xl p-6 transition duration-500 sm:p-8 md:p-9",
-        featured && "ring-chrome",
+        "group relative overflow-hidden rounded-3xl p-6 transition duration-500 sm:p-8 md:p-9",
+        light
+          ? cn("surface-light", featured && "ring-2 ring-[#111113]/85")
+          : cn("surface", featured && "ring-chrome"),
         // "Locked" until a model is chosen — the exact price unlocks the card
-        isTeaser && !footer && "opacity-[0.82] hover:opacity-100",
+        isTeaser && !footer && (light ? "opacity-[0.92] hover:opacity-100" : "opacity-[0.82] hover:opacity-100"),
         className
       )}
     >
-      {featured && (
+      {featured && !light && (
         <>
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[color:var(--color-platinum)] to-transparent" />
           <div
@@ -135,49 +159,99 @@ export function TierCard({
       <div className="relative flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex items-baseline gap-2">
-            <TierHeading className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
+            <TierHeading
+              className={cn(
+                "text-2xl font-semibold tracking-tight md:text-3xl",
+                light ? "text-[#111113]" : "text-white"
+              )}
+            >
               {tierName}
             </TierHeading>
             {badge && (
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[color:var(--color-silver-400)]">
+              <span
+                className={cn(
+                  "text-[10px] uppercase tracking-[0.2em]",
+                  light
+                    ? "text-[#52525b]"
+                    : "text-[color:var(--color-silver-400)]"
+                )}
+              >
                 {badge}
               </span>
             )}
           </div>
-          <p className="mt-1 text-sm text-[color:var(--color-silver-400)]">
+          <p
+            className={cn(
+              "mt-1 text-sm",
+              light ? "text-[#52525b]" : "text-[color:var(--color-silver-400)]"
+            )}
+          >
             {description ?? coverageLabel}
           </p>
         </div>
         {featured && (
-          <span className="silver-chip inline-flex items-center rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em]">
+          <span
+            className={cn(
+              "inline-flex items-center rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em]",
+              light ? "bg-[#111113] text-white" : "silver-chip"
+            )}
+          >
             Most Popular
           </span>
         )}
       </div>
 
       {/* Price */}
-      <div className="relative mt-7 border-t border-white/10 pt-6">
-        <span className="text-xs uppercase tracking-[0.18em] text-[color:var(--color-silver-500)]">
+      <div
+        className={cn(
+          "relative mt-7 border-t pt-6",
+          light ? "border-black/10" : "border-white/10"
+        )}
+      >
+        <span
+          className={cn(
+            "text-xs uppercase tracking-[0.18em]",
+            light ? "text-[#71717a]" : "text-[color:var(--color-silver-500)]"
+          )}
+        >
           {resolvedTopLabel}
         </span>
         <p
           key={`${isTeaser ? "teaser" : "price"}-${price ?? "na"}`}
           className={cn(
             "anim-rise mt-2 text-[2.5rem] font-semibold leading-none tracking-[-0.03em] sm:text-5xl md:text-6xl",
-            isTeaser && !footer ? "text-silver-soft" : "text-silver-shine"
+            light
+              ? isTeaser && !footer
+                ? "text-[#3f3f46]"
+                : "text-[#111113]"
+              : isTeaser && !footer
+                ? "text-silver-soft"
+                : "text-silver-shine"
           )}
         >
           {formatPrice(price)}
         </p>
-        <p className="mt-3 text-xs uppercase tracking-[0.16em] text-[color:var(--color-silver-500)]">
+        <p
+          className={cn(
+            "mt-3 text-xs uppercase tracking-[0.16em]",
+            light ? "text-[#71717a]" : "text-[color:var(--color-silver-500)]"
+          )}
+        >
           {subPriceText}
         </p>
       </div>
 
       {/* Inclusions */}
-      <ul className="relative mt-7 divide-y divide-white/[0.06] border-y border-white/[0.06]">
+      <ul
+        className={cn(
+          "relative mt-7 border-y",
+          light
+            ? "divide-y divide-black/[0.08] border-black/[0.08]"
+            : "divide-y divide-white/[0.06] border-white/[0.06]"
+        )}
+      >
         {features.map((f) => (
-          <FeatureRow key={f.name} feature={f} />
+          <FeatureRow key={f.name} feature={f} light={light} />
         ))}
       </ul>
 
@@ -187,17 +261,27 @@ export function TierCard({
           footer
         ) : isTeaser ? (
           hint && (
-            <p className="flex items-center justify-center gap-2.5 rounded-xl border border-dashed border-[color:var(--color-platinum)]/30 bg-white/[0.03] px-4 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--color-silver-200)]">
+            <p
+              className={cn(
+                "flex items-center justify-center gap-2.5 rounded-xl border border-dashed px-4 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.14em]",
+                light
+                  ? "border-black/25 bg-[#f6f6f4] text-[#27272a]"
+                  : "border-[color:var(--color-platinum)]/30 bg-white/[0.03] text-[color:var(--color-silver-200)]"
+              )}
+            >
               <ArrowUp
                 size={15}
                 strokeWidth={2.5}
-                className="animate-bounce text-[color:var(--color-platinum)]"
+                className={cn(
+                  "animate-bounce",
+                  light ? "text-[#111113]" : "text-[color:var(--color-platinum)]"
+                )}
               />
               {hint}
             </p>
           )
         ) : (
-          available && <ContractCTA message={ctaMessage} />
+          available && <ContractCTA message={ctaMessage} tone={tone} />
         )}
       </div>
     </div>

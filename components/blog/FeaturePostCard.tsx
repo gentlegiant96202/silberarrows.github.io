@@ -4,15 +4,27 @@ import { ArrowUpRight, Clock } from "lucide-react";
 import type { BlogPostListItem } from "@/lib/blog/types";
 import { formatPublishedDate } from "@/lib/blog/queries";
 
+import { cn } from "@/lib/utils";
+
 type FeaturePostCardProps = {
   post: BlogPostListItem;
+  tone?: "dark" | "light";
 };
 
-export function FeaturePostCard({ post }: FeaturePostCardProps) {
+export function FeaturePostCard({
+  post,
+  tone = "dark",
+}: FeaturePostCardProps) {
   const href = `/blog/${post.slug}`;
+  const light = tone === "light";
 
   return (
-    <article className="group relative grid overflow-hidden rounded-3xl ring-chrome glass-card silver-glow lg:grid-cols-12">
+    <article
+      className={cn(
+        "group relative grid overflow-hidden rounded-3xl lg:grid-cols-12",
+        light ? "surface-light" : "ring-chrome glass-card silver-glow"
+      )}
+    >
       <Link
         href={href}
         className="absolute inset-0 z-10"
@@ -21,7 +33,12 @@ export function FeaturePostCard({ post }: FeaturePostCardProps) {
         <span className="sr-only">{post.title}</span>
       </Link>
 
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-white/[0.04] lg:col-span-7 lg:aspect-auto lg:min-h-[420px]">
+      <div
+        className={cn(
+          "relative aspect-[16/10] w-full overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[420px]",
+          light ? "bg-black/[0.04]" : "bg-white/[0.04]"
+        )}
+      >
         {post.hero_image ? (
           <Image
             src={post.hero_image}
@@ -34,36 +51,73 @@ export function FeaturePostCard({ post }: FeaturePostCardProps) {
         ) : (
           <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-white/[0.02]" />
         )}
-        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-24 bg-gradient-to-r from-transparent to-black/40 lg:block" />
+        {!light && (
+          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-24 bg-gradient-to-r from-transparent to-black/40 lg:block" />
+        )}
       </div>
 
       <div className="relative flex flex-col p-6 sm:p-8 lg:col-span-5 lg:p-10">
-        <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-silver-400)]">
-          <span className="silver-chip rounded-full px-2.5 py-1 text-[9px] font-semibold text-silver-shine">
+        <div
+          className={cn(
+            "flex items-center gap-2 text-[10px] uppercase tracking-[0.18em]",
+            light ? "text-[#52525b]" : "text-[color:var(--color-silver-400)]"
+          )}
+        >
+          <span
+            className={cn(
+              "rounded-full px-2.5 py-1 text-[9px] font-semibold",
+              light ? "bg-[#111113] text-white" : "silver-chip text-silver-shine"
+            )}
+          >
             Featured
           </span>
           {post.category?.name ? <span>{post.category.name}</span> : null}
           {post.reading_time_minutes ? (
-            <span className="ml-auto inline-flex items-center gap-1 text-[10px] text-[color:var(--color-silver-500)]">
+            <span
+              className={cn(
+                "ml-auto inline-flex items-center gap-1 text-[10px]",
+                light ? "text-[#71717a]" : "text-[color:var(--color-silver-500)]"
+              )}
+            >
               <Clock size={11} />
               {post.reading_time_minutes} min read
             </span>
           ) : null}
         </div>
 
-        <h2 className="text-display mt-4 text-2xl font-normal leading-[1.08] text-cream line-clamp-3 md:text-3xl">
+        <h2
+          className={cn(
+            "text-display mt-4 text-2xl font-normal leading-[1.08] line-clamp-3 md:text-3xl",
+            light ? "text-[#111113]" : "text-cream"
+          )}
+        >
           {post.title}
         </h2>
 
         {post.excerpt ? (
-          <p className="mt-4 text-sm leading-relaxed text-[color:var(--color-silver-300)] line-clamp-4 md:text-base">
+          <p
+            className={cn(
+              "mt-4 text-sm leading-relaxed line-clamp-4 md:text-base",
+              light ? "text-[#4a4a52]" : "text-[color:var(--color-silver-300)]"
+            )}
+          >
             {post.excerpt}
           </p>
         ) : null}
 
-        <div className="mt-6 flex items-center gap-2 text-xs text-[color:var(--color-silver-400)]">
+        <div
+          className={cn(
+            "mt-6 flex items-center gap-2 text-xs",
+            light ? "text-[#52525b]" : "text-[color:var(--color-silver-400)]"
+          )}
+        >
           {post.author?.avatar_url ? (
-            <span className="relative h-7 w-7 overflow-hidden rounded-full ring-1 ring-white/15">
+            <span
+              className={cn(
+                "relative h-7 w-7 overflow-hidden rounded-full ring-1",
+                light ? "ring-black/15" : "ring-white/15"
+              )}
+            >
               <Image
                 src={post.author.avatar_url}
                 alt={post.author.name ?? "Author"}
@@ -74,12 +128,22 @@ export function FeaturePostCard({ post }: FeaturePostCardProps) {
             </span>
           ) : null}
           {post.author?.name ? (
-            <span className="text-[color:var(--color-silver-300)]">
+            <span
+              className={
+                light ? "font-medium text-[#111113]" : "text-[color:var(--color-silver-300)]"
+              }
+            >
               {post.author.name}
             </span>
           ) : null}
           {post.author?.name && post.published_at ? (
-            <span className="text-[color:var(--color-silver-700)]">/</span>
+            <span
+              className={
+                light ? "text-[#a1a1aa]" : "text-[color:var(--color-silver-700)]"
+              }
+            >
+              /
+            </span>
           ) : null}
           {post.published_at ? (
             <time dateTime={post.published_at}>
@@ -88,7 +152,14 @@ export function FeaturePostCard({ post }: FeaturePostCardProps) {
           ) : null}
         </div>
 
-        <div className="mt-auto inline-flex items-center gap-2 pt-8 text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--color-silver-200)] transition group-hover:text-white">
+        <div
+          className={cn(
+            "mt-auto inline-flex items-center gap-2 pt-8 text-xs font-semibold uppercase tracking-[0.16em] transition",
+            light
+              ? "text-[#111113] group-hover:text-[#3f3f46]"
+              : "text-[color:var(--color-silver-200)] group-hover:text-white"
+          )}
+        >
           Read article
           <ArrowUpRight
             size={14}

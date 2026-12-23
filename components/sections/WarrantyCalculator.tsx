@@ -31,7 +31,14 @@ function buildMessage(
   );
 }
 
-export function WarrantyCalculator({ className }: { className?: string }) {
+export function WarrantyCalculator({
+  tone = "dark",
+  className,
+}: {
+  tone?: "dark" | "light";
+  className?: string;
+}) {
+  const light = tone === "light";
   const models = useMemo(() => getWarrantyModels(), []);
   const [model, setModel] = useState("");
   const [isAmg, setIsAmg] = useState(false);
@@ -64,7 +71,8 @@ export function WarrantyCalculator({ className }: { className?: string }) {
       id="warranty"
       className={cn(
         // scroll-mt clears the sticky header when deep-linked from the home page
-        "relative scroll-mt-24 border-t border-white/[0.06] py-20 md:scroll-mt-28 md:py-28",
+        "relative scroll-mt-24 py-16 md:scroll-mt-28 md:py-24",
+        light ? "band-light" : "border-t border-white/[0.06]",
         className
       )}
     >
@@ -72,7 +80,7 @@ export function WarrantyCalculator({ className }: { className?: string }) {
         {/* No in-section header: this sits directly under the page hero, which
             already carries the title and intro. */}
         <QuotePanel
-          className="mt-10 md:mt-12"
+          tone={tone}
           title={<>Build your quote &mdash; interactive</>}
           status={
             selectedSummary
@@ -85,7 +93,14 @@ export function WarrantyCalculator({ className }: { className?: string }) {
           onReset={reset}
           note={
             quote?.isAmgOnly ? (
-              <p className="mt-4 text-xs uppercase tracking-[0.16em] text-[color:var(--color-silver-300)]">
+              <p
+                className={cn(
+                  "mt-4 text-xs uppercase tracking-[0.16em]",
+                  light
+                    ? "text-[#4a4a52]"
+                    : "text-[color:var(--color-silver-300)]"
+                )}
+              >
                 AMG pricing applies to this model
               </p>
             ) : null
@@ -98,6 +113,7 @@ export function WarrantyCalculator({ className }: { className?: string }) {
             )}
           >
             <Select
+              tone={tone}
               step={1}
               label="Start here: Choose your model"
               value={model}
@@ -108,12 +124,24 @@ export function WarrantyCalculator({ className }: { className?: string }) {
             {showAmgToggle && (
               <div className="anim-rise block">
                 <span className="mb-2.5 flex items-center gap-2">
-                  <StepBadge index={2} done />
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-silver-shine">
+                  <StepBadge index={2} done tone={tone} />
+                  <span
+                    className={cn(
+                      "text-[11px] font-semibold uppercase tracking-[0.2em]",
+                      light ? "text-[#111113]" : "text-silver-shine"
+                    )}
+                  >
                     Variant
                   </span>
                 </span>
-                <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-white/20 bg-white/[0.06] p-1.5">
+                <div
+                  className={cn(
+                    "grid grid-cols-2 gap-1.5 rounded-xl border p-1.5",
+                    light
+                      ? "border-black/15 bg-[#f6f6f4]"
+                      : "border-white/20 bg-white/[0.06]"
+                  )}
+                >
                   {(
                     [
                       { label: "Standard", amg: false },
@@ -130,8 +158,12 @@ export function WarrantyCalculator({ className }: { className?: string }) {
                         className={cn(
                           "rounded-lg px-4 py-3 text-sm font-semibold uppercase tracking-[0.14em] transition",
                           active
-                            ? "btn-silver text-black"
-                            : "text-[color:var(--color-silver-300)] hover:bg-white/[0.06] hover:text-white"
+                            ? light
+                              ? "bg-[#111113] text-white shadow-sm"
+                              : "btn-silver text-black"
+                            : light
+                              ? "text-[#52525b] hover:bg-black/[0.05] hover:text-[#111113]"
+                              : "text-[color:var(--color-silver-300)] hover:bg-white/[0.06] hover:text-white"
                         )}
                       >
                         {opt.label}
@@ -146,6 +178,7 @@ export function WarrantyCalculator({ className }: { className?: string }) {
 
         <div className="mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
           <TierCard
+            tone={tone}
             tierName="Standard"
             headingLevel="h2"
             badge={amgApplied ? "AMG" : undefined}
@@ -172,6 +205,7 @@ export function WarrantyCalculator({ className }: { className?: string }) {
             }
           />
           <TierCard
+            tone={tone}
             tierName="Premium"
             headingLevel="h2"
             featured

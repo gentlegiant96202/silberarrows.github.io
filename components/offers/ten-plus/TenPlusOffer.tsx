@@ -45,6 +45,7 @@ export function TenPlusOffer({ offer }: { offer: Offer }) {
       />
 
       <OfferLeadSection
+        tone="light"
         title="Book your 10+ inspection"
         intro="Leave your name and WhatsApp number. A specialist will confirm your 10+ pricing and arrange a time that suits you."
         highlights={offer.highlights}

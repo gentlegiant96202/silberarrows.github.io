@@ -45,6 +45,7 @@ export function ImportWelcomeOffer({ offer }: { offer: Offer }) {
       />
 
       <OfferLeadSection
+        tone="light"
         title="Book your welcome inspection"
         intro="Leave your name and WhatsApp number. We'll book your complimentary health check and apply your 20% first-visit saving."
         highlights={offer.highlights}

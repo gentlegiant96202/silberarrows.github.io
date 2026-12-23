@@ -62,24 +62,27 @@ export default function ServiceContractsPage() {
           { label: "Service Contracts" },
         ]}
       />
-      <ServiceCareCalculator className="pt-0 md:pt-0 border-t-0" />
+      <ServiceCareCalculator tone="light" />
       <PlanCrossLink
+        tone="dark"
         eyebrow="Also Available"
         title="Protection beyond the factory warranty"
         body={`Extended Warranty picks up where manufacturer cover ends. Standard drivetrain cover from ${WARRANTY_FROM}, Premium comprehensive cover, 12 months / 20,000 km, transferable and UAE-wide.`}
         href="/extended-warranty"
         cta="Extended Warranty"
+        footer={
+          <p className="text-center text-sm text-[color:var(--color-silver-400)]">
+            Service contract already expired?{" "}
+            <Link
+              href="/offers/mercedes-benz-warranty-expired-service-contract-dubai"
+              className="text-white underline underline-offset-4 hover:text-[color:var(--color-platinum)]"
+            >
+              Warranty and service contract offer
+            </Link>
+          </p>
+        }
       />
-      <p className="container-page pb-4 text-center text-sm text-[color:var(--color-silver-400)]">
-        Service contract already expired?{" "}
-        <Link
-          href="/offers/mercedes-benz-warranty-expired-service-contract-dubai"
-          className="text-white underline underline-offset-4 hover:text-[color:var(--color-platinum)]"
-        >
-          Warranty and service contract offer
-        </Link>
-      </p>
-      <Contact />
+      <Contact tone="light" />
     </>
   );
 }

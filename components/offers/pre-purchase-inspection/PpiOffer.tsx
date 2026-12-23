@@ -30,8 +30,6 @@ const FIGURES = [
 
 const BODY =
   "text-base leading-relaxed text-[color:var(--color-silver-300)] md:text-[1.0625rem]";
-const LINK =
-  "text-white underline underline-offset-4 transition hover:text-[color:var(--color-platinum)]";
 
 const tierTone = {
   immediate: "bg-red-400 shadow-[0_0_14px_rgba(248,113,113,0.7)]",
@@ -57,13 +55,14 @@ export function PpiOffer({ offer }: { offer: Offer }) {
       />
 
       <OfferLeadSection
+        tone="light"
         title={ppiClosing.title}
         intro={ppiClosing.text}
         highlights={offer.highlights}
         submitLabel={cta}
       />
 
-      {/* ── Why it matters ─────────────────────────────────────────────── */}
+      {/* ── Why it matters (DARK) ──────────────────────────────────────── */}
       <section className="py-20 md:py-28" aria-labelledby="ppi-offer-why">
         <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
           <div className="reveal lg:col-span-6">
@@ -90,20 +89,20 @@ export function PpiOffer({ offer }: { offer: Offer }) {
         </div>
       </section>
 
-      {/* ── What it covers ─────────────────────────────────────────────── */}
+      {/* ── What it covers (LIGHT) ─────────────────────────────────────── */}
       <section
-        className="section-band py-20 md:py-28"
+        className="band-light py-20 md:py-28"
         aria-labelledby="ppi-offer-covers"
       >
         <div className="container-page">
           <div className="reveal grid gap-6 lg:grid-cols-12 lg:gap-10">
             <h2
               id="ppi-offer-covers"
-              className="text-display text-title font-normal text-cream lg:col-span-5"
+              className="text-display text-title font-normal !text-[#111113] lg:col-span-5"
             >
               <BrandText text={ppiCoverage.title} />
             </h2>
-            <p className={cn(BODY, "lg:col-span-7 lg:border-l lg:border-white/10 lg:pl-10")}>
+            <p className="text-base leading-relaxed text-[#4a4a52] md:text-[1.0625rem] lg:col-span-7 lg:border-l lg:border-black/10 lg:pl-10">
               {preserveBrandWrap(ppiCoverage.paragraphs[0])}
             </p>
           </div>
@@ -112,7 +111,7 @@ export function PpiOffer({ offer }: { offer: Offer }) {
             {ppiCoverage.areas.map((area, i) => (
               <li
                 key={area.id}
-                className="ring-silver group relative aspect-[3/4] overflow-hidden rounded-2xl bg-[#0a0a0a]"
+                className="group relative aspect-[3/4] overflow-hidden rounded-2xl bg-[#0a0a0a] shadow-[0_14px_34px_-18px_rgba(0,0,0,0.3)]"
               >
                 <Image
                   src={area.image}
@@ -134,15 +133,18 @@ export function PpiOffer({ offer }: { offer: Offer }) {
             ))}
           </ul>
 
-          <p className="reveal mt-8 text-sm text-[color:var(--color-silver-400)]">
-            <Link href={`/services/${PPI_SLUG}`} className={LINK}>
+          <p className="reveal mt-8 text-sm text-[#4a4a52]">
+            <Link
+              href={`/services/${PPI_SLUG}`}
+              className="font-semibold text-[#111113] underline underline-offset-4 transition hover:opacity-70"
+            >
               {preserveBrandWrap("Mercedes-Benz Pre-Purchase Inspections in Dubai")}
             </Link>
           </p>
         </div>
       </section>
 
-      {/* ── When problems are found ────────────────────────────────────── */}
+      {/* ── When problems are found (DARK) ─────────────────────────────── */}
       <section className="py-20 md:py-28" aria-labelledby="ppi-offer-findings">
         <div className="container-page">
           <div className="reveal mx-auto max-w-3xl text-center">
@@ -192,25 +194,25 @@ export function PpiOffer({ offer }: { offer: Offer }) {
         </div>
       </section>
 
-      {/* ── How to arrange it ──────────────────────────────────────────── */}
-      <section className="section-band py-20 md:py-28" aria-labelledby="ppi-offer-steps">
+      {/* ── How to arrange it (LIGHT) ──────────────────────────────────── */}
+      <section className="band-light py-20 md:py-28" aria-labelledby="ppi-offer-steps">
         <div className="container-page">
           <h2
             id="ppi-offer-steps"
-            className="reveal text-display text-title max-w-3xl font-normal text-cream"
+            className="reveal text-display text-title max-w-3xl font-normal !text-[#111113]"
           >
             <BrandText text={ppiSteps.title} />
           </h2>
           <ol className="reveal mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {ppiSteps.steps.map((step, i) => (
-              <li key={step.lead} className="surface rounded-2xl p-6 md:p-7">
-                <span aria-hidden className="index-num block text-4xl">
+              <li key={step.lead} className="surface-light rounded-2xl p-6 md:p-7">
+                <span aria-hidden className="index-num-light block text-4xl">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <p className="mt-4 text-lg leading-snug text-white">
+                <p className="mt-4 text-lg font-medium leading-snug text-[#111113]">
                   {preserveBrandWrap(step.lead)}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-[color:var(--color-silver-300)]">
+                <p className="mt-3 text-sm leading-relaxed text-[#4a4a52]">
                   {preserveBrandWrap(step.text)}
                 </p>
               </li>
@@ -218,6 +220,7 @@ export function PpiOffer({ offer }: { offer: Offer }) {
           </ol>
 
           <OfferActions
+            tone="light"
             context={offerLeadContext(offer, "closing")}
             label={cta}
             align="center"

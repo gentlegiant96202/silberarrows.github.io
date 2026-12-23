@@ -37,6 +37,15 @@ const OFFER_BODIES: Record<string, ComponentType<{ offer: Offer }>> = {
   "mercedes-benz-pre-purchase-inspection-repair-credit-dubai": PpiOffer,
 };
 
+/** Alternates with the final section of each offer body. */
+const OFFER_CONTACT_TONE: Record<string, "dark" | "light"> = {
+  "mercedes-benz-minor-major-service-repair-credit-dubai": "dark",
+  "mercedes-benz-over-10-years-old-service-dubai": "light",
+  "mercedes-benz-warranty-expired-service-contract-dubai": "dark",
+  "mercedes-benz-imported-welcome-programme-dubai": "light",
+  "mercedes-benz-pre-purchase-inspection-repair-credit-dubai": "dark",
+};
+
 export function generateStaticParams() {
   return getActiveOffers().map((o) => ({ slug: o.slug }));
 }
@@ -97,7 +106,10 @@ export default async function OfferPage({
       <OfferFormProvider offer={offer.slug} offerName={offer.shortTitle}>
         <Body offer={offer} />
       </OfferFormProvider>
-      <Contact showDirectContact={false} />
+      <Contact
+        showDirectContact={false}
+        tone={OFFER_CONTACT_TONE[offer.slug] ?? "dark"}
+      />
     </>
   );
 }

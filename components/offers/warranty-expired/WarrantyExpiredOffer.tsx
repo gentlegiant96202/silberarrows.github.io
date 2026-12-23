@@ -62,6 +62,7 @@ export function WarrantyExpiredOffer({ offer }: { offer: Offer }) {
       />
 
       <OfferLeadSection
+        tone="light"
         title="Get your ServiceCare or Warranty quote"
         intro="Leave your name and WhatsApp number. A specialist will price the right plan for your Mercedes-Benz model and walk you through the cover."
         highlights={offer.highlights}
@@ -96,6 +97,7 @@ export function WarrantyExpiredOffer({ offer }: { offer: Offer }) {
       />
 
       <OfferTiers
+        tone="light"
         id={SERVICECARE_ID}
         eyebrow="ServiceCare Plans"
         title="ServiceCare Plans"
@@ -132,6 +134,7 @@ export function WarrantyExpiredOffer({ offer }: { offer: Offer }) {
       />
 
       <OfferTiers
+        tone="dark"
         id={WARRANTY_ID}
         eyebrow="Certified Warranty"
         title="Certified Warranty"
@@ -168,6 +171,7 @@ export function WarrantyExpiredOffer({ offer }: { offer: Offer }) {
       />
 
       <ClosingCTA
+        tone="light"
         context={offerLeadContext(offer, "closing")}
         options={[
           {

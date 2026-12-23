@@ -44,11 +44,11 @@ export default function ArabicServiceLandingPage() {
   return (
     <>
       <HeroAr />
-      <WhyChooseUsAr />
-      <ServicesAr />
-      <ContractsAr />
-      <ReviewsAr />
-      <ContactAr />
+      <WhyChooseUsAr tone="light" />
+      <ServicesAr tone="dark" />
+      <ContractsAr tone="light" />
+      <ReviewsAr tone="dark" />
+      <ContactAr tone="light" />
     </>
   );
 }

@@ -15,23 +15,29 @@ export function OfferCard({
   offer,
   index,
   featured = false,
+  tone = "dark",
 }: {
   offer: Offer;
   index: number;
   featured?: boolean;
+  tone?: "dark" | "light";
 }) {
   const image = offer.cardImage ?? offer.image;
   const number = String(index + 1).padStart(2, "0");
+  const light = tone === "light";
 
   return (
     <Link
       href={offerPath(offer)}
       className={cn(
-        "reveal surface group relative grid overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1",
-        featured ? "ring-chrome lg:grid-cols-12" : "sm:grid-cols-12"
+        "reveal group relative grid overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1",
+        light
+          ? cn("surface-light", featured && "ring-2 ring-[#111113]/85")
+          : cn("surface", featured && "ring-chrome"),
+        featured ? "lg:grid-cols-12" : "sm:grid-cols-12"
       )}
     >
-      {featured && (
+      {featured && !light && (
         <div className="absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[color:var(--color-platinum)] to-transparent" />
       )}
 
@@ -57,7 +63,7 @@ export function OfferCard({
         <div className="absolute left-5 top-5 flex items-center gap-2">
           <span
             aria-hidden
-            className="index-num text-4xl text-white/20 md:text-5xl"
+            className="index-num text-4xl text-white/30 md:text-5xl"
           >
             {number}
           </span>
@@ -76,12 +82,18 @@ export function OfferCard({
           featured ? "lg:col-span-7 md:p-10 lg:p-12" : "sm:col-span-7"
         )}
       >
-        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.32em] text-silver-shine">
+        <p
+          className={cn(
+            "text-[0.6875rem] font-semibold uppercase tracking-[0.32em]",
+            light ? "text-[#52525b]" : "text-silver-shine"
+          )}
+        >
           Offer {number}
         </p>
         <h2
           className={cn(
-            "text-display mt-4 font-display font-normal text-silver-shine",
+            "text-display mt-4 font-display font-normal",
+            light ? "!text-[#111113]" : "text-silver-shine",
             featured
               ? "text-[2rem] sm:text-4xl lg:text-[2.75rem] xl:text-5xl"
               : "text-2xl sm:text-3xl"
@@ -93,19 +105,30 @@ export function OfferCard({
             </span>
           ))}
         </h2>
-        <p className="mt-4 max-w-xl text-sm leading-relaxed text-[color:var(--color-silver-300)] md:text-[0.9375rem]">
+        <p
+          className={cn(
+            "mt-4 max-w-xl text-sm leading-relaxed md:text-[0.9375rem]",
+            light ? "text-[#4a4a52]" : "text-[color:var(--color-silver-300)]"
+          )}
+        >
           {preserveBrandWrap(offer.summary)}
         </p>
 
         <ul
           className={cn(
-            "mt-6 grid gap-x-6 gap-y-2.5 text-sm text-white",
+            "mt-6 grid gap-x-6 gap-y-2.5 text-sm",
+            light ? "text-[#111113]" : "text-white",
             featured && "sm:grid-cols-2"
           )}
         >
           {offer.highlights.map((h) => (
             <li key={h} className="flex items-start gap-3">
-              <span className="silver-tick mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full">
+              <span
+                className={cn(
+                  "mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full",
+                  light ? "tick-dark" : "silver-tick"
+                )}
+              >
                 <Check size={11} strokeWidth={2.5} />
               </span>
               <span className="leading-snug">{preserveBrandWrap(h)}</span>
@@ -114,10 +137,22 @@ export function OfferCard({
         </ul>
 
         <div className="mt-8 flex items-center gap-4 pt-2 lg:mt-auto">
-          <span className="btn-gradient inline-flex h-12 items-center justify-center px-7 text-base">
+          <span
+            className={cn(
+              light ? "btn-obsidian rounded-xl" : "btn-gradient",
+              "inline-flex h-12 items-center justify-center px-7 text-base"
+            )}
+          >
             View Offer
           </span>
-          <span className="silver-tick inline-flex h-10 w-10 items-center justify-center rounded-full transition duration-300 group-hover:rotate-45 group-hover:scale-110">
+          <span
+            className={cn(
+              light
+                ? "border border-black/15 text-[#111113]"
+                : "silver-tick",
+              "inline-flex h-10 w-10 items-center justify-center rounded-full transition duration-300 group-hover:rotate-45 group-hover:scale-110"
+            )}
+          >
             <ArrowUpRight size={16} />
           </span>
         </div>

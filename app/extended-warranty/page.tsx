@@ -60,24 +60,27 @@ export default function ExtendedWarrantyPage() {
           { label: "Extended Warranty" },
         ]}
       />
-      <WarrantyCalculator className="pt-0 md:pt-0 border-t-0" />
+      <WarrantyCalculator tone="light" />
       <PlanCrossLink
+        tone="dark"
         eyebrow="Also Available"
         title="Prepay your servicing at today's rates"
         body={`ServiceCare maintenance plans cover your scheduled Service A and Service B visits. Standard ${SERVICECARE_TERMS.standard.label} from ${SERVICECARE_FROM}, Premium ${SERVICECARE_TERMS.premium.label} with transmission, coolant and spark plug service included.`}
         href="/service-contracts"
         cta="Service Contracts"
+        footer={
+          <p className="text-center text-sm text-[color:var(--color-silver-400)]">
+            Manufacturer cover already finished?{" "}
+            <Link
+              href="/offers/mercedes-benz-warranty-expired-service-contract-dubai"
+              className="text-white underline underline-offset-4 hover:text-[color:var(--color-platinum)]"
+            >
+              Warranty and service contract offer
+            </Link>
+          </p>
+        }
       />
-      <p className="container-page pb-4 text-center text-sm text-[color:var(--color-silver-400)]">
-        Manufacturer cover already finished?{" "}
-        <Link
-          href="/offers/mercedes-benz-warranty-expired-service-contract-dubai"
-          className="text-white underline underline-offset-4 hover:text-[color:var(--color-platinum)]"
-        >
-          Warranty and service contract offer
-        </Link>
-      </p>
-      <Contact />
+      <Contact tone="light" />
     </>
   );
 }

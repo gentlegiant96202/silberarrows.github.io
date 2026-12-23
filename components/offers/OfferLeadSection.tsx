@@ -19,49 +19,78 @@ export function OfferLeadSection({
   intro,
   highlights,
   submitLabel,
+  tone = "dark",
   className,
 }: {
   title: string;
   intro: string;
   highlights: string[];
   submitLabel: string;
+  tone?: "dark" | "light";
   className?: string;
 }) {
   const { context, selectedLabel, clearSelection } = useOfferForm();
+  const light = tone === "light";
 
   return (
     <section
       id={OFFER_FORM_ID}
       className={cn(
-        "relative scroll-mt-24 border-b border-white/[0.06] py-16 md:scroll-mt-28 md:py-24",
+        "relative scroll-mt-24 py-16 md:scroll-mt-28 md:py-24",
+        light ? "band-light" : "border-b border-white/[0.06]",
         className
       )}
     >
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cream/25 to-transparent"
-        aria-hidden
-      />
+      {!light && (
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cream/25 to-transparent"
+          aria-hidden
+        />
+      )}
       <div className="container-page grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-6">
-          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.28em] text-silver-shine">
+          <p
+            className={cn(
+              "text-[0.6875rem] font-semibold uppercase tracking-[0.28em]",
+              light ? "text-[#52525b]" : "text-silver-shine"
+            )}
+          >
             Claim This Offer
           </p>
-          <h2 className="text-display text-hero-gradient mt-4 font-display font-normal text-[2rem] leading-[1.12] sm:text-4xl md:text-5xl">
+          <h2
+            className={cn(
+              "text-display mt-4 font-display font-normal text-[2rem] leading-[1.12] sm:text-4xl md:text-5xl",
+              light ? "!text-[#111113]" : "text-hero-gradient"
+            )}
+          >
             <BrandText text={title} />
           </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[color:var(--color-silver-300)] md:text-lg">
+          <p
+            className={cn(
+              "mt-4 max-w-xl text-base leading-relaxed md:text-lg",
+              light ? "text-[#4a4a52]" : "text-[color:var(--color-silver-300)]"
+            )}
+          >
             {preserveBrandWrap(intro)}
           </p>
           <ul className="mt-7 grid gap-3 sm:grid-cols-2">
             {highlights.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-2.5 text-sm leading-snug text-cream/90"
+                className={cn(
+                  "flex items-start gap-2.5 text-sm leading-snug",
+                  light ? "text-[#111113]" : "text-cream/90"
+                )}
               >
                 <Check
                   size={16}
                   strokeWidth={2}
-                  className="mt-0.5 shrink-0 text-[color:var(--color-platinum)]"
+                  className={cn(
+                    "mt-0.5 shrink-0",
+                    light
+                      ? "text-[#111113]"
+                      : "text-[color:var(--color-platinum)]"
+                  )}
                   aria-hidden
                 />
                 <span>{preserveBrandWrap(item)}</span>
@@ -71,7 +100,14 @@ export function OfferLeadSection({
         </div>
 
         <div className="lg:col-span-6">
-          <div className="relative border border-white/10 bg-[#111113] p-6 ring-silver sm:p-8">
+          <div
+            className={cn(
+              "relative border bg-[#111113] p-6 sm:p-8",
+              light
+                ? "rounded-2xl border-black/15 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)]"
+                : "border-white/10 ring-silver"
+            )}
+          >
             <div className="mb-1 flex items-center gap-2">
               <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.7)] animate-pulse" />
               <span className="text-xs uppercase tracking-[0.2em] text-emerald-300">

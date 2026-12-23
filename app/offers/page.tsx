@@ -46,7 +46,7 @@ export default function OffersPage() {
       />
 
       <section
-        className="relative py-14 md:py-20"
+        className="band-light relative py-14 md:py-20"
         aria-labelledby="offers-heading"
       >
         <div className="container-page">
@@ -55,21 +55,26 @@ export default function OffersPage() {
           </h2>
 
           {offers.length === 0 ? (
-            <p className="surface rounded-3xl p-8 text-center text-sm text-[color:var(--color-silver-400)]">
+            <p className="surface-light rounded-3xl p-8 text-center text-sm text-[#4a4a52]">
               No offers are running right now. Check back soon or speak to us
               about ServiceCare plans and Certified Warranty.
             </p>
           ) : (
             <div className="grid gap-5 lg:gap-6">
               {/* First offer takes the full row; the rest pair up. */}
-              <OfferCard offer={offers[0]} index={0} featured />
+              <OfferCard offer={offers[0]} index={0} featured tone="light" />
               {offers.length === 2 ? (
-                <OfferCard offer={offers[1]} index={1} />
+                <OfferCard offer={offers[1]} index={1} tone="light" />
               ) : (
                 offers.length > 2 && (
                   <div className="grid gap-5 lg:grid-cols-2 lg:gap-6">
                     {offers.slice(1).map((offer, i) => (
-                      <OfferCard key={offer.slug} offer={offer} index={i + 1} />
+                      <OfferCard
+                        key={offer.slug}
+                        offer={offer}
+                        index={i + 1}
+                        tone="light"
+                      />
                     ))}
                   </div>
                 )
@@ -79,7 +84,7 @@ export default function OffersPage() {
         </div>
       </section>
 
-      <Contact />
+      <Contact tone="dark" />
     </>
   );
 }

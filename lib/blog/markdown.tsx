@@ -43,11 +43,12 @@ const sanitizeSchema = {
 
 type MarkdownProps = {
   source: string;
+  tone?: "dark" | "light";
 };
 
-export function Markdown({ source }: MarkdownProps) {
+export function Markdown({ source, tone = "dark" }: MarkdownProps) {
   return (
-    <div className="prose-blog">
+    <div className={tone === "light" ? "prose-blog-light" : "prose-blog"}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[

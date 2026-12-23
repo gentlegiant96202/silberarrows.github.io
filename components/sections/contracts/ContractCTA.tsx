@@ -2,11 +2,19 @@
 
 import { MessageCircle, Phone } from "lucide-react";
 import { useContactModal } from "@/components/ContactModalProvider";
+import { cn } from "@/lib/utils";
 
 const WHATSAPP_NUMBER = "97143805515";
 
-export function ContractCTA({ message }: { message: string }) {
+export function ContractCTA({
+  message,
+  tone = "dark",
+}: {
+  message: string;
+  tone?: "dark" | "light";
+}) {
   const { openContactGate } = useContactModal();
+  const light = tone === "light";
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     message
   )}`;
@@ -23,7 +31,10 @@ export function ContractCTA({ message }: { message: string }) {
       <button
         type="button"
         onClick={() => openContactGate({ intent: "phone", whatsappHref })}
-        className="btn-ghost flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-semibold uppercase tracking-[0.14em]"
+        className={cn(
+          light ? "btn-obsidian" : "btn-ghost",
+          "flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-semibold uppercase tracking-[0.14em]"
+        )}
       >
         <Phone size={16} /> Call
       </button>

@@ -28,69 +28,121 @@ const INCLUDED = [
   },
 ] as const;
 
-export function RepairCreditStory({ offer }: { offer: Offer }) {
+export function RepairCreditStory({
+  offer,
+  tone = "dark",
+}: {
+  offer: Offer;
+  tone?: "dark" | "light";
+}) {
+  const light = tone === "light";
+
   return (
-    <section className="relative overflow-clip border-t border-white/[0.06] py-20 md:py-28">
-      <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
-      <div
-        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full opacity-50"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(212,212,216,0.16), transparent 62%)",
-        }}
-      />
+    <section
+      className={cn(
+        "relative overflow-clip py-20 md:py-28",
+        light ? "band-light" : "border-t border-white/[0.06]"
+      )}
+    >
+      {!light && (
+        <>
+          <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
+          <div
+            className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full opacity-50"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(212,212,216,0.16), transparent 62%)",
+            }}
+          />
+        </>
+      )}
 
       <div className="container-page relative text-center">
-        <h2 className="reveal text-display text-hero-gradient mx-auto max-w-4xl font-display font-normal text-[2.25rem] sm:text-5xl lg:text-6xl">
+        <h2
+          className={cn(
+            "reveal text-display mx-auto max-w-4xl font-display font-normal text-[2.25rem] sm:text-5xl lg:text-6xl",
+            light ? "!text-[#111113]" : "text-hero-gradient"
+          )}
+        >
           <span className="block">Included in every</span>
           <span className="block">
             <BrandText text="minor or major service." />
           </span>
         </h2>
-        <p className="reveal mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[color:var(--color-silver-300)] md:mt-6 md:text-lg">
+        <p
+          className={cn(
+            "reveal mx-auto mt-5 max-w-2xl text-base leading-relaxed md:mt-6 md:text-lg",
+            light ? "text-[#4a4a52]" : "text-[color:var(--color-silver-300)]"
+          )}
+        >
           {preserveBrandWrap(
             "The same factory schedule, genuine parts and specialist care on every Mercedes-Benz we service."
           )}
         </p>
 
-        <ul className="reveal mx-auto mt-12 grid max-w-5xl grid-cols-1 border-y border-white/10 sm:grid-cols-2 md:mt-16">
+        <ul
+          className={cn(
+            "reveal mx-auto mt-12 grid max-w-5xl grid-cols-1 border-y sm:grid-cols-2 md:mt-16",
+            light ? "border-black/10" : "border-white/10"
+          )}
+        >
           {INCLUDED.map(({ title, detail }, i) => (
             <li
               key={title}
               className={cn(
                 "px-6 py-8 text-center md:px-8 md:py-10",
-                i > 0 && "border-t border-white/10",
-                i % 2 === 1 && "sm:border-l sm:border-white/10",
+                i > 0 && (light ? "border-t border-black/10" : "border-t border-white/10"),
+                i % 2 === 1 &&
+                  (light ? "sm:border-l sm:border-black/10" : "sm:border-l sm:border-white/10"),
                 i === 1 && "sm:border-t-0"
               )}
             >
-              <p className="font-display text-2xl text-cream md:text-3xl">
+              <p
+                className={cn(
+                  "font-display text-2xl md:text-3xl",
+                  light ? "text-[#111113]" : "text-cream"
+                )}
+              >
                 {title}
               </p>
-              <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-[color:var(--color-silver-400)]">
+              <p
+                className={cn(
+                  "mx-auto mt-3 max-w-xs text-sm leading-relaxed",
+                  light ? "text-[#4a4a52]" : "text-[color:var(--color-silver-400)]"
+                )}
+              >
                 {preserveBrandWrap(detail)}
               </p>
             </li>
           ))}
         </ul>
 
-        <p className="reveal mx-auto mt-14 max-w-xl text-sm leading-relaxed text-[color:var(--color-silver-400)] md:mt-16">
+        <p
+          className={cn(
+            "reveal mx-auto mt-14 max-w-xl text-sm leading-relaxed md:mt-16",
+            light ? "text-[#4a4a52]" : "text-[color:var(--color-silver-400)]"
+          )}
+        >
           {preserveBrandWrap(
             "Complimentary vehicle collection and delivery within Dubai."
           )}
         </p>
 
         <OfferActions
+          tone={tone}
           context={offerLeadContext(offer, "closing")}
           label="Book a Service"
           align="center"
           className="reveal mt-8 md:mt-10"
         />
 
-        <p className="reveal mx-auto mt-8 max-w-xl text-[0.6875rem] uppercase tracking-[0.16em] text-[color:var(--color-silver-500)]">
-          {preserveBrandWrap(
-            "New customers. Mercedes-Benz only."
+        <p
+          className={cn(
+            "reveal mx-auto mt-8 max-w-xl text-[0.6875rem] uppercase tracking-[0.16em]",
+            light ? "text-[#71717a]" : "text-[color:var(--color-silver-500)]"
           )}
+        >
+          {preserveBrandWrap("New customers. Mercedes-Benz only.")}
         </p>
       </div>
     </section>

@@ -19,6 +19,7 @@ export function OfferTierFooter({
   selectionLabel,
   featured = false,
   pricingHref,
+  tone = "dark",
 }: {
   context: LeadContext;
   tierName: string;
@@ -26,8 +27,10 @@ export function OfferTierFooter({
   selectionLabel?: string;
   featured?: boolean;
   pricingHref: string;
+  tone?: "dark" | "light";
 }) {
   const { goToForm } = useOfferForm();
+  const light = tone === "light";
 
   return (
     <div className="anim-rise flex flex-col gap-3">
@@ -40,7 +43,13 @@ export function OfferTierFooter({
           })
         }
         className={cn(
-          featured ? "btn-gradient" : "btn-outline-cream",
+          light
+            ? featured
+              ? "btn-obsidian rounded-xl"
+              : "btn-outline-dark rounded-xl"
+            : featured
+              ? "btn-gradient"
+              : "btn-outline-cream",
           "inline-flex h-12 w-full items-center justify-center px-6 text-base"
         )}
       >
@@ -49,7 +58,12 @@ export function OfferTierFooter({
       <Link
         href={pricingHref}
         onClick={() => trackOfferSelect(context, "link")}
-        className="group/link inline-flex items-center justify-center gap-1.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--color-silver-400)] transition hover:text-white"
+        className={cn(
+          "group/link inline-flex items-center justify-center gap-1.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] transition",
+          light
+            ? "text-[#52525b] hover:text-[#111113]"
+            : "text-[color:var(--color-silver-400)] hover:text-white"
+        )}
       >
         Exact price for my model
         <ArrowRight
