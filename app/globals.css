@@ -596,27 +596,26 @@
       0 10px 28px -16px rgba(0, 0, 0, 0.65);
   }
 
-  /* Floating header glass: warm dark tint over a saturated blur, one cream
-     hairline and a top highlight. Opaque fallback where backdrop-filter is
-     unsupported so links never sit on raw page content. */
+  /* Floating header glass: deep obsidian frosted pill so links stay razor-sharp
+     whether scrolling over dark or bright white sections. */
   .glass-nav {
     background: linear-gradient(
       180deg,
-      rgba(40, 38, 37, 0.58) 0%,
-      rgba(16, 15, 15, 0.52) 100%
+      rgba(16, 16, 19, 0.94) 0%,
+      rgba(10, 10, 12, 0.91) 100%
     );
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    backdrop-filter: saturate(180%) blur(20px);
-    border: 1px solid rgba(251, 248, 243, 0.1);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    backdrop-filter: saturate(160%) blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 16px 40px -18px rgba(0, 0, 0, 0.75);
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 18px 44px -16px rgba(0, 0, 0, 0.55);
   }
-  /* Phones: a lighter blur over a denser tint. The 20px saturated blur is
+  /* Phones: a lighter blur over a denser tint. The 18px saturated blur is
      re-rendered on every frame behind the fixed bar and slows tap response. */
   @media (max-width: 63.98rem) {
     .glass-nav {
-      background: rgba(16, 15, 15, 0.86);
+      background: rgba(12, 12, 14, 0.94);
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
     }

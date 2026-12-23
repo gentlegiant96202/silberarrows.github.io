@@ -35,11 +35,11 @@ function isItemActive(item: NavItem, pathname: string): boolean {
 }
 
 const DESKTOP_LINK =
-  "relative inline-flex items-center whitespace-nowrap px-2.5 py-2 text-[0.8125rem] xl:text-sm xl:px-3.5 font-normal uppercase tracking-[0.12em] xl:tracking-[0.14em] transition rounded-md";
+  "relative inline-flex items-center whitespace-nowrap px-3 py-2 text-[0.8125rem] xl:text-[0.875rem] xl:px-3.5 font-semibold uppercase tracking-[0.13em] xl:tracking-[0.15em] transition-colors rounded-md";
 
 function ActiveUnderline() {
   return (
-    <span className="absolute -bottom-0.5 left-2.5 right-2.5 xl:left-3.5 xl:right-3.5 h-px bg-gradient-to-r from-transparent via-[color:var(--color-platinum)] to-transparent" />
+    <span className="absolute -bottom-0.5 left-3 right-3 xl:left-3.5 xl:right-3.5 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent" />
   );
 }
 
@@ -88,8 +88,8 @@ function DesktopDropdown({
             DESKTOP_LINK,
             "pr-1 xl:pr-1.5",
             active
-              ? "text-silver-shine"
-              : "text-[color:var(--color-silver-400)] hover:text-white"
+              ? "text-white"
+              : "text-white/85 hover:bg-white/[0.06] hover:text-white"
           )}
         >
           {item.label}
@@ -109,8 +109,8 @@ function DesktopDropdown({
           className={cn(
             "inline-flex h-8 w-6 items-center justify-center rounded-md pr-1 transition xl:pr-1.5",
             active || open
-              ? "text-silver-shine"
-              : "text-[color:var(--color-silver-400)] hover:text-white"
+              ? "text-white"
+              : "text-white/80 hover:text-white"
           )}
         >
           <ChevronDown
@@ -138,7 +138,7 @@ function DesktopDropdown({
             : "invisible -translate-y-1 opacity-0"
         )}
       >
-        <ul className="min-w-[13rem] divide-y divide-white/[0.06] border border-white/10 bg-[rgba(12,11,11,0.94)] py-1.5 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+        <ul className="min-w-[13rem] divide-y divide-white/[0.08] rounded-lg border border-white/15 bg-[rgba(12,12,14,0.96)] py-1.5 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.8)] backdrop-blur-xl">
           {item.children?.map((child) => {
             const childActive = isLinkActive(child, pathname);
             return (
@@ -148,10 +148,10 @@ function DesktopDropdown({
                   tabIndex={tabIndex}
                   aria-current={childActive ? "page" : undefined}
                   className={cn(
-                    "flex items-center whitespace-nowrap px-4 py-3 text-[0.75rem] font-normal uppercase tracking-[0.12em] transition-colors xl:text-[0.8125rem] xl:tracking-[0.14em]",
+                    "flex items-center whitespace-nowrap px-4 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.13em] transition-colors xl:text-[0.8125rem] xl:tracking-[0.14em]",
                     childActive
-                      ? "text-silver-shine"
-                      : "text-[color:var(--color-silver-400)] hover:text-white"
+                      ? "bg-white/[0.08] text-white"
+                      : "text-white/80 hover:bg-white/[0.06] hover:text-white"
                   )}
                 >
                   {child.label}
@@ -246,8 +246,8 @@ export function Header() {
                   className={cn(
                     DESKTOP_LINK,
                     active
-                      ? "text-silver-shine"
-                      : "text-[color:var(--color-silver-400)] hover:text-white"
+                      ? "text-white"
+                      : "text-white/85 hover:bg-white/[0.06] hover:text-white"
                   )}
                 >
                   {item.label}
