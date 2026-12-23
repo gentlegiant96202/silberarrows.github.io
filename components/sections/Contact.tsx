@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { MapPin, MessageCircle, Phone, Clock, Navigation } from "lucide-react";
+import { MapPin, MessageCircle, Phone, Clock, Navigation, ExternalLink } from "lucide-react";
 import { site } from "@/lib/site";
 import { SectionHeader } from "@/components/sections/SectionHeader";
+import { GoogleLocatorMap } from "@/components/GoogleLocatorMap";
 import { useContactModal } from "@/components/ContactModalProvider";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +18,6 @@ export function Contact({
   className?: string;
 }) {
   const { openModal, openContactGate } = useContactModal();
-  const [mapOpen, setMapOpen] = useState(false);
   const CardHeading = showHeader ? "h3" : "h2";
   return (
     <section
@@ -92,11 +90,16 @@ export function Contact({
                   size={16}
                   className="mt-0.5 shrink-0 text-[color:var(--color-silver-300)]"
                 />
-                <span>
+                <a
+                  href={site.googleMaps.profile}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-white"
+                >
                   {site.address.line1},
                   <br />
                   {site.address.line2}
-                </span>
+                </a>
               </div>
               <div className="flex items-start gap-3 py-3.5">
                 <Clock
@@ -108,62 +111,40 @@ export function Contact({
             </div>
           </div>
 
-          {/* ── Workshop map ──────────────────────────────────────────── */}
-          <div className="reveal ring-chrome relative flex min-h-[23.75rem] flex-col overflow-hidden lg:col-span-7 lg:min-h-[28.75rem]">
-            <div className="absolute inset-0">
-              {mapOpen ? (
-                <iframe
-                  title="SilberArrows location"
-                  aria-label="Map showing SilberArrows location"
-                  className="absolute inset-0 h-full w-full brightness-[0.6] contrast-[1.1] grayscale-[0.6] saturate-50"
-                  src={site.googleMaps.embed}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setMapOpen(true)}
-                  aria-label="Load interactive map of the SilberArrows workshop"
-                  className="group absolute inset-0 h-full w-full"
-                >
-                  <Image
-                    src="/assets/images/al-manara-location.webp"
-                    alt="SilberArrows Mercedes-Benz workshop in Al Quoz, Dubai"
-                    fill
-                    sizes="(min-width: 1024px) 60vw, 100vw"
-                    className="object-cover brightness-[0.55] grayscale-[0.4] saturate-50 transition duration-500 group-hover:scale-[1.03] group-hover:brightness-[0.7]"
-                  />
-                  <span className="absolute inset-0 flex items-center justify-center">
-                    <span className="glass-card ring-silver inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md transition duration-300 group-hover:scale-105">
-                      <MapPin
-                        size={14}
-                        className="text-[color:var(--color-platinum)]"
-                      />
-                      View Map
-                    </span>
-                  </span>
-                </button>
-              )}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[color:var(--color-ink-950)] via-transparent to-[color:var(--color-ink-950)]/40" />
-            </div>
+          {/* ── Workshop map (Google Maps Locator Plus) ───────────────── */}
+          <div className="reveal surface ring-chrome relative flex flex-col overflow-hidden lg:col-span-7">
+            <GoogleLocatorMap
+              lang="en"
+              title="SilberArrows - Mercedes-Benz Service Centre location map"
+              className="min-h-[22rem] w-full flex-1 sm:min-h-[25rem]"
+            />
 
-            <div className="pointer-events-none relative mt-auto p-6 sm:p-8">
-              <div className="pointer-events-auto max-w-md">
+            <div className="flex flex-col gap-4 border-t border-white/[0.08] bg-[color:var(--color-ink-900)] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+              <div>
                 <p className="text-[0.6875rem] uppercase tracking-[0.22em] text-[color:var(--color-silver-300)]">
                   Visit Our Workshop
                 </p>
-                <CardHeading className="text-display mt-2 text-2xl font-normal leading-[1.08] text-cream md:text-3xl">
+                <CardHeading className="text-display mt-1 text-xl font-normal leading-[1.12] text-cream md:text-2xl">
                   {site.address.line1}
                 </CardHeading>
-                <p className="mt-1 text-sm text-[color:var(--color-silver-400)]">
+                <p className="mt-0.5 text-sm text-[color:var(--color-silver-400)]">
                   {site.address.line2}, {site.address.country}
                 </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={site.googleMaps.profile}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em]"
+                >
+                  <ExternalLink size={13} /> Google Maps
+                </a>
                 <a
                   href={site.googleMaps.directions}
                   target="_blank"
-                  rel="noreferrer"
-                  className="btn-ghost mt-5 inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em]"
+                  rel="noopener noreferrer"
+                  className="btn-silver inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em]"
                 >
                   <Navigation size={13} /> Get Directions
                 </a>

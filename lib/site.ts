@@ -37,12 +37,14 @@ export const site = {
     count: "534",
     url: "https://www.google.com/search?q=silberarrows+dubai+reviews",
   },
-  geo: { lat: 25.1459942, lng: 55.2304157 },
+  geo: { lat: 25.1460083, lng: 55.2301848 },
   googleMaps: {
     profile: `https://maps.google.com/?cid=${googleBusiness.cid}`,
+    placeUrl: `https://www.google.com/maps/place/?q=place_id:${googleBusiness.placeId}`,
     directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(googleBusiness.name)}&destination_place_id=${googleBusiness.placeId}`,
     /** Only the CID form resolves to the business card; `q=place_id:` renders a blank map. */
     embed: `https://www.google.com/maps?cid=${googleBusiness.cid}&output=embed`,
+    locatorPlusApiKey: "AIzaSyAUJ4m4SbslffwgnN6dAPGk4Ecq-1g2Rtw",
   },
   stats: [
     { value: "15+", label: "Years Experience" },

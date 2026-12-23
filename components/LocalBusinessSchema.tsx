@@ -52,8 +52,8 @@ export function LocalBusinessSchema() {
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 25.1459942,
-      longitude: 55.2304157,
+      latitude: site.geo.lat,
+      longitude: site.geo.lng,
     },
     hasMap: site.googleMaps.profile,
     openingHoursSpecification: [
@@ -275,6 +275,8 @@ export function LocalBusinessSchema() {
       "Mercedes EQ Service",
     ],
     sameAs: [
+      site.googleMaps.profile,
+      site.googleMaps.placeUrl,
       "https://share.google/QqVCFdQ8NUxRIylfa",
       "https://wa.me/97143805515",
       site.reviews.url,

@@ -5,7 +5,7 @@ import { Logo } from "@/components/Logo";
 import { useContactModal } from "@/components/ContactModalProvider";
 import { ContactLink } from "@/components/ContactLink";
 import { chromeAr, siteAr } from "@/lib/content-ar";
-import { showroomBusiness } from "@/lib/site";
+import { showroomBusiness, site } from "@/lib/site";
 
 export function ArabicFooter() {
   const { openModal } = useContactModal();
@@ -39,11 +39,16 @@ export function ArabicFooter() {
                   size={16}
                   className="mt-0.5 shrink-0 text-[color:var(--color-silver-300)]"
                 />
-                <span>
+                <a
+                  href={`${site.googleMaps.profile}&hl=ar`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition"
+                >
                   {siteAr.address.line1}،
                   <br />
                   {siteAr.address.line2}
-                </span>
+                </a>
               </li>
               <li className="flex gap-3">
                 <Phone

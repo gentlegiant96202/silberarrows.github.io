@@ -61,11 +61,16 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-[color:var(--color-silver-400)]">
               <li className="flex gap-3">
                 <MapPin size={16} className="mt-0.5 text-[color:var(--color-silver-300)]" />
-                <span>
+                <a
+                  href={site.googleMaps.profile}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition"
+                >
                   {site.address.line1},
                   <br />
                   {site.address.line2}
-                </span>
+                </a>
               </li>
               {showDirect && (
                 <>

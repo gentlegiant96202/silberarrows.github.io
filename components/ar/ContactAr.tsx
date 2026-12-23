@@ -1,16 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { MapPin, MessageCircle, Phone, Clock, Navigation } from "lucide-react";
+import { MapPin, MessageCircle, Phone, Clock, Navigation, ExternalLink } from "lucide-react";
 import { contactAr, siteAr } from "@/lib/content-ar";
 import { site } from "@/lib/site";
 import { SectionHeaderAr } from "@/components/ar/SectionHeaderAr";
+import { GoogleLocatorMap } from "@/components/GoogleLocatorMap";
 import { useContactModal } from "@/components/ContactModalProvider";
 
 export function ContactAr() {
   const { openContactGate } = useContactModal();
-  const [mapOpen, setMapOpen] = useState(false);
   return (
     <section className="relative border-t border-white/[0.06] py-20 md:py-28">
       <div className="container-page">
@@ -61,11 +59,16 @@ export function ContactAr() {
                   size={16}
                   className="mt-0.5 shrink-0 text-[color:var(--color-silver-300)]"
                 />
-                <span>
+                <a
+                  href={`${site.googleMaps.profile}&hl=ar`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-white"
+                >
                   {siteAr.address.line1}،
                   <br />
                   {siteAr.address.line2}
-                </span>
+                </a>
               </div>
               <div className="flex items-start gap-3 py-3.5">
                 <Clock
@@ -77,62 +80,40 @@ export function ContactAr() {
             </div>
           </div>
 
-          {/* ── Workshop map ──────────────────────────────────────────── */}
-          <div className="reveal ring-chrome relative flex min-h-[380px] flex-col overflow-hidden rounded-3xl lg:col-span-7 lg:min-h-[460px]">
-            <div className="absolute inset-0">
-              {mapOpen ? (
-                <iframe
-                  title={contactAr.mapTitle}
-                  aria-label={contactAr.mapAria}
-                  className="absolute inset-0 h-full w-full brightness-[0.6] contrast-[1.1] grayscale-[0.6] saturate-50"
-                  src={`${site.googleMaps.embed}&hl=ar`}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setMapOpen(true)}
-                  aria-label={contactAr.loadMapAria}
-                  className="group absolute inset-0 h-full w-full"
-                >
-                  <Image
-                    src="/assets/images/al-manara-location.webp"
-                    alt={contactAr.mapImageAlt}
-                    fill
-                    sizes="(min-width: 1024px) 60vw, 100vw"
-                    className="object-cover brightness-[0.55] grayscale-[0.4] saturate-50 transition duration-500 group-hover:scale-[1.03] group-hover:brightness-[0.7]"
-                  />
-                  <span className="absolute inset-0 flex items-center justify-center">
-                    <span className="glass-card ring-silver inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-white backdrop-blur-md transition duration-300 group-hover:scale-105">
-                      <MapPin
-                        size={14}
-                        className="text-[color:var(--color-platinum)]"
-                      />
-                      {contactAr.viewMap}
-                    </span>
-                  </span>
-                </button>
-              )}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[color:var(--color-ink-950)] via-transparent to-[color:var(--color-ink-950)]/40" />
-            </div>
+          {/* ── Workshop map (Google Maps Locator Plus) ───────────────── */}
+          <div className="reveal surface ring-chrome relative flex flex-col overflow-hidden rounded-3xl lg:col-span-7">
+            <GoogleLocatorMap
+              lang="ar"
+              title={contactAr.mapTitle}
+              className="min-h-[360px] w-full flex-1 sm:min-h-[400px]"
+            />
 
-            <div className="pointer-events-none relative mt-auto p-6 sm:p-8">
-              <div className="pointer-events-auto max-w-md">
+            <div className="flex flex-col gap-4 border-t border-white/[0.08] bg-[color:var(--color-ink-900)] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+              <div>
                 <p className="text-[12px] text-[color:var(--color-silver-300)]">
                   {contactAr.visit}
                 </p>
-                <h3 className="mt-2 text-xl font-semibold text-white md:text-2xl">
+                <h3 className="mt-1 text-xl font-semibold text-white md:text-2xl">
                   {siteAr.address.line1}
                 </h3>
-                <p className="mt-1 text-sm text-[color:var(--color-silver-400)]">
+                <p className="mt-0.5 text-sm text-[color:var(--color-silver-400)]">
                   {siteAr.address.line2}، {siteAr.address.country}
                 </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={`${site.googleMaps.profile}&hl=ar`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold"
+                >
+                  <ExternalLink size={13} /> {contactAr.viewOnMaps}
+                </a>
                 <a
                   href={`${site.googleMaps.directions}&hl=ar`}
                   target="_blank"
-                  rel="noreferrer"
-                  className="btn-ghost mt-5 inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold"
+                  rel="noopener noreferrer"
+                  className="btn-silver inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold"
                 >
                   <Navigation size={13} /> {contactAr.directions}
                 </a>

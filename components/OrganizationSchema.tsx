@@ -41,6 +41,7 @@ export function OrganizationSchema() {
       latitude: site.geo.lat,
       longitude: site.geo.lng,
     },
+    hasMap: site.googleMaps.profile,
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -92,7 +93,12 @@ export function OrganizationSchema() {
       bestRating: "5",
       worstRating: "1",
     },
-    sameAs: ["https://wa.me/97143805515", site.reviews.url],
+    sameAs: [
+      site.googleMaps.profile,
+      site.googleMaps.placeUrl,
+      "https://wa.me/97143805515",
+      site.reviews.url,
+    ],
   };
 
   return (

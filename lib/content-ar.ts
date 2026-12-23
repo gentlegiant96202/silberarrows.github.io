@@ -267,6 +267,7 @@ export const contactAr = {
   mapImageAlt: `ورشة SilberArrows لسيارات ${BRAND_AR} في القوز، دبي`,
   visit: "زورونا في المركز",
   directions: "الاتجاهات",
+  viewOnMaps: "خرائط جوجل",
 };
 
 export const modalAr = {
