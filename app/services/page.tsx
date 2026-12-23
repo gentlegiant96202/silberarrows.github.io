@@ -68,7 +68,7 @@ const repairAreas: { href: string; name: string; detail: string }[] = [
     href: "/services/battery-service",
     name: "Mercedes-Benz battery & charging faults",
     detail:
-      "Battery replacement with ECU registration, plus alternator and charging-system checks.",
+      "Genuine main & auxiliary battery replacement, plus alternator and charging-system checks.",
   },
 ];
 

@@ -226,16 +226,6 @@ export default function RootLayout({
       </head>
       <body className="bg-spotlight font-sans antialiased text-[color:var(--color-silver-100)] pb-[calc(env(safe-area-inset-bottom)+5rem)] lg:pb-0">
         <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-WCW6K7CB"
-            height={0}
-            width={0}
-            style={{ display: "none", visibility: "hidden" }}
-            title="Google Tag Manager"
-          />
-        </noscript>
-
-        <noscript>
           {/* eslint-disable-next-line @next/next/no-img-element -- Meta Pixel noscript fallback per Facebook */}
           <img
             height={1}
@@ -284,19 +274,6 @@ export default function RootLayout({
               'https://connect.facebook.net/en_US/fbevents.js');
               fbq('init', '941983558202599');
               fbq('track', 'PageView');
-            `,
-          }}
-        />
-        <Script
-          id="gtm-script"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','GTM-WCW6K7CB');
             `,
           }}
         />

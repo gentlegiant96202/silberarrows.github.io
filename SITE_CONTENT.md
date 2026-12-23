@@ -458,19 +458,19 @@ Battery Testing & Replacement
 `/assets/images/battery-640.webp`
 
 ### Overview
-Modern Mercedes-Benz models rely heavily on electrical systems. Our battery services ensure reliable starts and prevent electrical issues. We install original Mercedes-Benz batteries and perform full electronic registration with your vehicle's control units.
+Modern Mercedes-Benz models rely heavily on electrical systems. Our battery services ensure reliable starts and prevent electrical issues. We install genuine Mercedes-Benz main and auxiliary batteries, test charging-system output, and verify electrical health on XENTRY diagnostics.
 
 ### Services Include
 - Battery load and voltage test
 - Charging system and alternator inspection
-- Battery replacement and ECU registration
+- Genuine Mercedes-Benz main & auxiliary battery replacement
 
 ### Our Process
 01. Battery and charging system assessment
 02. Inspection of terminals, grounds, and cables
 03. Professional removal and disposal of old unit
-04. Installation of original Mercedes-Benz battery and software registration
-05. System test to verify electrical readiness
+04. Installation of genuine Mercedes-Benz battery and terminal inspection
+05. XENTRY diagnostic and charging-system verification
 
 ---
 

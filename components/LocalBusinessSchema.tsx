@@ -187,7 +187,7 @@ export function LocalBusinessSchema() {
             "@type": "Service",
             name: "Mercedes-Benz Battery Service",
             description:
-              "Battery testing and replacement with ECU registration.",
+              "Genuine Mercedes-Benz main and auxiliary battery testing, replacement, and charging-system checks.",
             url: `${baseUrl}/services/battery-service`,
           },
           priceCurrency: "AED",

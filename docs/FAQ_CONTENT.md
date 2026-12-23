@@ -183,9 +183,9 @@ Each subsection below corresponds to one `/services/<slug>` page.
 
 #### Q2.5.2
 
-**Q:** Does a new battery need programming?
+**Q:** Do you check the alternator and auxiliary battery as well?
 
-**A:** Many modern Mercedes-Benz models require battery registration or coding after replacement so the charging and energy-management systems operate correctly.
+**A:** Yes. We test the main battery, auxiliary battery where fitted, and the alternator charging output on XENTRY diagnostics so we address the root cause rather than just swapping a battery.
 
 ---
 
