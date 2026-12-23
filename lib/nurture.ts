@@ -33,6 +33,9 @@ export interface NurtureStepRow {
 function sourceChannelTag(source?: string | null, landingUrl?: string | null): string | null {
   const url = (landingUrl || "").toLowerCase();
   const src = (source || "").toLowerCase();
+  if (src === "website whatsapp" || src === "whatsapp") {
+    return "Website WhatsApp";
+  }
   if (url.includes("gclid=") || url.includes("gbraid=") || url.includes("utm_source=google")) {
     return "Google Ads";
   }
@@ -431,4 +434,36 @@ export async function markPhoneReplied(phoneDigits: string): Promise<number> {
     return 0;
   }
   return data?.length || 0;
+}
+
+/**
+ * Looks up the most recent nurture_run for a phone within `windowHours`
+ * so inbound WhatsApp prefill triggers never double-welcome a lead who
+ * already submitted the form or tapped WhatsApp twice.
+ */
+export async function findRecentNurtureRun(
+  phoneRaw: string,
+  windowHours = 24
+): Promise<{ id: string; lead_source: string | null; created_at: string } | null> {
+  const normalized = normalizePhoneE164(phoneRaw);
+  if (!normalized) return null;
+
+  const supabase = getSupabaseAdmin();
+  if (!supabase) return null;
+
+  const sinceIso = new Date(Date.now() - windowHours * 60 * 60 * 1000).toISOString();
+  const { data, error } = await supabase
+    .from("nurture_runs")
+    .select("id, lead_source, created_at")
+    .eq("lead_phone_digits", normalized.digits)
+    .gte("created_at", sinceIso)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    console.error("[nurture] findRecentNurtureRun error:", error.message);
+    return null;
+  }
+  return data || null;
 }

@@ -12,6 +12,12 @@ export const showroomBusiness = {
   url: "https://www.silberarrows.com",
 };
 
+export const WHATSAPP_PREFILL_EN =
+  "Hello SilberArrows, I have an enquiry regarding my Mercedes-Benz.";
+
+const WHATSAPP_PREFILL_URL_EN =
+  "https://wa.me/97143805515?text=" + encodeURIComponent(WHATSAPP_PREFILL_EN);
+
 export const site = {
   name: "SilberArrows",
   fullName: "SilberArrows Mercedes-Benz Service",
@@ -26,11 +32,9 @@ export const site = {
   },
   phone: "+971 4 380 5515",
   phoneTel: "tel:+97143805515",
-  whatsapp:
-    "https://wa.me/97143805515?text=Hi%20Team%20SilberArrows%2C%20I%27d%20like%20to%20book%20a%20service.",
-  /** Shorter greeting used by the contact modal's direct WhatsApp button. */
-  whatsappDirect:
-    "https://wa.me/97143805515?text=" + encodeURIComponent("Hi Team SilberArrows!"),
+  whatsapp: WHATSAPP_PREFILL_URL_EN,
+  /** Contact modal's direct WhatsApp button — shares the same clean enquiry message. */
+  whatsappDirect: WHATSAPP_PREFILL_URL_EN,
   hours: "Monday to Saturday: 8:00 AM - 6:00 PM · Sunday: Closed",
   reviews: {
     rating: "4.8",

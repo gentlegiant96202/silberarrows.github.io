@@ -13,6 +13,12 @@ import { site } from "@/lib/site";
 /** "Mercedes-Benz" in Arabic with a non-breaking hyphen so it never wraps. */
 export const BRAND_AR = "مرسيدس\u2011بنز";
 
+export const WHATSAPP_PREFILL_AR =
+  "مرحباً SilberArrows، لدي استفسار بخصوص سيارتي مرسيدس-بنز.";
+
+const WHATSAPP_PREFILL_URL_AR =
+  "https://wa.me/97143805515?text=" + encodeURIComponent(WHATSAPP_PREFILL_AR);
+
 export const siteAr = {
   name: site.name,
   tagline: `متخصصون مستقلون في ${BRAND_AR}`,
@@ -25,12 +31,8 @@ export const siteAr = {
   hours: "الاثنين – السبت: 8:00 صباحاً – 6:00 مساءً · الأحد: مغلق",
   phone: site.phone,
   phoneTel: site.phoneTel,
-  whatsapp:
-    "https://wa.me/97143805515?text=" +
-    encodeURIComponent("مرحباً فريق SilberArrows، أرغب في حجز موعد صيانة."),
-  whatsappDirect:
-    "https://wa.me/97143805515?text=" +
-    encodeURIComponent("مرحباً فريق SilberArrows!"),
+  whatsapp: WHATSAPP_PREFILL_URL_AR,
+  whatsappDirect: WHATSAPP_PREFILL_URL_AR,
   established: site.established,
   reviews: site.reviews,
   geo: site.geo,
