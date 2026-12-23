@@ -2,15 +2,17 @@
 
 import { MessageCircle, Star } from "lucide-react";
 import { useContactModal } from "@/components/ContactModalProvider";
+import { ContactLink } from "@/components/ContactLink";
 import { site } from "@/lib/site";
 
 /**
- * Hero call-to-action row: square 56px buttons (gradient primary + outlined
- * WhatsApp button, both opening the lead-capture modal before revealing direct
- * Call & WhatsApp links) plus the Google rating as a quiet inline proof point.
+ * Hero call-to-action row: square 56px buttons (gradient primary that opens
+ * the contact modal, outlined WhatsApp link) plus the Google rating as a
+ * quiet inline proof point. Client component so the server-rendered Hero
+ * can stay free of hooks.
  */
 export function HeroActions({ label = "Get a Free Quote" }: { label?: string }) {
-  const { openModal, openContactGate } = useContactModal();
+  const { openModal } = useContactModal();
 
   return (
     <div className="mt-5 flex flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:mt-7">
@@ -22,9 +24,11 @@ export function HeroActions({ label = "Get a Free Quote" }: { label?: string }) 
         {label}
       </button>
 
-      <button
-        type="button"
-        onClick={() => openContactGate({ intent: "whatsapp" })}
+      <ContactLink
+        kind="whatsapp"
+        href={site.whatsapp}
+        target="_blank"
+        rel="noreferrer"
         className="btn-outline-cream hero-btn-quiet inline-flex h-10 w-full items-center justify-center gap-2 px-6 text-sm sm:w-auto"
       >
         <MessageCircle
@@ -34,7 +38,7 @@ export function HeroActions({ label = "Get a Free Quote" }: { label?: string }) 
           aria-hidden
         />
         WhatsApp
-      </button>
+      </ContactLink>
 
       <a
         href="#reviews"

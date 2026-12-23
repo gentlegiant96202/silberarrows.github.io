@@ -1,79 +1,37 @@
 "use client";
 
 import { useEffect } from "react";
-import { X, Phone, MessageCircle, Check } from "lucide-react";
+import { X, Phone, MessageCircle } from "lucide-react";
 import { site } from "@/lib/site";
 import { modalAr, siteAr } from "@/lib/content-ar";
+import { ContactLink } from "@/components/ContactLink";
 import { LeadForm } from "@/components/LeadForm";
 import type { LeadContext } from "@/lib/analytics";
 import { offerWhatsAppHref } from "@/lib/offers";
-import { useChatGPTWhatsAppHref } from "@/lib/chatgpt-landing";
 import { cn } from "@/lib/utils";
 
 export type ContactLocale = "en" | "ar";
-export type ContactGateIntent = "quote" | "whatsapp" | "phone";
 
 const STRINGS = {
   en: {
     live: "Live",
-    title: {
-      quote: "Get in Touch",
-      whatsapp: "Connect on WhatsApp",
-      phone: "Call SilberArrows",
-    },
-    sub: {
-      quote:
-        "Enter your details and we'll contact you shortly — plus unlock direct Call & WhatsApp.",
-      whatsapp:
-        "Enter your name and number to open a direct WhatsApp chat with our Mercedes-Benz advisors.",
-      phone:
-        "Enter your name and number to unlock our direct service phone line & WhatsApp.",
-    },
-    submit: {
-      quote: "Submit request",
-      whatsapp: "Continue to WhatsApp",
-      phone: "Continue to Call",
-    },
-    unlockedEyebrow: "Details Received",
-    unlockedTitle: "Reach Us Directly",
-    unlockedSub:
-      "Our Mercedes-Benz specialists have your request and will reach out shortly — or connect right now:",
-    call: "Call",
-    whatsapp: "Chat on WhatsApp",
+    title: "Get in Touch",
+    sub: "Enter your details and we'll contact you shortly.",
+    or: "Or reach us directly",
+    call: "Call Us",
+    whatsapp: "WhatsApp",
     close: "Close",
-    phoneLabel: site.phone,
-    phoneTel: site.phoneTel,
-    whatsappHref: site.whatsapp,
+    whatsappHref: site.whatsappDirect,
   },
   ar: {
     live: modalAr.live,
-    title: {
-      quote: modalAr.title,
-      whatsapp: "تواصل عبر واتساب",
-      phone: "اتصل بـ SilberArrows",
-    },
-    sub: {
-      quote: modalAr.sub,
-      whatsapp:
-        "أدخل اسمك ورقم الواتساب للبدء بالمحادثة المباشرة مع فريق صيانة مرسيدس-بنز.",
-      phone:
-        "أدخل اسمك ورقمك للحصول على رقم الاتصال المباشر وواتساب فريق الصيانة.",
-    },
-    submit: {
-      quote: modalAr.submit,
-      whatsapp: "المتابعة إلى واتساب",
-      phone: "المتابعة للاتصال",
-    },
-    unlockedEyebrow: "تم استلام الطلب",
-    unlockedTitle: "تواصل معنا مباشرة",
-    unlockedSub:
-      "تم استلام بياناتك وسيتواصل معك أحد مستشارينا قريباً — أو تواصل معنا مباشرة الآن:",
+    title: modalAr.title,
+    sub: modalAr.sub,
+    or: modalAr.or,
     call: modalAr.call,
-    whatsapp: "راسلنا على واتساب الآن",
+    whatsapp: modalAr.whatsapp,
     close: modalAr.close,
-    phoneLabel: siteAr.phone,
-    phoneTel: siteAr.phoneTel,
-    whatsappHref: siteAr.whatsapp,
+    whatsappHref: siteAr.whatsappDirect,
   },
 } as const;
 
@@ -82,19 +40,23 @@ export function ContactModal({
   onClose,
   locale = "en",
   context = null,
-  intent = "quote",
-  whatsappHrefOverride = null,
-  unlocked = false,
-  onUnlock,
+  showDirect = true,
 }: {
   open: boolean;
   onClose: () => void;
   locale?: ContactLocale;
+  /**
+   * Offer the form was opened from (see ContactModalProvider.openModalWith).
+   * Not shown in the UI and not stored separately — the lead goes into the
+   * same table as any other, with `source` = the offer page path. The context
+   * only rides along on the Meta / GA events and the WhatsApp message.
+   */
   context?: LeadContext | null;
-  intent?: ContactGateIntent;
-  whatsappHrefOverride?: string | null;
-  unlocked?: boolean;
-  onUnlock: () => void;
+  /**
+   * Show the "Or reach us directly" Call / WhatsApp pair. Off on offer pages,
+   * where only the form (Meta `Lead`) is offered.
+   */
+  showDirect?: boolean;
 }) {
   const t = STRINGS[locale];
   const rtl = locale === "ar";
@@ -107,61 +69,10 @@ export function ContactModal({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  const baseWhatsappHref =
-    whatsappHrefOverride ||
-    (context && !rtl ? offerWhatsAppHref(context) : t.whatsappHref);
-
-  const resolvedWhatsappHref = useChatGPTWhatsAppHref(
-    baseWhatsappHref,
-    !whatsappHrefOverride && !context
-  );
-
   if (!open) return null;
 
-  // Put whichever channel the user originally tapped first with the primary button style.
-  const callFirst = intent === "phone";
-
-  const whatsappBtn = (primary: boolean) => (
-    <a
-      key="whatsapp"
-      href={resolvedWhatsappHref}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        primary ? "btn-gradient h-14" : "btn-outline-cream h-12",
-        "inline-flex w-full items-center justify-center gap-2.5 px-5 text-base"
-      )}
-    >
-      <MessageCircle
-        size={primary ? 20 : 18}
-        strokeWidth={1.75}
-        className={cn("shrink-0", !primary && "btn-icon")}
-        aria-hidden
-      />
-      {t.whatsapp}
-    </a>
-  );
-
-  const callBtn = (primary: boolean) => (
-    <a
-      key="call"
-      href={t.phoneTel}
-      className={cn(
-        primary ? "btn-gradient h-14" : "btn-outline-cream h-12",
-        "inline-flex w-full items-center justify-center gap-2.5 px-5 text-base"
-      )}
-    >
-      <Phone
-        size={primary ? 20 : 18}
-        strokeWidth={1.75}
-        className={cn("shrink-0", !primary && "btn-icon")}
-        aria-hidden
-      />
-      <span>
-        {t.call} <span dir="ltr">{t.phoneLabel}</span>
-      </span>
-    </a>
-  );
+  const whatsappHref =
+    context && !rtl ? offerWhatsAppHref(context) : t.whatsappHref;
 
   return (
     <div
@@ -188,82 +99,79 @@ export function ContactModal({
           <X size={18} />
         </button>
 
-        {unlocked ? (
-          <div>
-            <div className="mb-3 flex items-center gap-2.5">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-500/15 text-emerald-300">
-                <Check size={15} strokeWidth={2.2} aria-hidden />
-              </span>
+        <div className="mb-1 flex items-center gap-2">
+          <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.7)] animate-pulse" />
+          <span
+            className={cn(
+              "text-xs text-emerald-300",
+              !rtl && "uppercase tracking-[0.2em]"
+            )}
+          >
+            {t.live}
+          </span>
+        </div>
+
+        <h3
+          id="contact-title"
+          className="text-display text-3xl font-normal leading-[1.08] text-cream"
+        >
+          {t.title}
+        </h3>
+        <p className="mt-1 text-sm text-[color:var(--color-silver-400)]">
+          {t.sub}
+        </p>
+
+        <LeadForm
+          locale={locale}
+          context={context}
+          idPrefix="modal"
+          className="mt-6"
+        />
+
+        {showDirect && (
+          <>
+            <div className="mt-6 flex items-center gap-3">
+              <span className="h-px flex-1 bg-white/10" />
               <span
                 className={cn(
-                  "text-xs text-emerald-300",
-                  !rtl && "uppercase tracking-[0.2em]"
+                  "text-[0.6875rem] text-[color:var(--color-silver-500)]",
+                  !rtl && "uppercase tracking-[0.18em]"
                 )}
               >
-                {t.unlockedEyebrow}
+                {t.or}
               </span>
+              <span className="h-px flex-1 bg-white/10" />
             </div>
 
-            <h3
-              id="contact-title"
-              className="text-display text-3xl font-normal leading-[1.08] text-cream"
-            >
-              {t.unlockedTitle}
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[color:var(--color-silver-400)]">
-              {t.unlockedSub}
-            </p>
-
-            {/* Unlocked direct links intentionally do NOT re-fire ad conversions:
-                the verified Lead conversion already fired once on form submit. */}
-            <div className="mt-6 space-y-3">
-              {callFirst ? (
-                <>
-                  {callBtn(true)}
-                  {whatsappBtn(false)}
-                </>
-              ) : (
-                <>
-                  {whatsappBtn(true)}
-                  {callBtn(false)}
-                </>
-              )}
-            </div>
-          </div>
-        ) : (
-          <div>
-            <div className="mb-1 flex items-center gap-2">
-              <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.7)] animate-pulse" />
-              <span
-                className={cn(
-                  "text-xs text-emerald-300",
-                  !rtl && "uppercase tracking-[0.2em]"
-                )}
+            {/* Same pair as the hero / mobile bar: gradient primary + outlined WhatsApp */}
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <ContactLink
+                kind="phone"
+                href={site.phoneTel}
+                context={context ?? undefined}
+                className="btn-gradient inline-flex h-12 items-center justify-center gap-2.5 px-4 text-base"
               >
-                {t.live}
-              </span>
+                <Phone size={20} strokeWidth={1.75} className="shrink-0" aria-hidden />
+                {t.call}
+              </ContactLink>
+              <ContactLink
+                kind="whatsapp"
+                href={whatsappHref}
+                context={context ?? undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline-cream inline-flex h-12 items-center justify-center gap-2.5 px-4 text-base"
+              >
+                <MessageCircle
+                  size={20}
+                  strokeWidth={1.75}
+                  className="btn-icon shrink-0"
+                  aria-hidden
+                />
+                {t.whatsapp}
+              </ContactLink>
             </div>
-
-            <h3
-              id="contact-title"
-              className="text-display text-3xl font-normal leading-[1.08] text-cream"
-            >
-              {t.title[intent]}
-            </h3>
-            <p className="mt-1 text-sm text-[color:var(--color-silver-400)]">
-              {t.sub[intent]}
-            </p>
-
-            <LeadForm
-              locale={locale}
-              context={context}
-              intent={intent}
-              idPrefix="modal"
-              submitLabel={t.submit[intent]}
-              onSuccess={() => onUnlock()}
-              className="mt-6"
-            />
-          </div>
+          </>
         )}
       </div>
     </div>

@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { GoogleLocatorMap } from "@/components/GoogleLocatorMap";
 import { useContactModal } from "@/components/ContactModalProvider";
+import { ContactLink } from "@/components/ContactLink";
 import { cn } from "@/lib/utils";
 
 export function Contact({
@@ -14,12 +15,12 @@ export function Contact({
   className,
 }: {
   showHeader?: boolean;
-  /** Phone CTA + "Call or WhatsApp" wording. Off on form-only offer pages. */
+  /** Phone link + "Call or WhatsApp" wording. Off on form-only offer pages. */
   showDirectContact?: boolean;
   tone?: "dark" | "light";
   className?: string;
 }) {
-  const { openModal, openContactGate } = useContactModal();
+  const { openModal } = useContactModal();
   const CardHeading = showHeader ? "h3" : "h2";
   const isLight = tone === "light";
 
@@ -93,11 +94,7 @@ export function Contact({
             <div className="mt-7 grid gap-3">
               <button
                 type="button"
-                onClick={() =>
-                  showDirectContact
-                    ? openContactGate({ intent: "whatsapp" })
-                    : openModal()
-                }
+                onClick={openModal}
                 className={cn(
                   "flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold uppercase tracking-[0.16em]",
                   isLight ? "btn-obsidian" : "btn-silver"
@@ -107,16 +104,16 @@ export function Contact({
                 {showDirectContact ? "Call or WhatsApp Us" : "Send an Enquiry"}
               </button>
               {showDirectContact && (
-                <button
-                  type="button"
-                  onClick={() => openContactGate({ intent: "phone" })}
+                <ContactLink
+                  kind="phone"
+                  href={site.phoneTel}
                   className={cn(
                     "flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold uppercase tracking-[0.16em]",
                     isLight ? "btn-outline-dark" : "btn-ghost"
                   )}
                 >
                   <Phone size={14} /> {site.phone}
-                </button>
+                </ContactLink>
               )}
             </div>
 

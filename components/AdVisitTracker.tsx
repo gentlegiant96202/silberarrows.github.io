@@ -239,16 +239,10 @@ export function AdVisitTracker() {
       if (document.visibilityState === "hidden") send();
     };
 
-    const onLeadSubmitted = () => {
-      s.lead = true;
-      send();
-    };
-
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pagehide", send);
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("click", onClick, { capture: true, passive: true });
-    window.addEventListener("sa:lead-submitted", onLeadSubmitted);
 
     const handshake = window.setTimeout(send, HANDSHAKE_MS);
     const second = window.setTimeout(send, SECOND_PING_MS);
@@ -267,7 +261,6 @@ export function AdVisitTracker() {
       window.removeEventListener("pagehide", send);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("click", onClick, { capture: true } as EventListenerOptions);
-      window.removeEventListener("sa:lead-submitted", onLeadSubmitted);
     };
     // Mount once; navigations are handled by the pathname effect above.
     // eslint-disable-next-line react-hooks/exhaustive-deps

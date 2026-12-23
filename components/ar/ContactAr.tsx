@@ -6,10 +6,11 @@ import { site } from "@/lib/site";
 import { SectionHeaderAr } from "@/components/ar/SectionHeaderAr";
 import { GoogleLocatorMap } from "@/components/GoogleLocatorMap";
 import { useContactModal } from "@/components/ContactModalProvider";
+import { ContactLink } from "@/components/ContactLink";
 import { cn } from "@/lib/utils";
 
 export function ContactAr({ tone = "dark" }: { tone?: "dark" | "light" }) {
-  const { openContactGate } = useContactModal();
+  const { openModal } = useContactModal();
   const light = tone === "light";
 
   return (
@@ -72,7 +73,7 @@ export function ContactAr({ tone = "dark" }: { tone?: "dark" | "light" }) {
             <div className="mt-7 grid gap-3">
               <button
                 type="button"
-                onClick={() => openContactGate({ intent: "whatsapp" })}
+                onClick={openModal}
                 className={cn(
                   light ? "btn-obsidian" : "btn-silver",
                   "flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold"
@@ -80,16 +81,16 @@ export function ContactAr({ tone = "dark" }: { tone?: "dark" | "light" }) {
               >
                 <MessageCircle size={16} /> {contactAr.callOrWhatsapp}
               </button>
-              <button
-                type="button"
-                onClick={() => openContactGate({ intent: "phone" })}
+              <ContactLink
+                kind="phone"
+                href={siteAr.phoneTel}
                 className={cn(
                   light ? "btn-outline-dark" : "btn-ghost",
                   "flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold"
                 )}
               >
                 <Phone size={14} /> <span dir="ltr">{siteAr.phone}</span>
-              </button>
+              </ContactLink>
             </div>
 
             <div
