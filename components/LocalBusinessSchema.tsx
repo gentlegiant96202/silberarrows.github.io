@@ -122,7 +122,7 @@ export function LocalBusinessSchema() {
           priceSpecification: {
             "@type": "PriceSpecification",
             priceCurrency: "AED",
-            minPrice: 972,
+            minPrice: 778,
             maxPrice: 3600,
           },
         },

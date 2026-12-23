@@ -96,9 +96,9 @@ export const offers: Offer[] = [
     tagline: "New to SilberArrows?",
     intro: "Receive AED 500 repair credit with your service.",
     summary:
-      "Book a Mercedes-Benz minor or major service, starting from AED 972, and receive AED 500 repair credit with your service. New customers, Mercedes-Benz only.",
+      "Book a Mercedes-Benz minor or major service, starting from AED 778, and receive AED 500 repair credit with your service. New customers, Mercedes-Benz only.",
     highlights: [
-      "Starting from AED 972",
+      "Starting from AED 778",
       "AED 500 repair credit",
       "Minor or major service",
       "New customers only",
@@ -114,10 +114,10 @@ export const offers: Offer[] = [
     },
     metaTitle: "AED 500 Repair Credit on Mercedes Service | SilberArrows",
     metaDescription:
-      "Book a Mercedes-Benz minor or major service from AED 972 and receive AED 500 repair credit. New customers, Mercedes-Benz only, at SilberArrows in Al Quoz, Dubai.",
+      "Book a Mercedes-Benz minor or major service from AED 778 and receive AED 500 repair credit. New customers, Mercedes-Benz only, at SilberArrows in Al Quoz, Dubai.",
     keywords:
       "Mercedes repair credit Dubai, Mercedes service offer Dubai, Mercedes minor service Dubai, Mercedes major service Dubai, AED 500 Mercedes repair credit, new customer Mercedes service Al Quoz, SilberArrows repair credit",
-    schema: { priceFrom: 972 },
+    schema: { priceFrom: 778 },
     active: true,
   },
   {

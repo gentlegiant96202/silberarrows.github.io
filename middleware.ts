@@ -62,10 +62,26 @@ async function adsGate(req: NextRequest): Promise<NextResponse> {
 
 /* ── sitewide landing session log ──────────────────────────────────── */
 
+// WhatsApp hand-off & showroom utility redirect routes — these are already
+// engaged/booked customers (or showroom sales visitors), never service
+// acquisition landings or retargeting candidates.
+const UTILITY_REDIRECT_PATHS = new Set(["/googlemaps", "/wazemaps", "/review"]);
+
+function isUtilityRedirectPath(pathname: string): boolean {
+  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "").toLowerCase() : pathname;
+  return (
+    UTILITY_REDIRECT_PATHS.has(clean) ||
+    clean === "/showroom" ||
+    clean.startsWith("/showroom/") ||
+    clean.startsWith("/.well-known/")
+  );
+}
+
 function logSiteVisit(req: NextRequest, event: NextFetchEvent): NextResponse {
   const res = NextResponse.next();
 
   if (req.method !== "GET") return res;
+  if (isUtilityRedirectPath(req.nextUrl.pathname)) return res;
 
   // Skip React Server Component fetches and link prefetches — only real
   // document navigations count as a landing visit.

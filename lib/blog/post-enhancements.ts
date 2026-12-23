@@ -27,7 +27,7 @@ export const postEnhancements: Record<string, PostEnhancement> = {
       "What Mercedes-Benz Service A includes, why dealers in Dubai often charge AED 2,000+, and why a C-Class costs AED 1,000–1,200 at a specialist.",
     callout: {
       heading: "Book your Mercedes-Benz Service A",
-      body: "Service A (our Minor Service) is packaged with genuine parts, approved oil and labour, from AED 972 ex VAT. A C-Class is AED 1,188. Every service comes with a 12-month parts and labour warranty and free collection and delivery across Dubai.",
+      body: "Service A (our Minor Service) is packaged with genuine parts, approved oil and labour, from AED 778 ex VAT. A C-Class is AED 1,188. Every service comes with a 12-month parts and labour warranty and free collection and delivery across Dubai.",
       links: [
         {
           href: "/services/scheduled-maintenance",

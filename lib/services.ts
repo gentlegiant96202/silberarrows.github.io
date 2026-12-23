@@ -170,7 +170,7 @@ export const services: Service[] = [
       {
         href: "/service-pricing",
         label: "Service A and B prices",
-        note: "Minor and Major service prices by model, from AED 972.",
+        note: "Minor and Major service prices by model, from AED 778.",
       },
       {
         href: "/offers/mercedes-benz-minor-major-service-repair-credit-dubai",
@@ -297,24 +297,24 @@ export const services: Service[] = [
     blurb:
       "Our battery services ensure reliable starts and prevent electrical issues.",
     metaDescription:
-      "Mercedes-Benz battery testing and replacement in Dubai: genuine batteries with ECU registration, plus alternator and charging checks. Specialists in Al Quoz.",
+      "Mercedes-Benz battery testing and replacement in Dubai: genuine main and auxiliary batteries, load testing, alternator and charging system checks in Al Quoz.",
     hero: "/assets/images/battery-640.webp",
     overview:
-      "Modern Mercedes-Benz models rely heavily on electrical systems. Our battery services ensure reliable starts and prevent electrical issues. We install original Mercedes-Benz batteries and perform full electronic registration with your vehicle's control units.",
+      "Modern Mercedes-Benz models rely heavily on stable electrical systems. Our battery services ensure reliable starts and protect sensitive onboard electronics. We supply and install original Mercedes-Benz main and auxiliary batteries, inspect the charging system and verify electrical health on XENTRY diagnostics.",
     bullets: {
       heading: "Services Include",
       items: [
-        "Battery load and voltage test",
+        "Battery load and voltage testing",
         "Charging system and alternator inspection",
-        "Battery replacement and ECU registration",
+        "Genuine Mercedes-Benz main & auxiliary battery replacement",
       ],
     },
     process: [
-      "Battery and charging system assessment",
+      "Battery load and charging system assessment",
       "Inspection of terminals, grounds, and cables",
       "Professional removal and disposal of old unit",
-      "Installation of original Mercedes-Benz battery and software registration",
-      "System test to verify electrical readiness",
+      "Installation of original Mercedes-Benz battery",
+      "XENTRY electrical and charging system verification",
     ],
     faqs: [
       {
@@ -324,14 +324,14 @@ export const services: Service[] = [
           "Due to high temperatures, most batteries typically last around 3\u20134 years depending on usage and driving habits.",
       },
       {
-        question: "Does a new battery need programming?",
+        question: "Do you check the alternator and auxiliary battery as well?",
         answer:
-          "Many modern Mercedes-Benz models require battery registration or coding after replacement so the charging and energy-management systems operate correctly.",
+          "Yes. We test the main battery, auxiliary battery where fitted, and the alternator charging output on XENTRY diagnostics so we address the root cause rather than just swapping a battery.",
       },
       {
         question: "Can I bring my own battery?",
         answer:
-          "No. We only install genuine Mercedes-Benz batteries that we supply ourselves, so we can guarantee both the part and the registration work. We do not fit customer-supplied batteries or parts.",
+          "No. We only install genuine Mercedes-Benz batteries that we supply ourselves, so we can back both the battery and the fitting work with our 12-month warranty. We do not fit customer-supplied batteries or parts.",
       },
     ],
   },

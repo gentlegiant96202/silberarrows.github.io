@@ -22,7 +22,7 @@ import { site } from "@/lib/site";
 import { preserveBrandWrap } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Mercedes Service Center Dubai | From AED 972 | SilberArrows",
+  title: "Mercedes Service Center Dubai | From AED 778 | SilberArrows",
   description:
     "Independent Mercedes-Benz service center in Al Quoz. Published AED 395/hr labour, 12-month warranty on parts & labour, free collection & delivery across Dubai.",
   keywords:
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Mercedes Service Center Dubai | From AED 972 | SilberArrows",
+    title: "Mercedes Service Center Dubai | From AED 778 | SilberArrows",
     description:
       "Independent Mercedes-Benz service center in Al Quoz. Published AED 395/hr labour, 12-month warranty on parts & labour, free collection & delivery across Dubai.",
     url: site.url,

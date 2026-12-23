@@ -27,10 +27,22 @@ import { afterNextPaint } from "@/lib/defer";
 
 const COOKIE = "_sa_visit";
 const ENDPOINT = "/api/ad-visit";
-const FIRST_PING_MS = 10_000;
+const ENGAGED_STORAGE_KEY = "_sa_engaged_fired";
+// 1 s handshake proves a real JS browser (capturing even fast mobile bounces
+// into the Meta Retargeting Pool and preventing false bot flags), while the
+// 5 s follow-up beacon measures deeper landing-page engagement.
+const HANDSHAKE_MS = 1_000;
+const META_RETARGET_MS = 1_000;
+const SECOND_PING_MS = 5_000;
 const HEARTBEAT_MS = 30_000;
 const MAX_PAGES = 20;
 const MAX_HEARTBEATS = 40; // ≈ 20 min of visible time
+
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+  }
+}
 
 function readCookie(name: string): string | null {
   if (typeof document === "undefined") return null;
@@ -94,8 +106,49 @@ export function AdVisitTracker() {
     whatsapp: false,
     lead: false,
     heartbeats: 0,
+    engagedFired: false,
     env: null as Record<string, unknown> | null,
   });
+
+  const maybeFireMetaEngaged = () => {
+    const s = state.current;
+    if (s.engagedFired) return;
+    if (s.lead || s.phone || s.whatsapp) return;
+    if (typeof window === "undefined" || navigator.webdriver === true) return;
+    const currentPath = window.location.pathname || "/";
+    if (currentPath === "/ads" || currentPath.startsWith("/ads/")) return;
+
+    try {
+      if (window.sessionStorage.getItem(ENGAGED_STORAGE_KEY) === "1") {
+        s.engagedFired = true;
+        return;
+      }
+    } catch {
+      /* ignore private-mode storage errors */
+    }
+
+    const totalActiveMs =
+      s.activeMs + (s.visibleSince !== null ? performance.now() - s.visibleSince : 0);
+    if (totalActiveMs < META_RETARGET_MS && s.pages.length < 2) return;
+    if (typeof window.fbq !== "function") return;
+
+    try {
+      window.fbq("trackCustom", "EngagedServiceVisitor", {
+        active_seconds: Math.round(totalActiveMs / 1000),
+        page_views: Math.max(1, s.pages.length),
+        max_scroll: s.maxScroll,
+        landing_path: s.pages[0] || currentPath,
+      });
+      s.engagedFired = true;
+      try {
+        window.sessionStorage.setItem(ENGAGED_STORAGE_KEY, "1");
+      } catch {
+        /* ignore */
+      }
+    } catch {
+      /* never break navigation on pixel errors */
+    }
+  };
 
   // Page views: record each distinct path as the router changes it.
   useEffect(() => {
@@ -107,11 +160,12 @@ export function AdVisitTracker() {
     if (pathname.startsWith("/thank-you")) s.lead = true;
     // A new page starts at the top; keep the deepest value already seen.
     s.maxScroll = Math.max(s.maxScroll, scrollPct());
+    if (s.pages.length >= 2) maybeFireMetaEngaged();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   useEffect(() => {
     const visitId = readCookie(COOKIE);
-    if (!visitId) return;
     const s = state.current;
     s.visitId = visitId;
     s.env = environment();
@@ -128,6 +182,8 @@ export function AdVisitTracker() {
 
     const send = () => {
       settle();
+      maybeFireMetaEngaged();
+      if (!s.visitId) return;
       const body = JSON.stringify({
         visitId: s.visitId,
         activeMs: Math.round(s.activeMs),
@@ -161,6 +217,7 @@ export function AdVisitTracker() {
     const onScroll = () => {
       const pct = scrollPct();
       if (pct > s.maxScroll) s.maxScroll = pct;
+      maybeFireMetaEngaged();
     };
 
     const onClick = (e: MouseEvent) => {
@@ -193,7 +250,8 @@ export function AdVisitTracker() {
     document.addEventListener("click", onClick, { capture: true, passive: true });
     window.addEventListener("sa:lead-submitted", onLeadSubmitted);
 
-    const first = window.setTimeout(send, FIRST_PING_MS);
+    const handshake = window.setTimeout(send, HANDSHAKE_MS);
+    const second = window.setTimeout(send, SECOND_PING_MS);
     const beat = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
       if (s.heartbeats >= MAX_HEARTBEATS) return;
@@ -202,7 +260,8 @@ export function AdVisitTracker() {
     }, HEARTBEAT_MS);
 
     return () => {
-      window.clearTimeout(first);
+      window.clearTimeout(handshake);
+      window.clearTimeout(second);
       window.clearInterval(beat);
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pagehide", send);

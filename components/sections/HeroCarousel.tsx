@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 export type HeroCarouselImage = {
   src: string;
   alt: string;
+  /** Optional CSS object-position value (e.g. "66% center"). Defaults to "center". */
+  objectPosition?: string;
 };
 
 type HeroCarouselProps = {
@@ -18,13 +20,13 @@ type HeroCarouselProps = {
   /** `sizes` attribute forwarded to next/image. Default suits a half-width frame. */
   sizes?: string;
   /**
-   * next/image quality. The hero sits under a dark scrim and brightness
-   * filter, so a lower setting is visually free; must be listed in
-   * `images.qualities` in next.config.ts.
+   * next/image quality; must be listed in `images.qualities` in next.config.ts.
    */
   quality?: number;
   /** Slow cinematic zoom on the active slide (disabled for reduced motion). */
   kenBurns?: boolean;
+  /** Pause automatic rotation when pointer hovers the frame. Default true. */
+  pauseOnHover?: boolean;
   className?: string;
 };
 
@@ -39,30 +41,37 @@ export function HeroCarousel({
   sizes = "(min-width: 1024px) 50vw, 100vw",
   quality,
   kenBurns = false,
+  pauseOnHover = true,
   className,
 }: HeroCarouselProps) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  // Only the first slide loads eagerly (it's the LCP candidate); others load
-  // as they're needed so they don't contend for bandwidth on initial paint.
-  const [loaded, setLoaded] = useState<Set<number>>(
-    () => new Set(images.length > 1 ? [0, 1] : [0])
-  );
+  // Only mount slide 0 on initial paint so mobile LCP has zero bandwidth
+  // contention; warm up the next slide (1 ahead) after initial paint.
+  const [loaded, setLoaded] = useState<Set<number>>(() => new Set([0]));
   const touchStartXRef = useRef<number | null>(null);
   const touchStartYRef = useRef<number | null>(null);
 
-  // Ensure the active slide and the one after it are loaded ahead of time.
+  // Keep the active slide and the single upcoming slide preloaded (deferred
+  // briefly on slide 0 so initial paint / LCP finishes uncontested).
   useEffect(() => {
-    setLoaded((prev) => {
-      if (prev.has(active) && prev.has((active + 1) % images.length)) {
-        return prev;
-      }
-      const next = new Set(prev);
-      next.add(active);
-      next.add((active + 1) % images.length);
-      return next;
-    });
+    if (images.length <= 1) return;
+    const len = images.length;
+    const targets = [active, (active + 1) % len];
+    const warm = () => {
+      setLoaded((prev) => {
+        if (targets.every((idx) => prev.has(idx))) return prev;
+        const next = new Set(prev);
+        for (const idx of targets) next.add(idx);
+        return next;
+      });
+    };
+    if (active === 0) {
+      const id = window.setTimeout(warm, 800);
+      return () => window.clearTimeout(id);
+    }
+    warm();
   }, [active, images.length]);
 
   useEffect(() => {
@@ -75,7 +84,7 @@ export function HeroCarousel({
   }, []);
 
   // Auto-rotate. `active` is in deps so manual swipes reset the timer and the
-  // user gets a fresh full interval on the slide they just chose.
+  // visitor gets a full interval on the slide they swiped to.
   useEffect(() => {
     if (images.length < 2 || reducedMotion || paused) return;
     const id = window.setInterval(() => {
@@ -120,10 +129,10 @@ export function HeroCarousel({
     <div
       role="region"
       aria-roledescription="carousel"
-      aria-label="SilberArrows facility and team"
+      aria-label="SilberArrows Al Quoz facility"
       className={cn("absolute inset-0 touch-pan-y select-none", className)}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseEnter={pauseOnHover ? () => setPaused(true) : undefined}
+      onMouseLeave={pauseOnHover ? () => setPaused(false) : undefined}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
@@ -153,7 +162,12 @@ export function HeroCarousel({
                 loading={i === 0 ? "eager" : "lazy"}
                 sizes={sizes}
                 quality={quality}
-                className="object-cover object-center"
+                className="object-cover"
+                style={
+                  img.objectPosition
+                    ? { objectPosition: img.objectPosition }
+                    : undefined
+                }
                 draggable={false}
               />
             )}

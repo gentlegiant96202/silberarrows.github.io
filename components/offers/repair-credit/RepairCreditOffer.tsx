@@ -12,7 +12,7 @@ import { OFFERS_PATH, type Offer } from "@/lib/offers";
  */
 
 const FIGURES = [
-  { kicker: "Starting from", value: "972", label: "Minor service", dirham: true },
+  { kicker: "Starting from", value: "778", label: "Minor service", dirham: true },
   { kicker: "Receive", value: "500", label: "Repair credit", dirham: true },
 ];
 

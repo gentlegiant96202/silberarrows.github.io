@@ -32,7 +32,7 @@ const VALUETRACK: Record<string, string> = {
 };
 
 const BOT_UA =
-  /bot|crawl|spider|slurp|headless|phantom|selenium|puppeteer|playwright|lighthouse|pagespeed|pingdom|uptime|monitor|python|curl\/|wget|httpclient|okhttp|java\/|go-http|libwww|scrapy|facebookexternalhit|adsbot|mediapartners|apis-google|google-read-aloud|feedfetcher|bingpreview|semrush|ahrefs|mj12|dotbot|petalbot|bytespider/i;
+  /bot|crawl|spider|slurp|headless|phantom|selenium|puppeteer|playwright|lighthouse|pagespeed|pingdom|uptime|monitor|python|curl\/|wget|httpclient|okhttp|java\/|go-http|libwww|scrapy|facebookexternalhit|adsbot|mediapartners|apis-google|google-read-aloud|feedfetcher|bingpreview|semrush|ahrefs|mj12|dotbot|petalbot|bytespider|claude-user|claude-web|chatgpt-user|oai-searchbot|perplexity-user|prefetch proxy|whatsapp\/|telegrambot|slackbot|discordbot|twitterbot|linkedinbot/i;
 
 /** Detects a paid Google click on the request URL. */
 export function isPaidGoogleVisit(sp: URLSearchParams): boolean {

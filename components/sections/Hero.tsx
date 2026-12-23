@@ -10,11 +10,11 @@ import {
   RecoveryTruckIcon,
   ShieldCheckIcon,
 } from "@/components/icons/TrustIcons";
+import { HeroActions } from "@/components/sections/HeroActions";
 import {
   HeroCarousel,
   type HeroCarouselImage,
 } from "@/components/sections/HeroCarousel";
-import { HeroActions } from "@/components/sections/HeroActions";
 import {
   HeroTrustStrip,
   splitTwoLines,
@@ -24,11 +24,54 @@ import { site } from "@/lib/site";
 import type { HeroTitleLine } from "@/lib/content";
 import { cn, preserveBrandWrap } from "@/lib/utils";
 
-// Single still with a slow, continuous zoom (see `.hero-photo` in globals.css).
-const heroCarouselImages: HeroCarouselImage[] = [
+/**
+ * The 10 visible foreground facility photos from the 2026 Facility Guide
+ * in exact PDF page & top-to-bottom order (100% original color, zero scrim):
+ * Page 1 (Our Facility) → Page 2 (Arrival & Forecourt) → Page 3 (The Workshop)
+ * → Page 4 (Reception & Showroom).
+ */
+const facilitySlides: HeroCarouselImage[] = [
   {
-    src: "/assets/images/hero/02-lounge.jpg",
-    alt: "SilberArrows customer lounge and service reception with seating and advisor desks.",
+    src: "/assets/images/hero/facility/01-facility-cover-1.jpg",
+    alt: "SilberArrows Mercedes-Benz Service Centre on Al Manara Street, Al Quoz 1, Dubai.",
+  },
+  {
+    src: "/assets/images/hero/facility/02-facility-cover-2.jpg",
+    alt: "SilberArrows Al Quoz facility exterior and workshop frontage.",
+  },
+  {
+    src: "/assets/images/hero/facility/03-arrival-forecourt-1.jpg",
+    alt: "SilberArrows arrival and customer vehicle drop-off forecourt in Al Quoz.",
+  },
+  {
+    src: "/assets/images/hero/facility/04-arrival-forecourt-2.jpg",
+    alt: "SilberArrows shaded service arrival bay and signage in Dubai.",
+  },
+  {
+    src: "/assets/images/hero/facility/05-arrival-forecourt-3.jpg",
+    alt: "Mercedes-Benz vehicles staged at the SilberArrows Al Quoz forecourt.",
+  },
+  {
+    src: "/assets/images/hero/07-workshop-bays-orig.jpg",
+    alt: "SilberArrows Al Quoz Mercedes-Benz service workshop with dedicated bays and lifts servicing E-Class, S-Class, GLS, and G-Class vehicles.",
+    objectPosition: "66% center",
+  },
+  {
+    src: "/assets/images/hero/facility/07-workshop-2.jpg",
+    alt: "Panoramic view of the SilberArrows multi-bay Mercedes-Benz service workshop.",
+  },
+  {
+    src: "/assets/images/hero/facility/08-workshop-3.jpg",
+    alt: "Clean, climate-controlled SilberArrows workshop floor servicing Mercedes-Benz vehicles.",
+  },
+  {
+    src: "/assets/images/hero/facility/09-reception-lounge.jpg",
+    alt: "SilberArrows customer reception lounge with hospitality bar and seating.",
+    objectPosition: "center 55%",
+  },
+  {
+    src: "/assets/images/hero/facility/10-reception-showroom.jpg",
+    alt: "SilberArrows reception and Mercedes-Benz showroom waiting area in Al Quoz, Dubai.",
   },
 ];
 
@@ -58,7 +101,7 @@ const defaultSubtitle =
  * when cqi falls back to the viewport, and optical overflow of the serifs.
  */
 const HEADLINE_EM_PER_CHAR = 0.47;
-const HEADLINE_FIT_HEADROOM = 1.14;
+const HEADLINE_FIT_HEADROOM = 1.18;
 
 function lineText(line: HeroTitleLine): string {
   return line.map((s) => s.text).join(" ");
@@ -114,107 +157,157 @@ export function Hero({
   badges = site.badges,
 }: HeroProps) {
   return (
-    <section className="relative isolate overflow-clip">
-      {/* ── Full-bleed backdrop ──────────────────────────────────────────
-          Photo is toned down at source (`.hero-photo`: brightness/saturation
-          filter) and then covered by a directional scrim that is darkest
-          where the copy sits — bottom on phones, left on desktop — so the
-          text passes contrast while the room stays visible elsewhere. */}
-      <div className="absolute inset-0 -z-10">
-        <HeroCarousel
-          images={heroCarouselImages}
-          sizes="100vw"
-          quality={60}
-          kenBurns
-          className="hero-photo"
-        />
-        <div className="hero-scrim-copy pointer-events-none absolute inset-0" />
-        {/* Blend out of the (black) sticky header */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[color:var(--color-ink-950)] to-transparent" />
-        {/* Ground the trust strip */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0c0b0b]/60 to-transparent" />
-      </div>
+    <section
+      className="relative isolate overflow-x-clip border-b border-white/[0.06]"
+      style={{
+        background:
+          "linear-gradient(135deg, #070708 0%, #141519 42%, #1b1d23 68%, #0b0b0d 100%)",
+      }}
+    >
+      {/* Multi-layered studio depth atmosphere (never overlays the photo):
+          1) Architectural directional key-light behind the workshop frame and
+             softer warm-platinum fill behind the display headline.
+          2) Diagonal metallic sheen for showroom depth.
+          3) Faint brushed-silver geometric grid + obsidian ground fade into the
+             trust strip and following section. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 62% 66% at 75% 42%, rgba(229, 231, 238, 0.16) 0%, rgba(176, 182, 194, 0.06) 40%, transparent 70%), radial-gradient(ellipse 52% 54% at 15% 24%, rgba(251, 248, 243, 0.09) 0%, rgba(212, 212, 216, 0.03) 45%, transparent 70%), linear-gradient(125deg, rgba(255, 255, 255, 0.035) 0%, transparent 36%, rgba(255, 255, 255, 0.02) 64%, rgba(0, 0, 0, 0.48) 100%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="hero-geo-depth pointer-events-none absolute inset-0 -z-10 opacity-85"
+      />
+      {/* Blend cleanly out of the black sticky header and ground the trust strip */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-[#070708]/90 to-transparent"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-[#0c0b0b] via-[#0c0b0b]/65 to-transparent"
+      />
 
-      {/* Phones/tablets: compact stack from the top so headline, offer,
-          buttons and the trust strip all land inside the first screen.
-          Desktop (lg+): fill the viewport below the 7rem header, keep the
-          trust strip on the base, and vertically centre the copy in the
-          leftover space so the headline isn't parked in the bottom third. */}
-      <div className="container-page relative z-10 flex min-w-0 flex-col justify-end pt-10 pb-8 md:pt-12 md:pb-10 lg:min-h-[min(calc(100svh-7rem),54rem)] lg:pb-[5vw]">
-        {/* ── Copy block ─────────────────────────────────────────────── */}
-        {/* `@container` lets the headline size itself against this block
-            (cqi units) rather than the viewport. */}
-        <div className="@container min-w-0 w-full max-w-4xl lg:flex lg:flex-1 lg:flex-col lg:justify-center">
-          {tagline && (
-            <p className="anim-fade mb-4 text-[0.6875rem] uppercase tracking-[0.3em] text-cream/60">
-              {tagline}
+      {/* Editorial asymmetric two-column hero:
+          Mobile (< lg): headline, offer, and all CTAs sit cleanly at the top,
+          followed directly below by the unobstructed original-color workshop
+          photograph and the trust strip.
+          Desktop (lg+): obsidian copy column on the left paired with a larger
+          architectural brushed-platinum photo stage on the right. */}
+      <div className="container-page relative z-10 flex min-w-0 flex-col justify-between pt-7 pb-8 sm:pt-9 md:pb-10 lg:min-h-[min(calc(100svh-7rem),54rem)] lg:pt-10 lg:pb-9 xl:pt-12">
+        <div className="grid min-w-0 flex-1 grid-cols-1 items-center gap-7 sm:gap-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.14fr)] lg:gap-11 xl:gap-14">
+          {/* ── Copy block (first on mobile AND left on desktop) ────── */}
+          <div className="@container min-w-0 w-full">
+            {tagline && (
+              <div className="anim-fade mb-4 flex items-center gap-3 lg:mb-5">
+                <span
+                  aria-hidden
+                  className="h-px w-8 shrink-0 bg-gradient-to-r from-[#e5e4e2]/80 to-transparent"
+                />
+                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.26em] text-silver-shine">
+                  {tagline}
+                </p>
+              </div>
+            )}
+
+            <h1
+              className="anim-rise text-display font-display font-normal text-cream text-[length:min(2.35rem,var(--hero-title-fit))] sm:text-[length:min(3.15rem,var(--hero-title-fit))] md:text-[length:min(3.65rem,var(--hero-title-fit))] lg:text-[length:min(3.25rem,var(--hero-title-fit))] xl:text-[length:min(3.85rem,var(--hero-title-fit))] 2xl:text-[length:min(4.35rem,var(--hero-title-fit))]"
+              style={
+                {
+                  "--hero-title-fit": headlineFit(titleParts),
+                  lineHeight: 1.1,
+                } as React.CSSProperties
+              }
+            >
+              {titleParts.map((line, i) => (
+                <span
+                  key={i}
+                  className="block"
+                  style={
+                    { animationDelay: `${0.05 * i}s` } as React.CSSProperties
+                  }
+                >
+                  {line.map((seg, j) => (
+                    <Fragment key={j}>
+                      {j > 0 && " "}
+                      <span
+                        className={cn(
+                          // Single tokens (e.g. "Mercedes-Benz") must not
+                          // break at the hyphen; Corporate A has no U+2011.
+                          !seg.text.includes(" ") && "whitespace-nowrap",
+                          seg.highlight && "text-hero-accent"
+                        )}
+                      >
+                        {seg.text}
+                      </span>
+                    </Fragment>
+                  ))}
+                </span>
+              ))}
+            </h1>
+
+            <p className="anim-rise mt-4 max-w-xl text-base leading-relaxed text-cream/80 md:mt-5 md:text-lg lg:mt-6">
+              {preserveBrandWrap(subtitle)}
             </p>
-          )}
 
-          <h1
-            className="anim-rise text-display font-display font-normal text-cream leading-[1.08] text-[length:min(2.5rem,var(--hero-title-fit))] sm:text-[length:min(3.25rem,var(--hero-title-fit))] md:text-[length:min(4rem,var(--hero-title-fit))] lg:text-[length:min(3.75rem,var(--hero-title-fit))] xl:text-[length:min(4.25rem,var(--hero-title-fit))] 2xl:text-[length:min(4.75rem,var(--hero-title-fit))]"
-            style={
-              {
-                "--hero-title-fit": headlineFit(titleParts),
-              } as React.CSSProperties
-            }
-          >
-            {titleParts.map((line, i) => (
-              <span
-                key={i}
-                className="block"
-                style={
-                  { animationDelay: `${0.05 * i}s` } as React.CSSProperties
-                }
-              >
-                {line.map((seg, j) => (
-                  <Fragment key={j}>
-                    {j > 0 && " "}
-                    <span
-                      className={cn(
-                        // Single tokens (e.g. "Mercedes-Benz") must not
-                        // break at the hyphen; Corporate A has no U+2011.
-                        !seg.text.includes(" ") && "whitespace-nowrap",
-                        seg.highlight && "text-hero-accent"
-                      )}
-                    >
-                      {seg.text}
-                    </span>
-                  </Fragment>
-                ))}
-              </span>
-            ))}
-          </h1>
+            <div className="anim-rise mt-4 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 lg:mt-6">
+              <p className="hero-offer-chip inline-flex max-w-full items-center gap-2.5 rounded-full px-4 py-2 text-sm text-cream/90">
+                <BadgePercent
+                  size={16}
+                  className="shrink-0 text-whatsapp"
+                  aria-hidden
+                />
+                <span>
+                  <span className="font-bold text-whatsapp">20% OFF</span> your
+                  first Minor or Major Service
+                </span>
+              </p>
+              <p className="text-xs text-cream/55 sm:text-sm">
+                Limited slots this month · New customers only. T&amp;Cs apply.
+              </p>
+            </div>
 
-          <p className="anim-rise mt-4 max-w-2xl text-base leading-relaxed text-cream/90 md:mt-5 md:text-lg lg:mt-8">
-            {preserveBrandWrap(subtitle)}
-          </p>
-
-          <div className="anim-rise mt-4 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 lg:mt-6">
-            <p className="hero-offer-chip inline-flex max-w-full items-center gap-2.5 rounded-full px-4 py-2 text-sm text-cream/90">
-              <BadgePercent
-                size={16}
-                className="shrink-0 text-whatsapp"
-                aria-hidden
-              />
-              <span>
-                <span className="font-bold text-whatsapp">20% OFF</span> your
-                first Minor or Major Service
-              </span>
-            </p>
-            <p className="text-xs text-cream/60 sm:text-sm">
-              Limited slots this month · New customers only. T&amp;Cs apply.
-            </p>
+            <HeroActions />
           </div>
 
-          <HeroActions />
+          {/* ── Architectural Facility Slideshow Stage (100% original color) ── */}
+          <div className="anim-rise min-w-0 w-full">
+            <div className="relative p-1.5 sm:p-2 bg-gradient-to-br from-white/[0.08] via-white/[0.02] to-transparent border border-white/[0.12] shadow-[0_36px_90px_-28px_rgba(0,0,0,0.95)]">
+              {/* Subtle top metallic hairline sheen on the architectural frame */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
+              />
+
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-black lg:aspect-[15/10]">
+                <HeroCarousel
+                  images={facilitySlides}
+                  intervalMs={2000}
+                  transitionMs={450}
+                  sizes="(min-width: 1024px) 54vw, 100vw"
+                  quality={90}
+                  pauseOnHover={false}
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* ── Trust strip ────────────────────────────────────────────── */}
-        <HeroTrustStrip
-          items={trustItems(badges)}
-          className="anim-rise mt-8 md:mt-12 lg:mt-10"
-        />
+        <div className="mt-8 md:mt-10 lg:mt-10">
+          <div
+            aria-hidden
+            className="h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent"
+          />
+          <HeroTrustStrip
+            items={trustItems(badges)}
+            className="anim-rise pt-6 md:pt-7"
+          />
+        </div>
       </div>
     </section>
   );

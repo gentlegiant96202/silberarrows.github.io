@@ -91,8 +91,9 @@ export function resolveTemplatePlaceholders(
 
 /**
  * Computes the UTC send timestamp for a nurture step, shifting any timestamp
- * that falls outside the configured Asia/Dubai (UTC+4) send window forward to
- * the next morning's window start so follow-ups never wake customers at 2 AM.
+ * that falls outside the configured Asia/Dubai (UTC+4) working-day send window
+ * (Monday–Saturday, skipping Sunday) forward to the next working morning's
+ * window start so follow-ups never send at night or on closed Sundays.
  */
 export function computeScheduledFor(opts: {
   baseUtcMs: number;
@@ -121,17 +122,18 @@ export function computeScheduledFor(opts: {
   const startTotalMin = startH * 60 + startM;
   const endTotalMin = endH * 60 + endM;
 
-  // Convert targetUtcMs to Asia/Dubai wall-clock time
+  // Convert targetUtcMs to Asia/Dubai wall-clock time (0 = Sun, 1 = Mon .. 6 = Sat)
   const dubaiMs = targetUtcMs + DUBAI_OFFSET_MS;
   const dubaiDate = new Date(dubaiMs);
+  const localDay = dubaiDate.getUTCDay();
   const localMin = dubaiDate.getUTCHours() * 60 + dubaiDate.getUTCMinutes();
 
-  // Inside the allowed send window (e.g. 08:30 <= local < 20:30)
-  if (localMin >= startTotalMin && localMin < endTotalMin) {
+  // Inside the allowed Mon–Sat send window (e.g. 08:00 <= local < 18:00)
+  if (localDay !== 0 && localMin >= startTotalMin && localMin < endTotalMin) {
     return new Date(targetUtcMs);
   }
 
-  // Outside window: build Dubai midnight for the target date
+  // Outside window or Sunday: build Dubai midnight for the target date
   const dubaiMidnightMs = Date.UTC(
     dubaiDate.getUTCFullYear(),
     dubaiDate.getUTCMonth(),
@@ -142,9 +144,17 @@ export function computeScheduledFor(opts: {
     0
   );
 
-  // Before morning start -> shift to today's start; at/after evening end -> tomorrow's start
-  const dayOffsetMs = localMin >= endTotalMin ? 24 * 60 * 60 * 1000 : 0;
-  const nextAllowedDubaiMs = dubaiMidnightMs + dayOffsetMs + startTotalMin * 60_000;
+  // Sunday -> Monday start (+1d); Saturday after close -> Monday start (+2d);
+  // Mon–Fri after close -> next day start (+1d); Mon–Sat before open -> today start (0d).
+  let daysToAdd = 0;
+  if (localDay === 0) {
+    daysToAdd = 1;
+  } else if (localMin >= endTotalMin) {
+    daysToAdd = localDay === 6 ? 2 : 1;
+  }
+
+  const nextAllowedDubaiMs =
+    dubaiMidnightMs + daysToAdd * 24 * 60 * 60 * 1000 + startTotalMin * 60_000;
   return new Date(nextAllowedDubaiMs - DUBAI_OFFSET_MS);
 }
 
@@ -175,7 +185,10 @@ export async function sendDoubleTickTemplate(opts: {
   ) {
     const filename =
       headerType === "DOCUMENT"
-        ? opts.headerMediaUrl.split("/").pop()?.split("?")[0] || "SilberArrows-Guide.pdf"
+        ? decodeURIComponent(
+            opts.headerMediaUrl.split("/").pop()?.split("?")[0] ||
+              "Facility Guide.pdf"
+          ).replace(/-/g, " ")
         : undefined;
     templateData.header = {
       type: headerType,

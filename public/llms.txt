@@ -30,7 +30,7 @@
 - [Service Contracts](https://mercedes-benz.silberarrows.com/service-contracts): ServiceCare prepaid maintenance plans — Standard (from AED 2,700, 2 years / 30,000 km) and Premium (from AED 5,800, 4 years / 60,000 km), with per-model pricing.
 - [Extended Warranty](https://mercedes-benz.silberarrows.com/extended-warranty): Mercedes-Benz extended warranty after manufacturer cover ends — Standard drivetrain cover from AED 3,959 and Premium comprehensive cover from AED 6,599; 12 months / 20,000 km, transferable, UAE-wide, with per-model and AMG pricing.
 - [Offers](https://mercedes-benz.silberarrows.com/offers): Current offers for Mercedes-Benz owners in Dubai.
-- [AED 500 Repair Credit](https://mercedes-benz.silberarrows.com/offers/mercedes-benz-minor-major-service-repair-credit-dubai): New customers who book a Mercedes-Benz minor or major service, starting from AED 972, receive AED 500 repair credit with the service. Mercedes-Benz only. Starting price excludes 5% VAT.
+- [AED 500 Repair Credit](https://mercedes-benz.silberarrows.com/offers/mercedes-benz-minor-major-service-repair-credit-dubai): New customers who book a Mercedes-Benz minor or major service, starting from AED 778, receive AED 500 repair credit with the service. Mercedes-Benz only. Starting price excludes 5% VAT.
 - [Warranty & Service Contract Expired](https://mercedes-benz.silberarrows.com/offers/mercedes-benz-warranty-expired-service-contract-dubai): For Mercedes-Benz owners whose manufacturer warranty or service contract has ended — ServiceCare plans from AED 2,700 and Certified Warranty from AED 3,959 (Standard drivetrain cover; Premium comprehensive from AED 6,599; 12 months / 20,000 km, UAE only, transferable).
 - [Blog – The Journal](https://mercedes-benz.silberarrows.com/blog): Service guides, technical deep-dives and ownership advice from the workshop.
 - [Contact](https://mercedes-benz.silberarrows.com/contact): Workshop address, phone, contact form.
@@ -38,7 +38,7 @@
 ## Mercedes-Benz services
 
 - [Pre-Purchase Inspections](https://mercedes-benz.silberarrows.com/services/pre-purchase-inspection): Inspection of a used Mercedes-Benz before you buy it, carried out exclusively at the Al Quoz workshop (no mobile or on-site inspections). Covers engine and transmission, suspension, steering and underbody, brakes, tyres and wheels with measurements, air conditioning and electrical functions, service history, road test, paint-depth measurements and XENTRY diagnostics. Technical Inspection Report sent by email or WhatsApp the day after the inspection. AED 1,500 plus VAT, including AED 500 credit towards inspection-identified repairs carried out at SilberArrows. GCC-specification and imported (Japan, Europe and other markets) vehicles; US-specification vehicles are not inspected.
-- [Scheduled Maintenance — Service A & B](https://mercedes-benz.silberarrows.com/services/scheduled-maintenance): Official Mercedes-Benz Service A (Minor, oil and filter, fluids, diagnostics) and Service B (Major, adds cabin filter, A/C treatment, wheel rotation, transmission service). Every 12 months or 15,000 km per ASSYST PLUS, follows factory schedule via XENTRY Diagnosis. Service A from AED 972 (SLK/SLC) to AED 3,120 (Maybach). Service B from AED 1,620 to AED 7,080.
+- [Scheduled Maintenance — Service A & B](https://mercedes-benz.silberarrows.com/services/scheduled-maintenance): Official Mercedes-Benz Service A (Minor, oil and filter, fluids, diagnostics) and Service B (Major, adds cabin filter, A/C treatment, wheel rotation, transmission service). Every 12 months or 15,000 km per ASSYST PLUS, follows factory schedule via XENTRY Diagnosis. Service A from AED 778 (SLK/SLC) to AED 3,120 (Maybach). Service B from AED 1,620 to AED 7,080.
 - [Brake Service & Repair](https://mercedes-benz.silberarrows.com/services/brake-service): Brake pad and disc replacement, brake fluid flush, calliper inspection, electronic parking brake (EPB) reset and recalibration via XENTRY. Genuine Mercedes-Benz pads, discs and brake fluid only.
 - [Air Conditioning Service & Repair](https://mercedes-benz.silberarrows.com/services/air-conditioning): R134a and R1234yf refrigerant service, leak detection (UV dye and electronic), cabin/combination filter replacement, evaporator cleaning, A/C compressor diagnostics.
 - [Electrical & Computer Diagnostics](https://mercedes-benz.silberarrows.com/services/diagnostics): Official XENTRY Diagnosis fault scanning, ECU coding, SCN coding, software updates, guided faults, component activations, sensor and wiring repairs.
@@ -72,7 +72,7 @@
 - GLA / GLB / GLK / GLC: 1,188 / 1,620
 - ML / GLE / GL / GLS: 1,296 / 1,944
 - V-Class: 1,800 / 2,340
-- SLK / SLC: 972 / 1,920
+- SLK / SLC: 778 / 1,920
 - SL: 1,296 / 2,400
 - SLS / AMG GT: 2,640 / 3,360
 - McLaren SLR: n/a / 7,080

@@ -121,7 +121,7 @@ export const pricing = {
     { model: "GLA / GLB / GLK / GLC", minor: "AED 1,188", major: "AED 1,620" },
     { model: "ML / GLE / GL / GLS", minor: "AED 1,296", major: "AED 1,944" },
     { model: "V", minor: "AED 1,800", major: "AED 2,340" },
-    { model: "SLK / SLC", minor: "AED 972", major: "AED 1,920" },
+    { model: "SLK / SLC", minor: "AED 778", major: "AED 1,920" },
     { model: "SL", minor: "AED 1,296", major: "AED 2,400" },
     { model: "SLS / AMG GT", minor: "AED 2,640", major: "AED 3,360" },
     { model: "SLR", minor: "n/a", major: "AED 7,080" },
@@ -175,9 +175,10 @@ export const landingPages: Record<
     subtitle:
       "Service A & B packages with genuine parts. Save 30 to 40% vs the dealer. AED 395/hr labour rate.",
     badges: [
-      "12 Month Warranty on Parts & Labour",
+      "Minor Service from AED 778",
+      "AED 500 New-Client Repair Credit",
+      "12-Month Warranty on Parts & Labour",
       "Free Collection & Delivery",
-      "First Service from AED 778",
     ],
   },
   "mercedes-service-center": {

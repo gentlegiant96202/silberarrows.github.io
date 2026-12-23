@@ -56,7 +56,7 @@ const siteUrl = site.url;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Mercedes Service Center Dubai | From AED 972 | SilberArrows",
+    default: "Mercedes Service Center Dubai | From AED 778 | SilberArrows",
     template: "%s",
   },
   description:
@@ -93,14 +93,14 @@ export const metadata: Metadata = {
     locale: "en_AE",
     url: siteUrl,
     siteName: "SilberArrows",
-    title: "Mercedes Service Center Dubai | From AED 972 | SilberArrows",
+    title: "Mercedes Service Center Dubai | From AED 778 | SilberArrows",
     description:
       "Independent Mercedes-Benz service center in Al Quoz. Published AED 395/hr labour, 12-month warranty on parts & labour, free collection & delivery across Dubai.",
     images: [defaultOgImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mercedes Service Center Dubai | From AED 972 | SilberArrows",
+    title: "Mercedes Service Center Dubai | From AED 778 | SilberArrows",
     description:
       "Independent Mercedes-Benz service center in Al Quoz. AED 395/hr labour, 12-month warranty, free collection & delivery.",
     images: [defaultOgImage.url],

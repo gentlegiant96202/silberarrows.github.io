@@ -662,7 +662,7 @@ Columns: Model | Minor Service | Major Service
 | GLA/GLB/GLK/GLC | from AED 1,188 | from AED 1,620 |
 | ML/GLE/GL/GLS | from AED 1,296 | from AED 1,944 |
 | V | from AED 1,800 | from AED 2,340 |
-| SLK/SLC | from AED 972 | from AED 1,920 |
+| SLK/SLC | from AED 778 | from AED 1,920 |
 | SL | from AED 1,296 | from AED 2,400 |
 | SLS/AMG GT | from AED 2,640 | from AED 3,360 |
 | SLR | n/a | from AED 7,080 |
@@ -783,7 +783,7 @@ Book your appointment today.
 ### Badges
 - 12 Month Warranty on Parts & Labour
 - Free Collection & Delivery (mobile hidden)
-- Minor Service from AED 972
+- Minor Service from AED 778
 
 ---
 
