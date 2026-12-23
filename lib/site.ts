@@ -44,7 +44,8 @@ export const site = {
     directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(googleBusiness.name)}&destination_place_id=${googleBusiness.placeId}`,
     /** Only the CID form resolves to the business card; `q=place_id:` renders a blank map. */
     embed: `https://www.google.com/maps?cid=${googleBusiness.cid}&output=embed`,
-    locatorPlusApiKey: "AIzaSyAUJ4m4SbslffwgnN6dAPGk4Ecq-1g2Rtw",
+    locatorPlusIframe:
+      "https://storage.googleapis.com/maps-solutions-q08c7tkayj/locator-plus/z0nb/locator-plus.html",
   },
   stats: [
     { value: "15+", label: "Years Experience" },

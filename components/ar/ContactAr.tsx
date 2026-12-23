@@ -85,7 +85,7 @@ export function ContactAr() {
             <GoogleLocatorMap
               lang="ar"
               title={contactAr.mapTitle}
-              className="min-h-[360px] w-full flex-1 sm:min-h-[400px]"
+              className="min-h-[420px] w-full flex-1 sm:min-h-[450px]"
             />
 
             <div className="flex flex-col gap-4 border-t border-white/[0.08] bg-[color:var(--color-ink-900)] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">

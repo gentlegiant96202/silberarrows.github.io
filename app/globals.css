@@ -1187,26 +1187,3 @@
       );
   }
 }
-
-/* ============================================================
-   Google Maps Locator Plus (inline web component)
-   ============================================================ */
-.gmpx-locator-host gmpx-store-locator {
-  display: block;
-  width: 100%;
-  height: 100%;
-  --gmpx-color-surface: #111113;
-  --gmpx-color-on-surface: #fbf8f3;
-  --gmpx-color-on-surface-variant: #aeaeb3;
-  --gmpx-color-primary: #e5e4e2;
-  --gmpx-color-outline: rgba(255, 255, 255, 0.1);
-  --gmpx-fixed-panel-width-row-layout: 16em;
-  --gmpx-fixed-panel-height-column-layout: 36%;
-  --gmpx-font-family-base: var(--font-sans);
-  --gmpx-font-family-headings: var(--font-sans);
-  --gmpx-font-size-base: 0.875rem;
-  --gmpx-hours-color-open: #60d669;
-  --gmpx-hours-color-closed: #f87171;
-  --gmpx-rating-color: #ffb300;
-  --gmpx-rating-color-empty: #3a3a42;
-}

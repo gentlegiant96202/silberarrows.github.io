@@ -116,7 +116,7 @@ export function Contact({
             <GoogleLocatorMap
               lang="en"
               title="SilberArrows - Mercedes-Benz Service Centre location map"
-              className="min-h-[22rem] w-full flex-1 sm:min-h-[25rem]"
+              className="min-h-[26rem] w-full flex-1 sm:min-h-[28rem]"
             />
 
             <div className="flex flex-col gap-4 border-t border-white/[0.08] bg-[color:var(--color-ink-900)] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
