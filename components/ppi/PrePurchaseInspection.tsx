@@ -128,14 +128,14 @@ export function PrePurchaseInspection({
               </span>
             </nav>
 
-            <h1 className="text-display anim-rise text-[2.5rem] font-normal leading-[1.06] text-cream sm:text-5xl md:text-6xl lg:text-[4rem] xl:text-[4.5rem]">
+            <h1 className="text-display text-[2.5rem] font-normal leading-[1.06] text-cream sm:text-5xl md:text-6xl lg:text-[4rem] xl:text-[4.5rem]">
               <BrandText text={heading} />
             </h1>
-            <p className="anim-rise mt-5 font-display text-xl text-silver-shine md:text-2xl">
+            <p className="mt-5 font-display text-xl text-silver-shine md:text-2xl">
               <BrandText text={ppiIntro.tagline} />
             </p>
 
-            <div className="anim-rise mt-6 max-w-2xl space-y-4">
+            <div className="mt-6 max-w-2xl space-y-4">
               {ppiIntro.paragraphs.map((p) => (
                 <p key={p} className="text-base leading-relaxed text-cream/85 md:text-[1.0625rem]">
                   {preserveBrandWrap(p)}
@@ -143,7 +143,7 @@ export function PrePurchaseInspection({
               ))}
             </div>
 
-            <div className="anim-rise mt-8 grid max-w-2xl gap-5 border-y border-white/10 py-5 sm:grid-cols-[auto_1fr] sm:gap-8">
+            <div className="mt-8 grid max-w-2xl gap-5 border-y border-white/10 py-5 sm:grid-cols-[auto_1fr] sm:gap-8">
               <div className="min-w-0">
                 <p className="text-[0.625rem] font-semibold uppercase tracking-[0.24em] text-[color:var(--color-silver-500)]">
                   {ppiIntro.price.label}

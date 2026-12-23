@@ -208,18 +208,17 @@ export default function RootLayout({
           }}
         />
         {/*
-          OpenAI (ChatGPT Ads) Measurement Pixel. OpenAI asks for it near the
-          top of <head> so a conversion right after landing isn't lost; the
-          SDK itself is injected async, so this doesn't block rendering.
-          `lead_created` events are fired from lib/openai-pixel.ts.
+          OpenAI (ChatGPT Ads) Measurement Pixel stub, defined BEFORE hydration
+          so early conversions queue in oaiq.q and are flushed when the SDK loads
+          lazily in <body> (zero render contention on mobile LCP).
         */}
         <Script
-          id="openai-pixel"
+          id="openai-pixel-stub"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `
-              !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
-              oaiq("init",{pixelId:"${OPENAI_PIXEL_ID}"});
+              (function(w){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;})(window);
+              window.oaiq("init",{pixelId:"${OPENAI_PIXEL_ID}"});
             `,
           }}
         />
@@ -257,6 +256,10 @@ export default function RootLayout({
         {/* gtag.js library — config + stub are queued in <head> (gtag-stub). */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-GK0X6327FK"
+          strategy="lazyOnload"
+        />
+        <Script
+          src="https://bzrcdn.openai.com/sdk/oaiq.min.js"
           strategy="lazyOnload"
         />
         <Script

@@ -203,7 +203,7 @@ export function Hero({
           {/* ── Copy block (first on mobile AND left on desktop) ────── */}
           <div className="@container min-w-0 w-full">
             {tagline && (
-              <div className="anim-fade mb-4 flex items-center gap-3 lg:mb-5">
+              <div className="mb-4 flex items-center gap-3 lg:mb-5">
                 <span
                   aria-hidden
                   className="h-px w-8 shrink-0 bg-gradient-to-r from-[#e5e4e2]/80 to-transparent"
@@ -215,7 +215,7 @@ export function Hero({
             )}
 
             <h1
-              className="anim-rise text-display font-display font-normal text-cream text-[length:min(2.35rem,var(--hero-title-fit))] sm:text-[length:min(3.15rem,var(--hero-title-fit))] md:text-[length:min(3.65rem,var(--hero-title-fit))] lg:text-[length:min(3.25rem,var(--hero-title-fit))] xl:text-[length:min(3.85rem,var(--hero-title-fit))] 2xl:text-[length:min(4.35rem,var(--hero-title-fit))]"
+              className="text-display font-display font-normal text-cream text-[length:min(2.35rem,var(--hero-title-fit))] sm:text-[length:min(3.15rem,var(--hero-title-fit))] md:text-[length:min(3.65rem,var(--hero-title-fit))] lg:text-[length:min(3.25rem,var(--hero-title-fit))] xl:text-[length:min(3.85rem,var(--hero-title-fit))] 2xl:text-[length:min(4.35rem,var(--hero-title-fit))]"
               style={
                 {
                   "--hero-title-fit": headlineFit(titleParts),
@@ -227,9 +227,6 @@ export function Hero({
                 <span
                   key={i}
                   className="block"
-                  style={
-                    { animationDelay: `${0.05 * i}s` } as React.CSSProperties
-                  }
                 >
                   {line.map((seg, j) => (
                     <Fragment key={j}>
@@ -250,11 +247,11 @@ export function Hero({
               ))}
             </h1>
 
-            <p className="anim-rise mt-4 max-w-xl text-base leading-relaxed text-cream/80 md:mt-5 md:text-lg lg:mt-6">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-cream/80 md:mt-5 md:text-lg lg:mt-6">
               {preserveBrandWrap(subtitle)}
             </p>
 
-            <div className="anim-rise mt-4 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 lg:mt-6">
+            <div className="mt-4 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 lg:mt-6">
               <p className="hero-offer-chip inline-flex max-w-full items-center gap-2.5 rounded-full px-4 py-2 text-sm text-cream/90">
                 <BadgePercent
                   size={16}
@@ -275,7 +272,7 @@ export function Hero({
           </div>
 
           {/* ── Architectural Facility Slideshow Stage (100% original color) ── */}
-          <div className="anim-rise min-w-0 w-full">
+          <div className="min-w-0 w-full">
             <div className="relative p-1.5 sm:p-2 bg-gradient-to-br from-white/[0.08] via-white/[0.02] to-transparent border border-white/[0.12] shadow-[0_36px_90px_-28px_rgba(0,0,0,0.95)]">
               {/* Subtle top metallic hairline sheen on the architectural frame */}
               <div
@@ -289,7 +286,7 @@ export function Hero({
                   intervalMs={2000}
                   transitionMs={450}
                   sizes="(min-width: 1024px) 54vw, 100vw"
-                  quality={90}
+                  quality={75}
                   pauseOnHover={false}
                 />
               </div>
@@ -305,7 +302,7 @@ export function Hero({
           />
           <HeroTrustStrip
             items={trustItems(badges)}
-            className="anim-rise pt-6 md:pt-7"
+            className="pt-6 md:pt-7"
           />
         </div>
       </div>

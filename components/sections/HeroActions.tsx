@@ -13,7 +13,7 @@ export function HeroActions({ label = "Get a Free Quote" }: { label?: string }) 
   const { openModal, openContactGate } = useContactModal();
 
   return (
-    <div className="anim-rise mt-5 flex flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:mt-7">
+    <div className="mt-5 flex flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:mt-7">
       <button
         type="button"
         onClick={openModal}

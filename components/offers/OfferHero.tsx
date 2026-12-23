@@ -112,7 +112,7 @@ export function OfferHero({
         {crumbs && (
           <nav
             aria-label="Breadcrumb"
-            className="anim-fade mb-8 flex items-center gap-1.5 text-xs text-cream/50 md:mb-10"
+            className="mb-8 flex items-center gap-1.5 text-xs text-cream/50 md:mb-10"
           >
             {crumbs.map((c, i) => (
               <span key={i} className="flex items-center gap-1.5">
@@ -136,7 +136,7 @@ export function OfferHero({
 
         {/* ── Copy block ──────────────────────────────────────────────── */}
         <div className="max-w-4xl">
-          <div className="anim-fade flex flex-wrap items-center gap-x-3 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <p className="min-w-0 text-[0.6875rem] uppercase tracking-[0.3em] text-cream/60">
               {preserveBrandWrap(offer.tagline)}
             </p>
@@ -149,7 +149,7 @@ export function OfferHero({
 
           <h1
             className={cn(
-              "anim-rise text-display mt-4 font-display font-normal text-[2.25rem] leading-[1.12] sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]",
+              "text-display mt-4 font-display font-normal text-[2.25rem] leading-[1.12] sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]",
               titleTone === "white"
                 ? "text-white !leading-[1.02]"
                 : "text-hero-gradient"
@@ -162,19 +162,19 @@ export function OfferHero({
             ))}
           </h1>
 
-          <p className="anim-rise mt-4 max-w-2xl text-base leading-relaxed text-cream/90 md:mt-5 md:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-cream/90 md:mt-5 md:text-lg">
             {preserveBrandWrap(offer.intro)}
           </p>
 
           <OfferActions
             context={context}
             label={ctaLabel}
-            className="anim-rise mt-7"
+            className="mt-7"
           />
         </div>
 
         {hasBase && (
-          <div className="anim-rise mt-10 md:mt-14 lg:mt-16">
+          <div className="mt-10 md:mt-14 lg:mt-16">
             {figures && figures.length > 0 && (
               <OfferFigures figures={figures} />
             )}

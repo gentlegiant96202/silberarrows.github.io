@@ -37,21 +37,18 @@ export function HeroAr() {
         <div className="grid flex-1 gap-10 lg:grid-cols-12 lg:gap-8">
           {/* ── Copy (reading side in RTL) ───────────────────────────── */}
           <div className="flex flex-col justify-center lg:col-span-7">
-            <div className="anim-fade silver-chip inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 backdrop-blur-md">
+            <div className="silver-chip inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 backdrop-blur-md">
               <span className="silver-dot inline-flex h-2 w-2 rounded-full" />
               <span className="text-[11px] font-semibold text-silver-shine">
                 {heroAr.eyebrow}
               </span>
             </div>
 
-            <h1 className="anim-rise text-display mt-6 font-normal">
+            <h1 className="text-display mt-6 font-normal">
               {heroAr.titleParts.map((p, i) => (
                 <span
                   key={i}
                   className="block text-[2.5rem] sm:text-[3.25rem] md:text-[4rem] lg:text-[3.75rem] xl:text-[4.25rem] 2xl:text-[4.75rem]"
-                  style={
-                    { animationDelay: `${0.05 * i}s` } as React.CSSProperties
-                  }
                 >
                   {p.highlight ? (
                     <span className="text-silver-shine">{p.line}</span>
@@ -63,7 +60,7 @@ export function HeroAr() {
             </h1>
 
             {/* Offer hook — primary conversion driver */}
-            <div className="anim-rise mt-6">
+            <div className="mt-6">
               <div className="inline-flex items-center gap-2.5 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-2.5 backdrop-blur-md">
                 <BadgePercent
                   size={18}
@@ -84,7 +81,7 @@ export function HeroAr() {
               </p>
             </div>
 
-            <div className="anim-rise mt-6 flex max-w-xl flex-col gap-2 text-base leading-relaxed text-[color:var(--color-silver-300)] md:text-lg">
+            <div className="mt-6 flex max-w-xl flex-col gap-2 text-base leading-relaxed text-[color:var(--color-silver-300)] md:text-lg">
               {heroAr.subtitle.map((sentence, i) => (
                 <p key={i} className="m-0">
                   {sentence}
@@ -92,7 +89,7 @@ export function HeroAr() {
               ))}
             </div>
 
-            <div className="anim-rise mt-6 flex flex-wrap gap-2.5">
+            <div className="mt-6 flex flex-wrap gap-2.5">
               {siteAr.badges.map((b, i) => (
                 <span
                   key={i}
@@ -115,7 +112,7 @@ export function HeroAr() {
             </div>
 
             {/* Primary CTA + proof — WhatsApp lives in the sticky footer */}
-            <div className="anim-rise mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
               <button
                 onClick={openModal}
                 className="btn-silver group inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-4 text-sm font-semibold sm:w-auto"
@@ -156,7 +153,7 @@ export function HeroAr() {
           </div>
 
           {/* ── Establishment + location plates ──────────────────────── */}
-          <div className="anim-fade flex flex-col justify-between gap-6 lg:col-span-5 lg:items-end">
+          <div className="flex flex-col justify-between gap-6 lg:col-span-5 lg:items-end">
             <div className="flex w-full items-center justify-between gap-3 lg:justify-end">
               <span className="silver-chip inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold backdrop-blur-md">
                 <Award
@@ -206,7 +203,7 @@ export function HeroAr() {
         </div>
 
         {/* ── Quantified trust — hairline stats bar ────────────────────── */}
-        <div className="anim-rise mt-10 grid grid-cols-3 gap-3 border-t border-white/10 pt-6 md:mt-14 md:gap-8 md:pt-8">
+        <div className="mt-10 grid grid-cols-3 gap-3 border-t border-white/10 pt-6 md:mt-14 md:gap-8 md:pt-8">
           {siteAr.stats.map((s, i) => (
             <div key={i} className="min-w-0">
               <p className="text-[1.35rem] font-semibold leading-none text-silver-shine sm:text-3xl md:text-4xl lg:text-5xl">

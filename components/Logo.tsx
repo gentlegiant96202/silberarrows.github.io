@@ -45,7 +45,6 @@ export function Logo({
         height={cls.mark}
         priority
         unoptimized
-        fetchPriority="high"
         className={`shrink-0 select-none drop-shadow-[0_2px_10px_rgba(229,228,226,0.25)] ${cls.markClass}`}
       />
 
