@@ -42,7 +42,11 @@ export function HeroActions({ label = "Get a Free Quote" }: { label?: string }) 
       >
         <span className="flex items-center gap-1" aria-hidden>
           {[...Array(5)].map((_, i) => (
-            <Star key={i} size={13} className="fill-cream text-cream" />
+            <Star
+              key={i}
+              size={13}
+              className="fill-[#D99B26] text-[#D99B26] transition-transform duration-300 group-hover:scale-110"
+            />
           ))}
         </span>
         <span className="leading-tight">

@@ -70,11 +70,11 @@ export default async function LandingPage({
     return (
       <>
         {hero}
-        <Contact />
-        <WhyChooseUs />
-        <Services />
-        <Reviews />
-        <Team />
+        <Contact tone="light" />
+        <WhyChooseUs tone="dark" />
+        <Services tone="light" />
+        <Reviews tone="dark" />
+        <Team tone="light" />
       </>
     );
   }
@@ -86,12 +86,15 @@ export default async function LandingPage({
       <>
         {hero}
         {lp.relatedServices?.length ? (
-          <LandingServiceDetails slugs={lp.relatedServices} />
+          <LandingServiceDetails
+            slugs={lp.relatedServices}
+            tone="light"
+          />
         ) : null}
-        <WhyChooseUs />
-        <Reviews />
-        <Contracts />
-        <Contact />
+        <WhyChooseUs tone="dark" />
+        <Reviews tone="light" />
+        <Contracts tone="dark" />
+        <Contact tone="light" />
       </>
     );
   }
@@ -100,11 +103,11 @@ export default async function LandingPage({
   return (
     <>
       {hero}
-      <WhyChooseUs />
-      <Services />
-      <Contracts />
-      <Reviews />
-      <Contact />
+      <WhyChooseUs tone="light" />
+      <Services tone="dark" />
+      <Contracts tone="light" />
+      <Reviews tone="dark" />
+      <Contact tone="light" />
     </>
   );
 }

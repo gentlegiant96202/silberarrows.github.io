@@ -14,7 +14,7 @@ export function CTAButton({
   label?: string;
   sub?: string;
   className?: string;
-  variant?: "silver" | "ghost";
+  variant?: "silver" | "ghost" | "obsidian" | "outline-dark";
   size?: "sm" | "md" | "lg";
 }) {
   const { openModal } = useContactModal();
@@ -25,11 +25,18 @@ export function CTAButton({
     lg: "px-7 py-4 text-sm",
   } as const;
 
+  const variantClass = {
+    silver: "btn-silver",
+    ghost: "btn-ghost",
+    obsidian: "btn-obsidian",
+    "outline-dark": "btn-outline-dark",
+  }[variant];
+
   return (
     <button
       onClick={openModal}
       className={cn(
-        variant === "silver" ? "btn-silver" : "btn-ghost",
+        variantClass,
         "group inline-flex items-center justify-center gap-2 rounded-xl font-semibold uppercase tracking-[0.16em]",
         sizes[size],
         className
@@ -41,7 +48,13 @@ export function CTAButton({
           <span
             className={cn(
               "mt-0.5 text-[0.625rem] font-normal normal-case tracking-normal whitespace-nowrap",
-              variant === "silver" ? "text-black/60" : "text-[color:var(--color-silver-400)]"
+              variant === "silver"
+                ? "text-black/60"
+                : variant === "obsidian"
+                  ? "text-white/70"
+                  : variant === "outline-dark"
+                    ? "text-[#52525b] group-hover:text-white/75"
+                    : "text-[color:var(--color-silver-400)]"
             )}
           >
             {sub}

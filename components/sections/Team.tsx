@@ -1,17 +1,25 @@
 import Image from "next/image";
 import { team } from "@/lib/content";
 import { SectionHeader } from "@/components/sections/SectionHeader";
-import { preserveBrandWrap } from "@/lib/utils";
+import { cn, preserveBrandWrap } from "@/lib/utils";
 
 const DEFAULT_FOCUS = "center 12%";
 
-export function Team() {
+export function Team({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  const isLight = tone === "light";
+
   return (
-    <section className="section-band overflow-clip py-20 md:py-28">
+    <section
+      className={cn(
+        "section-band overflow-clip py-20 md:py-28",
+        isLight ? "band-light" : "band-dark"
+      )}
+    >
       <div className="container-page">
         <div className="reveal">
           <SectionHeader
             variant="split"
+            tone={tone}
             eyebrow="Service Team"
             title="Meet Our Service Team"
             intro="Experienced professionals dedicated to keeping your Mercedes-Benz in perfect condition."
@@ -28,7 +36,12 @@ export function Team() {
             return (
               <article
                 key={m.name}
-                className="ring-chrome group relative w-[78vw] max-w-[22.5rem] shrink-0 snap-center overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 md:w-auto md:max-w-none"
+                className={cn(
+                  "group relative w-[78vw] max-w-[22.5rem] shrink-0 snap-center overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1.5 md:w-auto md:max-w-none",
+                  isLight
+                    ? "bg-[#111113] shadow-[0_16px_38px_-16px_rgba(17,17,19,0.32)] ring-1 ring-black/10 hover:shadow-[0_24px_50px_-14px_rgba(17,17,19,0.45)]"
+                    : "ring-chrome"
+                )}
               >
                 <div className="absolute inset-x-4 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[color:var(--color-platinum)] to-transparent opacity-70" />
 

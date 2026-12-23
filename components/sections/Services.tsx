@@ -5,15 +5,28 @@ import { services } from "@/lib/services";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { cn, preserveBrandWrap } from "@/lib/utils";
 
-export function Services({ className }: { className?: string }) {
+export function Services({
+  className,
+  tone = "dark",
+}: {
+  className?: string;
+  tone?: "dark" | "light";
+}) {
+  const isLight = tone === "light";
+
   return (
     <section
-      className={cn("section-band py-20 md:py-28", className)}
+      className={cn(
+        "section-band py-20 md:py-28",
+        isLight ? "band-light" : "band-dark",
+        className
+      )}
     >
       <div className="container-page">
         <div className="reveal">
           <SectionHeader
             variant="split"
+            tone={tone}
             eyebrow="Our Services"
             title="Specialised Mercedes-Benz Solutions"
             intro="Delivered with precision, premium parts and expertise tailored to one marque."
@@ -29,7 +42,10 @@ export function Services({ className }: { className?: string }) {
               key={service.slug}
               href={`/services/${service.slug}`}
               className={cn(
-                "surface group relative block overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1",
+                "group relative block overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1.5",
+                isLight
+                  ? "bg-[#111113] shadow-[0_12px_30px_-14px_rgba(17,17,19,0.28)] ring-1 ring-black/10 hover:shadow-[0_24px_46px_-14px_rgba(17,17,19,0.42)]"
+                  : "surface",
                 service.featured && "col-span-2"
               )}
             >

@@ -253,6 +253,7 @@ export function Hero({
 
             <div className="mt-4 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 lg:mt-6">
               <p className="hero-offer-chip inline-flex max-w-full items-center gap-2.5 rounded-full px-4 py-2 text-sm text-cream/90">
+                <span className="live-dot shrink-0" aria-hidden />
                 <BadgePercent
                   size={16}
                   className="shrink-0 text-whatsapp"

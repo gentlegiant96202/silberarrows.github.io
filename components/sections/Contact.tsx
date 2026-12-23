@@ -10,19 +10,24 @@ import { cn } from "@/lib/utils";
 export function Contact({
   showHeader = true,
   showDirectContact = true,
+  tone = "dark",
   className,
 }: {
   showHeader?: boolean;
   /** Phone CTA + "Call or WhatsApp" wording. Off on form-only offer pages. */
   showDirectContact?: boolean;
+  tone?: "dark" | "light";
   className?: string;
 }) {
   const { openModal, openContactGate } = useContactModal();
   const CardHeading = showHeader ? "h3" : "h2";
+  const isLight = tone === "light";
+
   return (
     <section
       className={cn(
         "section-band py-20 md:py-28",
+        isLight ? "band-light" : "band-dark",
         className
       )}
     >
@@ -31,6 +36,7 @@ export function Contact({
           <div className="reveal">
             <SectionHeader
               variant="split"
+              tone={tone}
               eyebrow="Contact"
               title="Contact Us"
               intro="Get in touch with Dubai's trusted Mercedes-Benz specialists."
@@ -45,17 +51,41 @@ export function Contact({
           )}
         >
           {/* ── Speak with us ─────────────────────────────────────────── */}
-          <div className="reveal surface relative flex flex-col overflow-hidden p-6 sm:p-8 md:p-10 lg:col-span-5">
-            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[color:var(--color-platinum)] to-transparent" />
+          <div
+            className={cn(
+              "reveal relative flex flex-col overflow-hidden rounded-3xl p-6 sm:p-8 md:p-10 lg:col-span-5",
+              isLight ? "surface-light" : "surface"
+            )}
+          >
+            {!isLight && (
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[color:var(--color-platinum)] to-transparent" />
+            )}
             <div className="flex items-center gap-3">
-              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.32em] text-silver-shine">
+              <p
+                className={cn(
+                  "text-[0.6875rem] font-semibold uppercase tracking-[0.32em]",
+                  isLight ? "text-[#52525b]" : "text-silver-shine"
+                )}
+              >
                 Get in Touch
               </p>
             </div>
-            <CardHeading className="text-display mt-4 text-3xl font-normal leading-[1.08] text-cream md:text-4xl">
+            <CardHeading
+              className={cn(
+                "text-display mt-4 text-3xl font-normal leading-[1.08] md:text-4xl",
+                isLight ? "text-[#111113]" : "text-cream"
+              )}
+            >
               Speak with a specialist
             </CardHeading>
-            <p className="mt-3 text-sm leading-relaxed text-[color:var(--color-silver-400)] md:text-[0.9375rem]">
+            <p
+              className={cn(
+                "mt-3 text-sm leading-relaxed md:text-[0.9375rem]",
+                isLight
+                  ? "text-[#4a4a52]"
+                  : "text-[color:var(--color-silver-400)]"
+              )}
+            >
               Speak directly with our Mercedes-Benz specialists for expert
               advice and service booking.
             </p>
@@ -68,7 +98,10 @@ export function Contact({
                     ? openContactGate({ intent: "whatsapp" })
                     : openModal()
                 }
-                className="btn-silver flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold uppercase tracking-[0.16em]"
+                className={cn(
+                  "flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold uppercase tracking-[0.16em]",
+                  isLight ? "btn-obsidian" : "btn-silver"
+                )}
               >
                 <MessageCircle size={16} />{" "}
                 {showDirectContact ? "Call or WhatsApp Us" : "Send an Enquiry"}
@@ -77,24 +110,42 @@ export function Contact({
                 <button
                   type="button"
                   onClick={() => openContactGate({ intent: "phone" })}
-                  className="btn-ghost flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold uppercase tracking-[0.16em]"
+                  className={cn(
+                    "flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold uppercase tracking-[0.16em]",
+                    isLight ? "btn-outline-dark" : "btn-ghost"
+                  )}
                 >
                   <Phone size={14} /> {site.phone}
                 </button>
               )}
             </div>
 
-            <div className="mt-8 divide-y divide-white/[0.06] border-t border-white/[0.06] text-sm text-[color:var(--color-silver-400)]">
+            <div
+              className={cn(
+                "mt-8 divide-y border-t text-sm",
+                isLight
+                  ? "divide-black/[0.07] border-black/[0.08] text-[#4a4a52]"
+                  : "divide-white/[0.06] border-white/[0.06] text-[color:var(--color-silver-400)]"
+              )}
+            >
               <div className="flex items-start gap-3 py-3.5">
                 <MapPin
                   size={16}
-                  className="mt-0.5 shrink-0 text-[color:var(--color-silver-300)]"
+                  className={cn(
+                    "mt-0.5 shrink-0",
+                    isLight
+                      ? "text-[#111113]"
+                      : "text-[color:var(--color-silver-300)]"
+                  )}
                 />
                 <a
                   href={site.googleMaps.profile}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition hover:text-white"
+                  className={cn(
+                    "transition",
+                    isLight ? "hover:text-[#111113]" : "hover:text-white"
+                  )}
                 >
                   {site.address.line1},
                   <br />
@@ -104,30 +155,69 @@ export function Contact({
               <div className="flex items-start gap-3 py-3.5">
                 <Clock
                   size={16}
-                  className="mt-0.5 shrink-0 text-[color:var(--color-silver-300)]"
+                  className={cn(
+                    "mt-0.5 shrink-0",
+                    isLight
+                      ? "text-[#111113]"
+                      : "text-[color:var(--color-silver-300)]"
+                  )}
                 />
-                <span>{site.hours}</span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="live-dot shrink-0" aria-hidden />
+                  <span>{site.hours}</span>
+                </span>
               </div>
             </div>
           </div>
 
           {/* ── Workshop map (Google Maps Locator Plus) ───────────────── */}
-          <div className="reveal surface ring-chrome relative flex flex-col overflow-hidden lg:col-span-7">
+          <div
+            className={cn(
+              "reveal relative flex flex-col overflow-hidden rounded-3xl lg:col-span-7",
+              isLight ? "surface-light" : "surface ring-chrome"
+            )}
+          >
             <GoogleLocatorMap
               lang="en"
               title="SilberArrows - Mercedes-Benz Service Centre location map"
               className="min-h-[26rem] w-full flex-1 sm:min-h-[28rem]"
             />
 
-            <div className="flex flex-col gap-4 border-t border-white/[0.08] bg-[color:var(--color-ink-900)] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+            <div
+              className={cn(
+                "flex flex-col gap-4 border-t px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7",
+                isLight
+                  ? "border-black/[0.08] bg-white"
+                  : "border-white/[0.08] bg-[color:var(--color-ink-900)]"
+              )}
+            >
               <div>
-                <p className="text-[0.6875rem] uppercase tracking-[0.22em] text-[color:var(--color-silver-300)]">
+                <p
+                  className={cn(
+                    "text-[0.6875rem] uppercase tracking-[0.22em]",
+                    isLight
+                      ? "text-[#52525b]"
+                      : "text-[color:var(--color-silver-300)]"
+                  )}
+                >
                   Visit Our Workshop
                 </p>
-                <CardHeading className="text-display mt-1 text-xl font-normal leading-[1.12] text-cream md:text-2xl">
+                <CardHeading
+                  className={cn(
+                    "text-display mt-1 text-xl font-normal leading-[1.12] md:text-2xl",
+                    isLight ? "text-[#111113]" : "text-cream"
+                  )}
+                >
                   {site.address.line1}
                 </CardHeading>
-                <p className="mt-0.5 text-sm text-[color:var(--color-silver-400)]">
+                <p
+                  className={cn(
+                    "mt-0.5 text-sm",
+                    isLight
+                      ? "text-[#4a4a52]"
+                      : "text-[color:var(--color-silver-400)]"
+                  )}
+                >
                   {site.address.line2}, {site.address.country}
                 </p>
               </div>
@@ -136,7 +226,10 @@ export function Contact({
                   href={site.googleMaps.profile}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em]"
+                  className={cn(
+                    "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em]",
+                    isLight ? "btn-outline-dark" : "btn-ghost"
+                  )}
                 >
                   <ExternalLink size={13} /> Google Maps
                 </a>
@@ -144,7 +237,10 @@ export function Contact({
                   href={site.googleMaps.directions}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-silver inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em]"
+                  className={cn(
+                    "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em]",
+                    isLight ? "btn-obsidian" : "btn-silver"
+                  )}
                 >
                   <Navigation size={13} /> Get Directions
                 </a>

@@ -13,6 +13,7 @@ type SectionHeaderProps = {
    *           small screens.
    */
   variant?: "stack" | "split";
+  tone?: "dark" | "light";
   className?: string;
 };
 
@@ -27,9 +28,20 @@ export function isTaglineIntro(intro: string) {
   return intro.trim().length <= TAGLINE_MAX_CHARS;
 }
 
-function Eyebrow({ text }: { text: string }) {
+function Eyebrow({
+  text,
+  tone = "dark",
+}: {
+  text: string;
+  tone?: "dark" | "light";
+}) {
   return (
-    <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.32em] text-silver-shine">
+    <p
+      className={cn(
+        "text-[0.6875rem] font-semibold uppercase tracking-[0.32em]",
+        tone === "light" ? "text-[#52525b]" : "text-silver-shine"
+      )}
+    >
       {text}
     </p>
   );
@@ -41,8 +53,11 @@ export function SectionHeader({
   intro,
   align = "center",
   variant = "stack",
+  tone = "dark",
   className,
 }: SectionHeaderProps) {
+  const isLight = tone === "light";
+
   if (variant === "split") {
     return (
       <div
@@ -50,8 +65,13 @@ export function SectionHeader({
       >
         {/* Left: eyebrow pinned above the title, title baseline sits on the row's bottom edge */}
         <div className="lg:col-span-7 lg:flex lg:flex-col lg:justify-end">
-          {eyebrow && <Eyebrow text={eyebrow} />}
-          <h2 className="text-display text-title mt-5 font-normal text-cream">
+          {eyebrow && <Eyebrow text={eyebrow} tone={tone} />}
+          <h2
+            className={cn(
+              "text-display text-title mt-5 font-normal",
+              isLight ? "!text-[#111113]" : "text-cream"
+            )}
+          >
             {preserveBrandWrap(title)}
           </h2>
         </div>
@@ -61,13 +81,17 @@ export function SectionHeader({
         {intro && (
           <div
             className={cn(
-              "lg:col-span-5 lg:flex lg:border-l lg:border-white/10 lg:pl-8",
+              "lg:col-span-5 lg:flex lg:border-l lg:pl-8",
+              isLight ? "lg:border-black/12" : "lg:border-white/10",
               isTaglineIntro(intro) ? "lg:items-center" : "lg:items-end"
             )}
           >
             <p
               className={cn(
-                "max-w-md text-base leading-relaxed text-[color:var(--color-silver-300)] md:text-[1.0625rem]",
+                "max-w-md text-base leading-relaxed md:text-[1.0625rem]",
+                isLight
+                  ? "text-[#4a4a52]"
+                  : "text-[color:var(--color-silver-300)]",
                 !isTaglineIntro(intro) && "lg:pb-1"
               )}
             >
@@ -87,12 +111,24 @@ export function SectionHeader({
         className
       )}
     >
-      {eyebrow && <Eyebrow text={eyebrow} />}
-      <h2 className="text-display text-title mt-5 font-normal text-cream">
+      {eyebrow && <Eyebrow text={eyebrow} tone={tone} />}
+      <h2
+        className={cn(
+          "text-display text-title mt-5 font-normal",
+          isLight ? "!text-[#111113]" : "text-cream"
+        )}
+      >
         {preserveBrandWrap(title)}
       </h2>
       {intro && (
-        <p className="mt-5 text-base leading-relaxed text-[color:var(--color-silver-300)] md:text-lg">
+        <p
+          className={cn(
+            "mt-5 text-base leading-relaxed md:text-lg",
+            isLight
+              ? "text-[#4a4a52]"
+              : "text-[color:var(--color-silver-300)]"
+          )}
+        >
           {preserveBrandWrap(intro)}
         </p>
       )}

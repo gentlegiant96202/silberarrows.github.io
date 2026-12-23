@@ -31,7 +31,7 @@ export function Warranty({ className }: { className?: string }) {
   return (
     <section
       className={cn(
-        "section-band overflow-clip py-20 md:py-28",
+        "section-band band-dark overflow-clip py-20 md:py-28",
         className
       )}
       aria-label="Extended Warranty"

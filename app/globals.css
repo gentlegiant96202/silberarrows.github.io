@@ -401,6 +401,8 @@
   }
 
   .btn-silver {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(180deg, #f1f1f2 0%, #aeaeb3 100%);
     color: #0a0a0a;
     border: 1px solid rgba(255, 255, 255, 0.6);
@@ -408,6 +410,25 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.6),
       0 10px 30px -10px rgba(212, 212, 216, 0.4);
     transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  .btn-silver::after,
+  .btn-obsidian::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 70%
+    );
+    transform: translateX(-130%);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .btn-silver:hover::after,
+  .btn-obsidian:hover::after {
+    transform: translateX(130%);
   }
   .btn-silver:hover {
     filter: brightness(1.05);
@@ -417,7 +438,49 @@
       0 14px 40px -10px rgba(212, 212, 216, 0.55);
   }
   .btn-silver:active {
-    transform: translateY(0);
+    transform: scale(0.985);
+  }
+
+  /* Primary CTA on light (white) sections */
+  .btn-obsidian {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1b1b1f 0%, #09090b 100%);
+    color: #ffffff;
+    border: 1px solid rgba(17, 17, 19, 0.9);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 10px 26px -12px rgba(9, 9, 11, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .btn-obsidian:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 16px 34px -12px rgba(9, 9, 11, 0.55);
+  }
+  .btn-obsidian:active {
+    transform: scale(0.985);
+  }
+
+  /* Secondary CTA on light (white) sections */
+  .btn-outline-dark {
+    background: #ffffff;
+    color: #111113;
+    border: 1px solid rgba(17, 17, 19, 0.2);
+    box-shadow: 0 1px 2px rgba(17, 17, 19, 0.04);
+    transition: background 0.2s ease, border-color 0.2s ease,
+      color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-outline-dark:hover {
+    background: #111113;
+    border-color: #111113;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -12px rgba(17, 17, 19, 0.35);
+  }
+  .btn-outline-dark:active {
+    transform: scale(0.985);
   }
 
   .btn-ghost {
@@ -815,6 +878,114 @@
   main > section.section-band:nth-of-type(even) {
     background-color: #111113;
   }
+  main > section.section-band.band-dark,
+  section.section-band.band-dark {
+    background-color: #09090b;
+    color: var(--color-silver-100);
+  }
+  main > section.section-band.band-light,
+  section.section-band.band-light {
+    background-color: #f6f6f4;
+    color: #111113;
+  }
+  .section-band.band-light:not(.section-flush)::before {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(17, 17, 19, 0.08) 16%,
+      rgba(17, 17, 19, 0.16) 50%,
+      rgba(17, 17, 19, 0.08) 84%,
+      transparent 100%
+    );
+  }
+
+  /* Crisp white architectural card on light bands */
+  .surface-light {
+    background: #ffffff;
+    border: 1px solid rgba(17, 17, 19, 0.09);
+    box-shadow:
+      0 1px 2px rgba(17, 17, 19, 0.04),
+      0 14px 32px -20px rgba(17, 17, 19, 0.14);
+    transition:
+      border-color 0.28s ease,
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.28s ease;
+  }
+  .surface-light:hover {
+    border-color: rgba(17, 17, 19, 0.22);
+    transform: translateY(-2px);
+    box-shadow:
+      0 2px 6px rgba(17, 17, 19, 0.06),
+      0 22px 42px -18px rgba(17, 17, 19, 0.18);
+  }
+
+  .tick-dark {
+    background: #111113;
+    color: #ffffff;
+    border: 1px solid rgba(17, 17, 19, 0.9);
+  }
+  .chip-light {
+    background: rgba(17, 17, 19, 0.06);
+    border: 1px solid rgba(17, 17, 19, 0.12);
+    color: #111113;
+  }
+  .index-num-light {
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: rgba(17, 17, 19, 0.12);
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s ease;
+  }
+  .group:hover .index-num-light {
+    color: rgba(17, 17, 19, 0.38);
+  }
+
+  /* Smooth pure-CSS FAQ answer reveal */
+  details.faq-item[open] > p {
+    animation: faqReveal 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes faqReveal {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Subtle live status pulse (GPU opacity + transform only) */
+  .live-dot {
+    position: relative;
+    display: inline-flex;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 9999px;
+    background-color: #25d366;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .live-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #25d366;
+      animation: livePulse 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+  }
+  @keyframes livePulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    70%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
   .section-band:not(.section-flush)::before {
     content: "";
     position: absolute;
@@ -838,14 +1009,14 @@
     content: none;
   }
 
-  /* Display headings: Corporate A, tight tracking, compact leading */
+  /* Display headings: Corporate A, refined Mercedes-Benz editorial tracking */
   .text-display {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    line-height: 0.92;
+    letter-spacing: -0.015em;
+    line-height: 0.96;
     text-wrap: balance;
   }
-  /* Gradient-clipped display text: with 0.92 leading the painted box is shorter
+  /* Gradient-clipped display text: with 0.96 leading the painted box is shorter
      than the glyphs, so descenders (g, y, p) fall outside it and go transparent.
      Extend the paint box with padding and cancel it with margin so layout and
      baseline alignment are untouched. */
@@ -854,9 +1025,12 @@
     margin-bottom: -0.18em;
   }
 
-  /* Section titles (h2): same face, weight, colour and leading as the hero
-     h1, one step down in size. */
+  /* Section titles (h2): same face (Corporate A), weight, colour and leading as
+     the hero h1, one step down in size. */
   .text-title {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
     font-size: 1.5rem;
     font-weight: 400;
     line-height: 1.08;
