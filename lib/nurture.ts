@@ -4,10 +4,13 @@ import {
   assignDoubleTickTags,
   computeScheduledFor,
   isDoubleTickConfigured,
+  isWithinDubaiServiceHours,
   normalizePhoneE164,
   resolveTemplatePlaceholders,
   sendDoubleTickTemplate,
 } from "@/lib/doubletick";
+
+const AFTER_HOURS_WELCOME_TEMPLATE = "service_enquiry_welcome_after_hours";
 
 const DEFAULT_SERVICE_AGENT_PHONE = (
   process.env.DOUBLETICK_SERVICE_AGENT_PHONE || "971508233691"
@@ -73,14 +76,43 @@ async function executeStepForLead(
     { name: lead.name, offerName: lead.offerName }
   );
 
-  const sendRes = await sendDoubleTickTemplate({
+  const useAfterHoursWelcome =
+    step.step_order === 1 &&
+    step.template_name === "service_enquiry_welcome" &&
+    !isWithinDubaiServiceHours({
+      windowStartHour: step.window_start_hour,
+      windowStartMinute: step.window_start_minute,
+      windowEndHour: step.window_end_hour,
+      windowEndMinute: step.window_end_minute,
+    });
+
+  let sendRes = await sendDoubleTickTemplate({
     to: lead.e164,
-    templateName: step.template_name,
+    templateName: useAfterHoursWelcome
+      ? AFTER_HOURS_WELCOME_TEMPLATE
+      : step.template_name,
     language: step.template_language || "en",
     placeholders,
     headerType: step.header_type,
     headerMediaUrl: step.header_media_url,
   });
+
+  // Safety belt: if the after-hours template is still pending Meta review or fails,
+  // fall back immediately to the standard welcome so no lead is ever left unacknowledged.
+  if (useAfterHoursWelcome && !sendRes.ok && !sendRes.skipped) {
+    console.warn(
+      "[nurture] after-hours welcome failed, falling back to standard welcome:",
+      sendRes.error || sendRes.status
+    );
+    sendRes = await sendDoubleTickTemplate({
+      to: lead.e164,
+      templateName: step.template_name,
+      language: step.template_language || "en",
+      placeholders,
+      headerType: step.header_type,
+      headerMediaUrl: step.header_media_url,
+    });
+  }
 
   // Fire tags & advisor assignment in parallel (best-effort; never fail the send).
   const tags = [...(step.tags || [])];

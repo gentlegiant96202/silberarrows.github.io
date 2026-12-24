@@ -90,6 +90,33 @@ export function resolveTemplatePlaceholders(
 }
 
 /**
+ * Returns true when `utcMs` falls inside the Service Team's Asia/Dubai (UTC+4)
+ * operating window (Monday–Saturday, default 08:00 <= local < 18:00; Sunday closed).
+ */
+export function isWithinDubaiServiceHours(opts?: {
+  utcMs?: number;
+  windowStartHour?: number;
+  windowStartMinute?: number;
+  windowEndHour?: number;
+  windowEndMinute?: number;
+}): boolean {
+  const utcMs = opts?.utcMs ?? Date.now();
+  const startH = opts?.windowStartHour ?? 8;
+  const startM = opts?.windowStartMinute ?? 0;
+  const endH = opts?.windowEndHour ?? 18;
+  const endM = opts?.windowEndMinute ?? 0;
+
+  const startTotalMin = startH * 60 + startM;
+  const endTotalMin = endH * 60 + endM;
+
+  const dubaiDate = new Date(utcMs + DUBAI_OFFSET_MS);
+  const localDay = dubaiDate.getUTCDay(); // 0 = Sunday, 1 = Mon .. 6 = Sat
+  const localMin = dubaiDate.getUTCHours() * 60 + dubaiDate.getUTCMinutes();
+
+  return localDay !== 0 && localMin >= startTotalMin && localMin < endTotalMin;
+}
+
+/**
  * Computes the UTC send timestamp for a nurture step, shifting any timestamp
  * that falls outside the configured Asia/Dubai (UTC+4) working-day send window
  * (Monday–Saturday, skipping Sunday) forward to the next working morning's
