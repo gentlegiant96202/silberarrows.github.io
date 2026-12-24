@@ -9,6 +9,10 @@ import {
   sendDoubleTickTemplate,
 } from "@/lib/doubletick";
 
+const DEFAULT_SERVICE_AGENT_PHONE = (
+  process.env.DOUBLETICK_SERVICE_AGENT_PHONE || "971508233691"
+).trim();
+
 export interface NurtureStepRow {
   id: string;
   step_order: number;
@@ -90,11 +94,17 @@ async function executeStepForLead(
       })
     );
   }
-  if (step.assign_agent_phone) {
+  const assignPhone = (step.assign_agent_phone || DEFAULT_SERVICE_AGENT_PHONE).trim();
+  if (assignPhone) {
     sideEffects.push(
       assignDoubleTickAgent({
         customerPhoneDigits: lead.digits,
-        assignedUserPhoneDigits: step.assign_agent_phone,
+        assignedUserPhoneDigits: assignPhone,
+      }).then((res) => {
+        if (!res.ok && !res.skipped) {
+          console.warn("[nurture] assignDoubleTickAgent failed:", res.error || res.status);
+        }
+        return res;
       })
     );
   }
