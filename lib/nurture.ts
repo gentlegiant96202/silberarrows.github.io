@@ -37,6 +37,9 @@ export interface NurtureStepRow {
 function sourceChannelTag(source?: string | null, landingUrl?: string | null): string | null {
   const url = (landingUrl || "").toLowerCase();
   const src = (source || "").toLowerCase();
+  if (src === "google ads whatsapp") {
+    return "Google Ads WhatsApp";
+  }
   if (src === "website whatsapp" || src === "whatsapp") {
     return "Website WhatsApp";
   }

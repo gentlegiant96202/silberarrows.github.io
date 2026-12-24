@@ -20,15 +20,23 @@ function extractInboundText(payload: Record<string, unknown>): string {
   return raw.trim();
 }
 
+type WhatsappPrefillMatch =
+  | { matched: false }
+  | { matched: true; source: "Website WhatsApp" | "Google Ads WhatsApp" };
+
 /**
- * Matches our website WhatsApp prefilled enquiry message (EN or AR),
- * allowing minor edits or extra text the customer appends after it.
+ * Matches our website / Google Ads WhatsApp prefilled enquiry messages (EN or AR),
+ * allowing minor edits or extra text the customer appends after the primary prefill.
  *
- * EN: "Hello SilberArrows, I have an enquiry regarding my Mercedes-Benz."
- * AR: "مرحباً SilberArrows، لدي استفسار بخصوص سيارتي مرسيدس-بنز."
+ * Primary EN (website & Google Ads): "Hello SilberArrows, I have an enquiry regarding my Mercedes-Benz."
+ * Primary AR (website):              "مرحباً SilberArrows، لدي استفسار بخصوص سيارتي مرسيدس-بنز."
+ * Legacy Google Ads starters (kept as fallback for cached ads during rollout):
+ *   - "Hi Team SilberArrows, I would like to get my Mercedes-Benz serviced!"
+ *   - "Hello Team SilberArrows! I would like to get my Mercedes-Benz Serviced!"
+ *   - Exact "Hi Team SilberArrows!" (exact match only so live replies still cancel follow-ups)
  */
-function matchesWebsiteWhatsappPrefill(text: string): boolean {
-  if (!text) return false;
+function matchInboundWhatsappPrefill(text: string): WhatsappPrefillMatch {
+  if (!text) return { matched: false };
   const norm = text
     .toLowerCase()
     .replace(/[\u064B-\u065F\u0670\u0640]/g, "") // strip Arabic diacritics & tatweel
@@ -44,7 +52,21 @@ function matchesWebsiteWhatsappPrefill(text: string): boolean {
     norm.includes("silberarrows") &&
     norm.includes("استفسار بخصوص سيارتي مرسيدس");
 
-  return matchesEn || matchesAr;
+  if (matchesEn || matchesAr) {
+    return { matched: true, source: "Website WhatsApp" };
+  }
+
+  const matchesLegacyGoogleAds =
+    (norm.includes("team silberarrows") &&
+      norm.includes("mercedes-benz serviced")) ||
+    norm === "hi team silberarrows!" ||
+    norm === "hi team silberarrows";
+
+  if (matchesLegacyGoogleAds) {
+    return { matched: true, source: "Google Ads WhatsApp" };
+  }
+
+  return { matched: false };
 }
 
 /**
@@ -124,8 +146,9 @@ export async function POST(request: NextRequest) {
     }
 
     const messageText = extractInboundText(payload);
+    const prefillMatch = matchInboundWhatsappPrefill(messageText);
 
-    if (matchesWebsiteWhatsappPrefill(messageText)) {
+    if (prefillMatch.matched) {
       const recent = await findRecentNurtureRun(from, 24);
 
       if (!recent) {
@@ -133,17 +156,22 @@ export async function POST(request: NextRequest) {
         const result = await enrollLeadInNurture({
           name,
           fullPhone: from,
-          source: "Website WhatsApp",
+          source: prefillMatch.source,
         });
         return NextResponse.json({
           ok: true,
           trigger: "whatsapp_prefill",
+          source: prefillMatch.source,
           ...result,
         });
       }
 
-      if (recent.lead_source === "Website WhatsApp") {
-        // Customer sent the same prefilled message again within 24h — keep
+      const isWhatsappPrefillSource =
+        recent.lead_source === "Website WhatsApp" ||
+        recent.lead_source === "Google Ads WhatsApp";
+
+      if (isWhatsappPrefillSource) {
+        // Customer sent a prefilled message again within 24h — keep
         // their active sequence running without double-sending Step 1.
         return NextResponse.json({
           ok: true,
