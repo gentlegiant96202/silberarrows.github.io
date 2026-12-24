@@ -158,6 +158,22 @@ export function computeScheduledFor(opts: {
   return new Date(nextAllowedDubaiMs - DUBAI_OFFSET_MS);
 }
 
+function resolveDocumentFilename(mediaUrl: string): string {
+  const lower = mediaUrl.toLowerCase();
+  if (lower.includes("facility") || lower.includes("location-guide")) {
+    return "SilberArrows Facility & Location Guide.pdf";
+  }
+  const base = decodeURIComponent(
+    mediaUrl.split("/").pop()?.split("?")[0] ||
+      "SilberArrows Facility & Location Guide.pdf"
+  ).replace(/-/g, " ");
+  // Guard against raw UUID filenames from DoubleTick cloud storage
+  if (/^[0-9a-f]{8}\s[0-9a-f]{4}\s[0-9a-f]{4}/i.test(base)) {
+    return "SilberArrows Facility & Location Guide.pdf";
+  }
+  return base;
+}
+
 export async function sendDoubleTickTemplate(opts: {
   to: string;
   templateName: string;
@@ -185,10 +201,7 @@ export async function sendDoubleTickTemplate(opts: {
   ) {
     const filename =
       headerType === "DOCUMENT"
-        ? decodeURIComponent(
-            opts.headerMediaUrl.split("/").pop()?.split("?")[0] ||
-              "Facility Guide.pdf"
-          ).replace(/-/g, " ")
+        ? resolveDocumentFilename(opts.headerMediaUrl)
         : undefined;
     templateData.header = {
       type: headerType,
